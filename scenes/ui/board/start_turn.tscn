@@ -1,12 +1,12 @@
-[gd_scene load_steps=12 format=3 uid="uid://botr5y82s8y8r"]
+[gd_scene format=3 uid="uid://botr5y82s8y8r"]
 
 [ext_resource type="Script" uid="uid://bp3tf1c3qc6sr" path="res://scenes/ui/board/start_turn.gd" id="2"]
 [ext_resource type="Texture2D" uid="uid://c1upgftggmnfv" path="res://assets/gui/menu/backgrounds/sub_panel3.png" id="2_kff67"]
-[ext_resource type="PackedScene" path="res://scenes/ui/icons/nations/blue.tscn" id="3"]
-[ext_resource type="PackedScene" path="res://scenes/ui/icons/nations/yellow.tscn" id="4"]
-[ext_resource type="PackedScene" path="res://scenes/ui/icons/nations/green.tscn" id="5"]
-[ext_resource type="PackedScene" path="res://scenes/ui/icons/nations/red.tscn" id="6"]
-[ext_resource type="PackedScene" path="res://scenes/ui/icons/nations/black.tscn" id="7"]
+[ext_resource type="PackedScene" uid="uid://coewlyl7ibtgj" path="res://scenes/ui/icons/nations/blue.tscn" id="3"]
+[ext_resource type="PackedScene" uid="uid://daj5qjwcqs8ap" path="res://scenes/ui/icons/nations/yellow.tscn" id="4"]
+[ext_resource type="PackedScene" uid="uid://bt6sgkxnn8gs3" path="res://scenes/ui/icons/nations/green.tscn" id="5"]
+[ext_resource type="PackedScene" uid="uid://bqkn4fhlxtaqe" path="res://scenes/ui/icons/nations/red.tscn" id="6"]
+[ext_resource type="PackedScene" uid="uid://b8o8qylhjr3p7" path="res://scenes/ui/icons/nations/black.tscn" id="7"]
 [ext_resource type="FontFile" uid="uid://dkpcsi5rudp7j" path="res://assets/fonts/ttf/courier.ttf" id="8_a6ihg"]
 
 [sub_resource type="Animation" id="2"]
@@ -82,10 +82,10 @@ _data = {
 &"show": SubResource("1")
 }
 
-[node name="start_turn" type="Node2D"]
+[node name="start_turn" type="Node2D" unique_id=2080409]
 script = ExtResource("2")
 
-[node name="background" type="NinePatchRect" parent="."]
+[node name="background" type="NinePatchRect" parent="." unique_id=875610307]
 visible = false
 offset_left = -300.0
 offset_top = -90.0
@@ -99,7 +99,7 @@ patch_margin_bottom = 8
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 
-[node name="blue_player" type="Label" parent="background"]
+[node name="blue_player" type="Label" parent="background" unique_id=354726255]
 visible = false
 layout_mode = 0
 anchor_right = 1.0
@@ -112,10 +112,10 @@ text = "TR_SAP_DAWN"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="blue" parent="background/blue_player" instance=ExtResource("3")]
+[node name="blue" parent="background/blue_player" unique_id=112095572 instance=ExtResource("3")]
 position = Vector2(300, -40)
 
-[node name="red_player" type="Label" parent="background"]
+[node name="red_player" type="Label" parent="background" unique_id=786240947]
 visible = false
 layout_mode = 0
 anchor_right = 1.0
@@ -128,10 +128,10 @@ text = "TR_RUBY_DUSK"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="red" parent="background/red_player" instance=ExtResource("6")]
+[node name="red" parent="background/red_player" unique_id=681701595 instance=ExtResource("6")]
 position = Vector2(300, -40)
 
-[node name="yellow_player" type="Label" parent="background"]
+[node name="yellow_player" type="Label" parent="background" unique_id=422564126]
 visible = false
 layout_mode = 0
 anchor_right = 1.0
@@ -144,10 +144,10 @@ text = "TR_AMBER_NOON"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="yellow" parent="background/yellow_player" instance=ExtResource("4")]
+[node name="yellow" parent="background/yellow_player" unique_id=1678053173 instance=ExtResource("4")]
 position = Vector2(300, -40)
 
-[node name="green_player" type="Label" parent="background"]
+[node name="green_player" type="Label" parent="background" unique_id=1726606240]
 visible = false
 layout_mode = 0
 anchor_right = 1.0
@@ -160,10 +160,10 @@ text = "TR_JADE_TWILIGHT"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="green" parent="background/green_player" instance=ExtResource("5")]
+[node name="green" parent="background/green_player" unique_id=2012299078 instance=ExtResource("5")]
 position = Vector2(300, -40)
 
-[node name="black_player" type="Label" parent="background"]
+[node name="black_player" type="Label" parent="background" unique_id=1355845557]
 visible = false
 layout_mode = 0
 anchor_right = 1.0
@@ -176,10 +176,10 @@ text = "TR_OBS_NIGHT"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="black" parent="background/black_player" instance=ExtResource("7")]
+[node name="black" parent="background/black_player" unique_id=1509265618 instance=ExtResource("7")]
 position = Vector2(300, -40)
 
-[node name="turn" type="Label" parent="background"]
+[node name="turn" type="Label" parent="background" unique_id=775986470]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -190,8 +190,6 @@ text = "Turn 1"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="animations" type="AnimationPlayer" parent="."]
+[node name="animations" type="AnimationPlayer" parent="." unique_id=286705487]
+libraries/ = SubResource("AnimationLibrary_1puoi")
 speed_scale = 4.0
-libraries = {
-"": SubResource("AnimationLibrary_1puoi")
-}

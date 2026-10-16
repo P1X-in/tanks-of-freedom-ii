@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://bjehe02ylhmey"]
+[gd_scene format=3 uid="uid://bjehe02ylhmey"]
 
 [ext_resource type="PackedScene" uid="uid://cyrjqlsuuv5" path="res://scenes/map_editor/story/stories/types/base_edit_action.tscn" id="1_o5lbe"]
 [ext_resource type="Script" uid="uid://c8185ps8rmcvm" path="res://scenes/map_editor/story/stories/types/terrain_add.gd" id="2_t1crj"]
@@ -11,10 +11,10 @@
 [ext_resource type="Texture2D" uid="uid://bbdwp6f0d3nib" path="res://assets/gui/menu/buttons/buttonMed_brown_pressed.png" id="9_tfqvn"]
 [ext_resource type="Texture2D" uid="uid://dk8ep1qsmga0q" path="res://assets/gui/menu/buttons/buttonMed_brown_hover.png" id="10_j2qn2"]
 
-[node name="TerrainAdd" instance=ExtResource("1_o5lbe")]
+[node name="TerrainAdd" unique_id=906859688 instance=ExtResource("1_o5lbe")]
 script = ExtResource("2_t1crj")
 
-[node name="where" type="Label" parent="." index="4"]
+[node name="where" type="Label" parent="." index="4" unique_id=947436613]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -28,7 +28,7 @@ theme_override_fonts/font = ExtResource("3_tkx7m")
 text = "TR_WHERE"
 vertical_alignment = 1
 
-[node name="x" type="LineEdit" parent="where" index="0"]
+[node name="x" type="LineEdit" parent="where" index="0" unique_id=1979119912]
 layout_mode = 0
 offset_left = 395.0
 offset_right = 465.0
@@ -37,7 +37,7 @@ placeholder_text = "X"
 alignment = 1
 max_length = 2
 
-[node name="y" type="LineEdit" parent="where" index="1"]
+[node name="y" type="LineEdit" parent="where" index="1" unique_id=1466303572]
 layout_mode = 0
 offset_left = 470.0
 offset_right = 540.0
@@ -46,7 +46,7 @@ placeholder_text = "Y"
 alignment = 1
 max_length = 2
 
-[node name="picker_button" type="TextureButton" parent="where" index="2"]
+[node name="picker_button" type="TextureButton" parent="where" index="2" unique_id=1245496528]
 layout_mode = 0
 offset_left = 350.0
 offset_right = 386.0
@@ -56,7 +56,7 @@ texture_pressed = ExtResource("5_s1aoj")
 texture_hover = ExtResource("6_1vaa0")
 texture_focused = ExtResource("6_1vaa0")
 
-[node name="anchor" type="Control" parent="where/picker_button" index="0"]
+[node name="anchor" type="Control" parent="where/picker_button" index="0" unique_id=1272553143]
 anchors_preset = 0
 anchor_left = 0.5
 anchor_top = 0.5
@@ -65,9 +65,9 @@ anchor_bottom = 0.5
 offset_top = -2.0
 offset_bottom = -2.0
 
-[node name="hourglass" parent="where/picker_button/anchor" index="0" instance=ExtResource("7_tc36s")]
+[node name="hourglass" parent="where/picker_button/anchor" index="0" unique_id=946511032 instance=ExtResource("7_tc36s")]
 
-[node name="tile_type" type="Label" parent="." index="5"]
+[node name="tile_type" type="Label" parent="." index="5" unique_id=1785448215]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -81,14 +81,14 @@ theme_override_fonts/font = ExtResource("3_tkx7m")
 text = "TR_TILE_TYPE"
 vertical_alignment = 1
 
-[node name="tile_type" type="LineEdit" parent="tile_type" index="0"]
+[node name="tile_type" type="LineEdit" parent="tile_type" index="0" unique_id=1749994489]
 layout_mode = 0
 offset_left = 400.0
 offset_right = 540.0
 offset_bottom = 40.0
 alignment = 1
 
-[node name="type_picker_button" type="TextureButton" parent="tile_type" index="1"]
+[node name="type_picker_button" type="TextureButton" parent="tile_type" index="1" unique_id=553020417]
 layout_mode = 0
 offset_left = 350.0
 offset_right = 386.0
@@ -98,7 +98,7 @@ texture_pressed = ExtResource("5_s1aoj")
 texture_hover = ExtResource("6_1vaa0")
 texture_focused = ExtResource("6_1vaa0")
 
-[node name="anchor" type="Control" parent="tile_type/type_picker_button" index="0"]
+[node name="anchor" type="Control" parent="tile_type/type_picker_button" index="0" unique_id=1049240913]
 anchors_preset = 0
 anchor_left = 0.5
 anchor_top = 0.5
@@ -107,9 +107,9 @@ anchor_bottom = 0.5
 offset_top = -2.0
 offset_bottom = -2.0
 
-[node name="hourglass" parent="tile_type/type_picker_button/anchor" index="0" instance=ExtResource("7_tc36s")]
+[node name="hourglass" parent="tile_type/type_picker_button/anchor" index="0" unique_id=1307864814 instance=ExtResource("7_tc36s")]
 
-[node name="template" type="Label" parent="." index="6"]
+[node name="template" type="Label" parent="." index="6" unique_id=1216325113]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -123,14 +123,14 @@ theme_override_fonts/font = ExtResource("3_tkx7m")
 text = "TR_TEMPLATE"
 vertical_alignment = 1
 
-[node name="template" type="LineEdit" parent="template" index="0"]
+[node name="template" type="LineEdit" parent="template" index="0" unique_id=872232918]
 layout_mode = 0
 offset_left = 400.0
 offset_right = 540.0
 offset_bottom = 40.0
 alignment = 1
 
-[node name="template_picker_button" type="TextureButton" parent="template" index="1"]
+[node name="template_picker_button" type="TextureButton" parent="template" index="1" unique_id=522643845]
 layout_mode = 0
 offset_left = 350.0
 offset_right = 386.0
@@ -140,7 +140,7 @@ texture_pressed = ExtResource("5_s1aoj")
 texture_hover = ExtResource("6_1vaa0")
 texture_focused = ExtResource("6_1vaa0")
 
-[node name="anchor" type="Control" parent="template/template_picker_button" index="0"]
+[node name="anchor" type="Control" parent="template/template_picker_button" index="0" unique_id=1006328293]
 anchors_preset = 0
 anchor_left = 0.5
 anchor_top = 0.5
@@ -149,9 +149,9 @@ anchor_bottom = 0.5
 offset_top = -2.0
 offset_bottom = -2.0
 
-[node name="hourglass" parent="template/template_picker_button/anchor" index="0" instance=ExtResource("7_tc36s")]
+[node name="hourglass" parent="template/template_picker_button/anchor" index="0" unique_id=75454660 instance=ExtResource("7_tc36s")]
 
-[node name="player_side" type="Label" parent="." index="7"]
+[node name="player_side" type="Label" parent="." index="7" unique_id=1302997649]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -165,14 +165,14 @@ theme_override_fonts/font = ExtResource("3_tkx7m")
 text = "TR_PLAYER_SIDE"
 vertical_alignment = 1
 
-[node name="side" type="LineEdit" parent="player_side" index="0"]
+[node name="side" type="LineEdit" parent="player_side" index="0" unique_id=23011579]
 layout_mode = 0
 offset_left = 400.0
 offset_right = 540.0
 offset_bottom = 40.0
 alignment = 1
 
-[node name="side_picker_button" type="TextureButton" parent="player_side" index="1"]
+[node name="side_picker_button" type="TextureButton" parent="player_side" index="1" unique_id=1966942182]
 layout_mode = 0
 offset_left = 350.0
 offset_right = 386.0
@@ -182,7 +182,7 @@ texture_pressed = ExtResource("5_s1aoj")
 texture_hover = ExtResource("6_1vaa0")
 texture_focused = ExtResource("6_1vaa0")
 
-[node name="anchor" type="Control" parent="player_side/side_picker_button" index="0"]
+[node name="anchor" type="Control" parent="player_side/side_picker_button" index="0" unique_id=1853556516]
 anchors_preset = 0
 anchor_left = 0.5
 anchor_top = 0.5
@@ -191,9 +191,9 @@ anchor_bottom = 0.5
 offset_top = -2.0
 offset_bottom = -2.0
 
-[node name="hourglass" parent="player_side/side_picker_button/anchor" index="0" instance=ExtResource("7_tc36s")]
+[node name="hourglass" parent="player_side/side_picker_button/anchor" index="0" unique_id=2100927004 instance=ExtResource("7_tc36s")]
 
-[node name="rotation" type="Label" parent="." index="8"]
+[node name="rotation" type="Label" parent="." index="8" unique_id=289183853]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -207,7 +207,7 @@ theme_override_fonts/font = ExtResource("3_tkx7m")
 text = "TR_ROTATION"
 vertical_alignment = 1
 
-[node name="rotation" type="LineEdit" parent="rotation" index="0"]
+[node name="rotation" type="LineEdit" parent="rotation" index="0" unique_id=728335102]
 layout_mode = 0
 offset_left = 350.0
 offset_right = 540.0
@@ -215,7 +215,7 @@ offset_bottom = 40.0
 text = "0"
 alignment = 1
 
-[node name="smoke" type="Label" parent="." index="9"]
+[node name="smoke" type="Label" parent="." index="9" unique_id=1634439469]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -229,7 +229,7 @@ theme_override_fonts/font = ExtResource("3_tkx7m")
 text = "TR_SMOKE"
 vertical_alignment = 1
 
-[node name="smoke_button" type="TextureButton" parent="smoke" index="0"]
+[node name="smoke_button" type="TextureButton" parent="smoke" index="0" unique_id=778893124]
 layout_mode = 0
 offset_left = 350.0
 offset_right = 540.0
@@ -239,7 +239,7 @@ texture_pressed = ExtResource("9_tfqvn")
 texture_hover = ExtResource("10_j2qn2")
 texture_focused = ExtResource("10_j2qn2")
 
-[node name="label" type="Label" parent="smoke/smoke_button" index="0"]
+[node name="label" type="Label" parent="smoke/smoke_button" index="0" unique_id=2094553177]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

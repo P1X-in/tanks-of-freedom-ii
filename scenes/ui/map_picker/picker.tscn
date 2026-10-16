@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://b1tod34kr8cro"]
+[gd_scene format=3 uid="uid://b1tod34kr8cro"]
 
 [ext_resource type="Script" uid="uid://btixieux7e10a" path="res://scenes/ui/map_picker/picker.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://thnrfs1tirjj" path="res://assets/gui/menu/backgrounds/main_panel.png" id="2_aj7tb"]
@@ -128,11 +128,11 @@ _data = {
 &"show": SubResource("2")
 }
 
-[node name="picker" type="Node2D"]
+[node name="picker" type="Node2D" unique_id=485892732]
 visible = false
 script = ExtResource("1")
 
-[node name="background" type="NinePatchRect" parent="."]
+[node name="background" type="NinePatchRect" parent="." unique_id=306442520]
 offset_left = -600.0
 offset_top = -350.0
 offset_right = 600.0
@@ -145,7 +145,7 @@ patch_margin_bottom = 8
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 
-[node name="widgets" type="Control" parent="."]
+[node name="widgets" type="Control" parent="." unique_id=720572829]
 layout_mode = 3
 anchors_preset = 0
 offset_left = -600.0
@@ -153,14 +153,14 @@ offset_top = -350.0
 offset_right = 600.0
 offset_bottom = 350.0
 
-[node name="name" type="Control" parent="widgets"]
+[node name="name" type="Control" parent="widgets" unique_id=324742895]
 anchors_preset = 0
 offset_left = 775.0
 offset_top = 605.0
 offset_right = 1175.0
 offset_bottom = 705.0
 
-[node name="map_name" type="LineEdit" parent="widgets/name"]
+[node name="map_name" type="LineEdit" parent="widgets/name" unique_id=723552321]
 layout_mode = 0
 offset_right = 400.0
 offset_bottom = 30.0
@@ -168,7 +168,7 @@ theme_override_fonts/font = ExtResource("2_sca5i")
 alignment = 1
 max_length = 30
 
-[node name="save_button" type="TextureButton" parent="widgets/name"]
+[node name="save_button" type="TextureButton" parent="widgets/name" unique_id=848120829]
 layout_mode = 0
 offset_top = 40.0
 offset_right = 190.0
@@ -178,7 +178,7 @@ texture_pressed = ExtResource("5_1cpaa")
 texture_hover = ExtResource("6_pcuoj")
 texture_focused = ExtResource("6_pcuoj")
 
-[node name="label" type="Label" parent="widgets/name/save_button"]
+[node name="label" type="Label" parent="widgets/name/save_button" unique_id=665946163]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -190,7 +190,7 @@ text = "TR_SAVE"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="load_button" type="TextureButton" parent="widgets/name"]
+[node name="load_button" type="TextureButton" parent="widgets/name" unique_id=292305573]
 layout_mode = 0
 offset_left = 210.0
 offset_top = 40.0
@@ -202,7 +202,7 @@ texture_pressed = ExtResource("5_1cpaa")
 texture_hover = ExtResource("6_pcuoj")
 texture_focused = ExtResource("6_pcuoj")
 
-[node name="label" type="Label" parent="widgets/name/load_button"]
+[node name="label" type="Label" parent="widgets/name/load_button" unique_id=705933397]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -214,7 +214,7 @@ text = "TR_LOAD"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="code" type="Control" parent="widgets"]
+[node name="code" type="Control" parent="widgets" unique_id=754946887]
 visible = false
 anchors_preset = 0
 offset_left = 875.0
@@ -222,7 +222,7 @@ offset_top = 605.0
 offset_right = 1275.0
 offset_bottom = 705.0
 
-[node name="code" type="LineEdit" parent="widgets/code"]
+[node name="code" type="LineEdit" parent="widgets/code" unique_id=1759590456]
 layout_mode = 0
 offset_right = 300.0
 offset_bottom = 30.0
@@ -230,7 +230,7 @@ theme_override_fonts/font = ExtResource("2_sca5i")
 alignment = 1
 max_length = 24
 
-[node name="download_button" type="TextureButton" parent="widgets/code"]
+[node name="download_button" type="TextureButton" parent="widgets/code" unique_id=954490210]
 layout_mode = 0
 offset_top = 40.0
 offset_right = 300.0
@@ -240,7 +240,7 @@ texture_pressed = ExtResource("9_l6f2n")
 texture_hover = ExtResource("10_w1krm")
 texture_focused = ExtResource("10_w1krm")
 
-[node name="label" type="Label" parent="widgets/code/download_button"]
+[node name="label" type="Label" parent="widgets/code/download_button" unique_id=881824508]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -252,7 +252,7 @@ text = "TR_DOWNLOAD"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="cancel_button" type="TextureButton" parent="widgets"]
+[node name="cancel_button" type="TextureButton" parent="widgets" unique_id=1592593710]
 layout_mode = 0
 offset_left = 25.0
 offset_top = 640.0
@@ -264,7 +264,7 @@ texture_pressed = ExtResource("5_1cpaa")
 texture_hover = ExtResource("6_pcuoj")
 texture_focused = ExtResource("6_pcuoj")
 
-[node name="label" type="Label" parent="widgets/cancel_button"]
+[node name="label" type="Label" parent="widgets/cancel_button" unique_id=2116012180]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -276,14 +276,14 @@ text = "TR_CANCEL"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="tabs" type="Control" parent="widgets"]
+[node name="tabs" type="Control" parent="widgets" unique_id=1946975225]
 anchors_preset = 0
 offset_left = 25.0
 offset_top = 10.0
 offset_right = 1175.0
 offset_bottom = 50.0
 
-[node name="stock_button" type="TextureButton" parent="widgets/tabs"]
+[node name="stock_button" type="TextureButton" parent="widgets/tabs" unique_id=777777097]
 layout_mode = 0
 offset_right = 300.0
 offset_bottom = 40.0
@@ -292,7 +292,7 @@ texture_pressed = ExtResource("9_l6f2n")
 texture_hover = ExtResource("10_w1krm")
 texture_focused = ExtResource("10_w1krm")
 
-[node name="label" type="Label" parent="widgets/tabs/stock_button"]
+[node name="label" type="Label" parent="widgets/tabs/stock_button" unique_id=897738631]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -304,7 +304,7 @@ text = "TR_STOCK"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="custom_button" type="TextureButton" parent="widgets/tabs"]
+[node name="custom_button" type="TextureButton" parent="widgets/tabs" unique_id=1381532716]
 layout_mode = 0
 offset_left = 425.0
 offset_right = 725.0
@@ -314,7 +314,7 @@ texture_pressed = ExtResource("9_l6f2n")
 texture_hover = ExtResource("10_w1krm")
 texture_focused = ExtResource("10_w1krm")
 
-[node name="label" type="Label" parent="widgets/tabs/custom_button"]
+[node name="label" type="Label" parent="widgets/tabs/custom_button" unique_id=1897192951]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -326,7 +326,7 @@ text = "TR_CUSTOM"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="downloaded_button" type="TextureButton" parent="widgets/tabs"]
+[node name="downloaded_button" type="TextureButton" parent="widgets/tabs" unique_id=2025325338]
 layout_mode = 0
 offset_left = 850.0
 offset_right = 1150.0
@@ -336,7 +336,7 @@ texture_pressed = ExtResource("9_l6f2n")
 texture_hover = ExtResource("10_w1krm")
 texture_focused = ExtResource("10_w1krm")
 
-[node name="label" type="Label" parent="widgets/tabs/downloaded_button"]
+[node name="label" type="Label" parent="widgets/tabs/downloaded_button" unique_id=1881088003]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -348,7 +348,7 @@ text = "TR_DOWNLOADED"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="online" type="Control" parent="widgets"]
+[node name="online" type="Control" parent="widgets" unique_id=986357720]
 visible = false
 anchors_preset = 0
 offset_left = 25.0
@@ -356,7 +356,7 @@ offset_top = 10.0
 offset_right = 1175.0
 offset_bottom = 50.0
 
-[node name="latest_button" type="TextureButton" parent="widgets/online"]
+[node name="latest_button" type="TextureButton" parent="widgets/online" unique_id=606954843]
 layout_mode = 0
 offset_left = 125.0
 offset_right = 425.0
@@ -366,7 +366,7 @@ texture_pressed = ExtResource("9_l6f2n")
 texture_hover = ExtResource("10_w1krm")
 texture_focused = ExtResource("10_w1krm")
 
-[node name="label" type="Label" parent="widgets/online/latest_button"]
+[node name="label" type="Label" parent="widgets/online/latest_button" unique_id=1707409479]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -378,7 +378,7 @@ text = "TR_LATEST"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="top_button" type="TextureButton" parent="widgets/online"]
+[node name="top_button" type="TextureButton" parent="widgets/online" unique_id=1976580399]
 layout_mode = 0
 offset_left = 725.0
 offset_right = 1025.0
@@ -388,7 +388,7 @@ texture_pressed = ExtResource("9_l6f2n")
 texture_hover = ExtResource("10_w1krm")
 texture_focused = ExtResource("10_w1krm")
 
-[node name="label" type="Label" parent="widgets/online/top_button"]
+[node name="label" type="Label" parent="widgets/online/top_button" unique_id=2124394837]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -400,14 +400,14 @@ text = "TR_TOP_DOWNLOADED"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="map_list" type="Control" parent="widgets"]
+[node name="map_list" type="Control" parent="widgets" unique_id=455603006]
 anchors_preset = 0
 offset_left = 25.0
 offset_top = 50.0
 offset_right = 675.0
 offset_bottom = 550.0
 
-[node name="map_list_background" type="NinePatchRect" parent="widgets/map_list"]
+[node name="map_list_background" type="NinePatchRect" parent="widgets/map_list" unique_id=67075087]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -419,55 +419,55 @@ patch_margin_bottom = 5
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 
-[node name="map0" parent="widgets/map_list" instance=ExtResource("3")]
+[node name="map0" parent="widgets/map_list" unique_id=1116425784 instance=ExtResource("3")]
 layout_mode = 0
 
-[node name="map1" parent="widgets/map_list" instance=ExtResource("3")]
+[node name="map1" parent="widgets/map_list" unique_id=973091455 instance=ExtResource("3")]
 layout_mode = 0
 offset_top = 50.0
 offset_bottom = 100.0
 
-[node name="map2" parent="widgets/map_list" instance=ExtResource("3")]
+[node name="map2" parent="widgets/map_list" unique_id=1417963858 instance=ExtResource("3")]
 layout_mode = 0
 offset_top = 100.0
 offset_bottom = 150.0
 
-[node name="map3" parent="widgets/map_list" instance=ExtResource("3")]
+[node name="map3" parent="widgets/map_list" unique_id=1443607888 instance=ExtResource("3")]
 layout_mode = 0
 offset_top = 150.0
 offset_bottom = 200.0
 
-[node name="map4" parent="widgets/map_list" instance=ExtResource("3")]
+[node name="map4" parent="widgets/map_list" unique_id=957937246 instance=ExtResource("3")]
 layout_mode = 0
 offset_top = 200.0
 offset_bottom = 250.0
 
-[node name="map5" parent="widgets/map_list" instance=ExtResource("3")]
+[node name="map5" parent="widgets/map_list" unique_id=1478996801 instance=ExtResource("3")]
 layout_mode = 0
 offset_top = 250.0
 offset_bottom = 300.0
 
-[node name="map6" parent="widgets/map_list" instance=ExtResource("3")]
+[node name="map6" parent="widgets/map_list" unique_id=1090767290 instance=ExtResource("3")]
 layout_mode = 0
 offset_top = 300.0
 offset_bottom = 350.0
 
-[node name="map7" parent="widgets/map_list" instance=ExtResource("3")]
+[node name="map7" parent="widgets/map_list" unique_id=868577374 instance=ExtResource("3")]
 layout_mode = 0
 offset_top = 350.0
 offset_bottom = 400.0
 
-[node name="map8" parent="widgets/map_list" instance=ExtResource("3")]
+[node name="map8" parent="widgets/map_list" unique_id=1069596184 instance=ExtResource("3")]
 layout_mode = 0
 offset_top = 400.0
 offset_bottom = 450.0
 
-[node name="map9" parent="widgets/map_list" instance=ExtResource("3")]
+[node name="map9" parent="widgets/map_list" unique_id=542224183 instance=ExtResource("3")]
 layout_mode = 0
 offset_top = 450.0
 offset_bottom = 500.0
 
-[node name="list_prev" type="TextureButton" parent="widgets"]
+[node name="list_prev" type="TextureButton" parent="widgets" unique_id=441882243]
 layout_mode = 0
 offset_left = 25.0
 offset_top = 555.0
@@ -479,7 +479,7 @@ texture_pressed = ExtResource("5_1cpaa")
 texture_hover = ExtResource("6_pcuoj")
 texture_focused = ExtResource("6_pcuoj")
 
-[node name="label" type="Label" parent="widgets/list_prev"]
+[node name="label" type="Label" parent="widgets/list_prev" unique_id=1356305303]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -491,7 +491,7 @@ text = "TR_PREV"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="list_next" type="TextureButton" parent="widgets"]
+[node name="list_next" type="TextureButton" parent="widgets" unique_id=1765018852]
 layout_mode = 0
 offset_left = 485.0
 offset_top = 555.0
@@ -503,7 +503,7 @@ texture_pressed = ExtResource("5_1cpaa")
 texture_hover = ExtResource("6_pcuoj")
 texture_focused = ExtResource("6_pcuoj")
 
-[node name="label" type="Label" parent="widgets/list_next"]
+[node name="label" type="Label" parent="widgets/list_next" unique_id=1513680301]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -515,13 +515,14 @@ text = "TR_NEXT"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="minimap" parent="widgets" instance=ExtResource("4")]
+[node name="minimap" parent="widgets" unique_id=333417578 instance=ExtResource("4")]
+layout_mode = 0
 offset_left = 925.0
 offset_top = 300.0
 offset_right = 965.0
 offset_bottom = 340.0
 
-[node name="thumb" type="TextureRect" parent="widgets/minimap"]
+[node name="thumb" type="TextureRect" parent="widgets/minimap" unique_id=1723950483]
 visible = false
 layout_mode = 0
 offset_left = -240.0
@@ -530,7 +531,7 @@ offset_right = 240.0
 offset_bottom = 240.0
 expand_mode = 1
 
-[node name="label" type="Label" parent="widgets/minimap/thumb"]
+[node name="label" type="Label" parent="widgets/minimap/thumb" unique_id=459391634]
 layout_mode = 0
 offset_right = 480.0
 offset_bottom = 480.0
@@ -539,10 +540,8 @@ text = "TR_FETCHING"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="animations" type="AnimationPlayer" parent="."]
-libraries = {
-"": SubResource("AnimationLibrary_wxkik")
-}
+[node name="animations" type="AnimationPlayer" parent="." unique_id=1604021719]
+libraries/ = SubResource("AnimationLibrary_wxkik")
 speed_scale = 4.0
 
 [connection signal="text_changed" from="widgets/name/map_name" to="." method="_on_map_name_text_changed"]

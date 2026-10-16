@@ -1,9 +1,9 @@
-[gd_scene load_steps=3 format=3 uid="uid://crv1ageml0d4g"]
+[gd_scene format=3 uid="uid://crv1ageml0d4g"]
 
 [ext_resource type="FontFile" uid="uid://dkpcsi5rudp7j" path="res://assets/fonts/ttf/courier.ttf" id="1_ubwp4"]
 [ext_resource type="Texture2D" uid="uid://bpunwi45xf0cx" path="res://assets/gui/icons/controls/tilemap_packed.png" id="2"]
 
-[node name="game" type="Control"]
+[node name="game" type="Control" unique_id=2123393154]
 layout_mode = 3
 anchors_preset = 0
 offset_top = 7.0
@@ -11,7 +11,7 @@ offset_right = 400.0
 offset_bottom = 557.0
 mouse_filter = 2
 
-[node name="label" type="Label" parent="."]
+[node name="label" type="Label" parent="." unique_id=1119192804]
 layout_mode = 0
 offset_right = 400.0
 offset_bottom = 33.0
@@ -20,13 +20,13 @@ text = "TR_GAME"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="binds" type="Control" parent="."]
+[node name="binds" type="Control" parent="." unique_id=1575756143]
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 mouse_filter = 2
 
-[node name="camera" type="Label" parent="binds"]
+[node name="camera" type="Label" parent="binds" unique_id=1747473293]
 layout_mode = 0
 offset_left = 20.0
 offset_top = 47.0
@@ -35,11 +35,11 @@ offset_bottom = 78.0
 theme_override_fonts/font = ExtResource("1_ubwp4")
 text = "TR_CAMERA"
 
-[node name="line" type="Line2D" parent="binds/camera"]
+[node name="line" type="Line2D" parent="binds/camera" unique_id=90183659]
 points = PackedVector2Array(0, 27, 360, 27)
 width = 1.0
 
-[node name="key" type="Sprite2D" parent="binds/camera"]
+[node name="key" type="Sprite2D" parent="binds/camera" unique_id=213238039]
 position = Vector2(180, -7)
 scale = Vector2(2, 2)
 texture = ExtResource("2")
@@ -48,7 +48,7 @@ hframes = 34
 vframes = 24
 frame = 253
 
-[node name="key2" type="Sprite2D" parent="binds/camera"]
+[node name="key2" type="Sprite2D" parent="binds/camera" unique_id=2089165117]
 position = Vector2(230, -7)
 scale = Vector2(2, 2)
 texture = ExtResource("2")
@@ -57,7 +57,7 @@ hframes = 34
 vframes = 24
 frame = 321
 
-[node name="key3" type="Sprite2D" parent="binds/camera"]
+[node name="key3" type="Sprite2D" parent="binds/camera" unique_id=1668115261]
 position = Vector2(270, -7)
 scale = Vector2(2, 2)
 texture = ExtResource("2")
@@ -66,7 +66,7 @@ hframes = 34
 vframes = 24
 frame = 77
 
-[node name="key4" type="Sprite2D" parent="binds/camera"]
+[node name="key4" type="Sprite2D" parent="binds/camera" unique_id=243365338]
 position = Vector2(300, -7)
 scale = Vector2(2, 2)
 texture = ExtResource("2")
@@ -75,7 +75,7 @@ hframes = 34
 vframes = 24
 frame = 78
 
-[node name="key5" type="Sprite2D" parent="binds/camera"]
+[node name="key5" type="Sprite2D" parent="binds/camera" unique_id=1946499417]
 position = Vector2(330, -7)
 scale = Vector2(2, 2)
 texture = ExtResource("2")
@@ -84,7 +84,7 @@ hframes = 34
 vframes = 24
 frame = 79
 
-[node name="switch_cam" type="Label" parent="binds"]
+[node name="switch_cam" type="Label" parent="binds" unique_id=1441668433]
 layout_mode = 0
 offset_left = 20.0
 offset_top = 87.0
@@ -93,11 +93,11 @@ offset_bottom = 118.0
 theme_override_fonts/font = ExtResource("1_ubwp4")
 text = "TR_CAM_SW"
 
-[node name="line" type="Line2D" parent="binds/switch_cam"]
+[node name="line" type="Line2D" parent="binds/switch_cam" unique_id=359935067]
 points = PackedVector2Array(0, 27, 360, 27)
 width = 1.0
 
-[node name="key" type="Sprite2D" parent="binds/switch_cam"]
+[node name="key" type="Sprite2D" parent="binds/switch_cam" unique_id=1971869570]
 position = Vector2(180, -7)
 scale = Vector2(2, 2)
 texture = ExtResource("2")
@@ -106,7 +106,7 @@ hframes = 34
 vframes = 24
 frame = 650
 
-[node name="key2" type="Sprite2D" parent="binds/switch_cam"]
+[node name="key2" type="Sprite2D" parent="binds/switch_cam" unique_id=1229818675]
 position = Vector2(230, -7)
 scale = Vector2(2, 2)
 texture = ExtResource("2")
@@ -115,7 +115,7 @@ hframes = 34
 vframes = 24
 frame = 123
 
-[node name="key3" type="Sprite2D" parent="binds/switch_cam"]
+[node name="key3" type="Sprite2D" parent="binds/switch_cam" unique_id=540495371]
 visible = false
 position = Vector2(280, -7)
 scale = Vector2(2, 2)
@@ -125,7 +125,7 @@ hframes = 34
 vframes = 24
 frame = 77
 
-[node name="zoom" type="Label" parent="binds"]
+[node name="zoom" type="Label" parent="binds" unique_id=1824168351]
 layout_mode = 0
 offset_left = 20.0
 offset_top = 127.0
@@ -134,11 +134,11 @@ offset_bottom = 158.0
 theme_override_fonts/font = ExtResource("1_ubwp4")
 text = "TR_ZOOM"
 
-[node name="line" type="Line2D" parent="binds/zoom"]
+[node name="line" type="Line2D" parent="binds/zoom" unique_id=763798499]
 points = PackedVector2Array(0, 27, 360, 27)
 width = 1.0
 
-[node name="key" type="Sprite2D" parent="binds/zoom"]
+[node name="key" type="Sprite2D" parent="binds/zoom" unique_id=33642198]
 position = Vector2(180, -7)
 scale = Vector2(2, 2)
 texture = ExtResource("2")
@@ -147,7 +147,7 @@ hframes = 34
 vframes = 24
 frame = 585
 
-[node name="key2" type="Sprite2D" parent="binds/zoom"]
+[node name="key2" type="Sprite2D" parent="binds/zoom" unique_id=801134128]
 position = Vector2(230, -7)
 scale = Vector2(2, 2)
 texture = ExtResource("2")
@@ -156,7 +156,7 @@ hframes = 34
 vframes = 24
 frame = 586
 
-[node name="key3" type="Sprite2D" parent="binds/zoom"]
+[node name="key3" type="Sprite2D" parent="binds/zoom" unique_id=614046690]
 position = Vector2(280, -7)
 scale = Vector2(2, 2)
 texture = ExtResource("2")
@@ -165,7 +165,7 @@ hframes = 34
 vframes = 24
 frame = 82
 
-[node name="select" type="Label" parent="binds"]
+[node name="select" type="Label" parent="binds" unique_id=941871165]
 layout_mode = 0
 offset_left = 20.0
 offset_top = 167.0
@@ -174,11 +174,11 @@ offset_bottom = 198.0
 theme_override_fonts/font = ExtResource("1_ubwp4")
 text = "TR_SELECT"
 
-[node name="line" type="Line2D" parent="binds/select"]
+[node name="line" type="Line2D" parent="binds/select" unique_id=1764924399]
 points = PackedVector2Array(0, 27, 360, 27)
 width = 1.0
 
-[node name="key" type="Sprite2D" parent="binds/select"]
+[node name="key" type="Sprite2D" parent="binds/select" unique_id=1780713946]
 position = Vector2(180, -7)
 scale = Vector2(2, 2)
 texture = ExtResource("2")
@@ -187,7 +187,7 @@ hframes = 34
 vframes = 24
 frame = 47
 
-[node name="key2" type="Sprite2D" parent="binds/select"]
+[node name="key2" type="Sprite2D" parent="binds/select" unique_id=53343141]
 position = Vector2(230, -7)
 scale = Vector2(2, 2)
 texture = ExtResource("2")
@@ -196,7 +196,7 @@ hframes = 34
 vframes = 24
 frame = 77
 
-[node name="key3" type="Sprite2D" parent="binds/select"]
+[node name="key3" type="Sprite2D" parent="binds/select" unique_id=53846412]
 position = Vector2(280, -7)
 scale = Vector2(2, 2)
 texture = ExtResource("2")
@@ -205,7 +205,7 @@ hframes = 34
 vframes = 24
 frame = 235
 
-[node name="key4" type="Sprite2D" parent="binds/select"]
+[node name="key4" type="Sprite2D" parent="binds/select" unique_id=950032333]
 position = Vector2(312, -7)
 scale = Vector2(2, 2)
 texture = ExtResource("2")
@@ -214,7 +214,7 @@ hframes = 34
 vframes = 24
 frame = 67
 
-[node name="back" type="Label" parent="binds"]
+[node name="back" type="Label" parent="binds" unique_id=735252292]
 layout_mode = 0
 offset_left = 20.0
 offset_top = 207.0
@@ -223,11 +223,11 @@ offset_bottom = 238.0
 theme_override_fonts/font = ExtResource("1_ubwp4")
 text = "TR_BACK"
 
-[node name="line" type="Line2D" parent="binds/back"]
+[node name="line" type="Line2D" parent="binds/back" unique_id=246893742]
 points = PackedVector2Array(0, 27, 360, 27)
 width = 1.0
 
-[node name="key" type="Sprite2D" parent="binds/back"]
+[node name="key" type="Sprite2D" parent="binds/back" unique_id=544811434]
 position = Vector2(180, -7)
 scale = Vector2(2, 2)
 texture = ExtResource("2")
@@ -236,7 +236,7 @@ hframes = 34
 vframes = 24
 frame = 48
 
-[node name="key2" type="Sprite2D" parent="binds/back"]
+[node name="key2" type="Sprite2D" parent="binds/back" unique_id=1408720296]
 position = Vector2(230, -7)
 scale = Vector2(2, 2)
 texture = ExtResource("2")
@@ -245,7 +245,7 @@ hframes = 34
 vframes = 24
 frame = 78
 
-[node name="key3" type="Sprite2D" parent="binds/back"]
+[node name="key3" type="Sprite2D" parent="binds/back" unique_id=452675270]
 visible = false
 position = Vector2(280, -7)
 scale = Vector2(2, 2)
@@ -255,7 +255,7 @@ hframes = 34
 vframes = 24
 frame = 77
 
-[node name="nav" type="Label" parent="binds"]
+[node name="nav" type="Label" parent="binds" unique_id=7041177]
 layout_mode = 0
 offset_left = 20.0
 offset_top = 247.0
@@ -264,11 +264,11 @@ offset_bottom = 278.0
 theme_override_fonts/font = ExtResource("1_ubwp4")
 text = "TR_NAV"
 
-[node name="line" type="Line2D" parent="binds/nav"]
+[node name="line" type="Line2D" parent="binds/nav" unique_id=776824961]
 points = PackedVector2Array(0, 27, 360, 27)
 width = 1.0
 
-[node name="key" type="Sprite2D" parent="binds/nav"]
+[node name="key" type="Sprite2D" parent="binds/nav" unique_id=1320091205]
 position = Vector2(130, -7)
 scale = Vector2(2, 2)
 texture = ExtResource("2")
@@ -277,7 +277,7 @@ hframes = 34
 vframes = 24
 frame = 253
 
-[node name="key2" type="Sprite2D" parent="binds/nav"]
+[node name="key2" type="Sprite2D" parent="binds/nav" unique_id=399528288]
 position = Vector2(180, -7)
 scale = Vector2(2, 2)
 texture = ExtResource("2")
@@ -286,7 +286,7 @@ hframes = 34
 vframes = 24
 frame = 68
 
-[node name="key3" type="Sprite2D" parent="binds/nav"]
+[node name="key3" type="Sprite2D" parent="binds/nav" unique_id=1200370218]
 position = Vector2(230, -7)
 scale = Vector2(2, 2)
 texture = ExtResource("2")
@@ -295,7 +295,7 @@ hframes = 34
 vframes = 24
 frame = 166
 
-[node name="key4" type="Sprite2D" parent="binds/nav"]
+[node name="key4" type="Sprite2D" parent="binds/nav" unique_id=554471476]
 position = Vector2(265, -7)
 scale = Vector2(2, 2)
 texture = ExtResource("2")
@@ -304,7 +304,7 @@ hframes = 34
 vframes = 24
 frame = 167
 
-[node name="key5" type="Sprite2D" parent="binds/nav"]
+[node name="key5" type="Sprite2D" parent="binds/nav" unique_id=22608193]
 position = Vector2(300, -7)
 scale = Vector2(2, 2)
 texture = ExtResource("2")
@@ -313,7 +313,7 @@ hframes = 34
 vframes = 24
 frame = 168
 
-[node name="key6" type="Sprite2D" parent="binds/nav"]
+[node name="key6" type="Sprite2D" parent="binds/nav" unique_id=585025496]
 position = Vector2(335, -7)
 scale = Vector2(2, 2)
 texture = ExtResource("2")
@@ -322,7 +322,7 @@ hframes = 34
 vframes = 24
 frame = 169
 
-[node name="menu" type="Label" parent="binds"]
+[node name="menu" type="Label" parent="binds" unique_id=1137033806]
 layout_mode = 0
 offset_left = 20.0
 offset_top = 287.0
@@ -331,11 +331,11 @@ offset_bottom = 318.0
 theme_override_fonts/font = ExtResource("1_ubwp4")
 text = "TR_MENU"
 
-[node name="line" type="Line2D" parent="binds/menu"]
+[node name="line" type="Line2D" parent="binds/menu" unique_id=1781337295]
 points = PackedVector2Array(0, 27, 360, 27)
 width = 1.0
 
-[node name="key" type="Sprite2D" parent="binds/menu"]
+[node name="key" type="Sprite2D" parent="binds/menu" unique_id=822811214]
 position = Vector2(180, -7)
 scale = Vector2(2, 2)
 texture = ExtResource("2")
@@ -344,7 +344,7 @@ hframes = 34
 vframes = 24
 frame = 651
 
-[node name="key2" type="Sprite2D" parent="binds/menu"]
+[node name="key2" type="Sprite2D" parent="binds/menu" unique_id=1265559794]
 position = Vector2(230, -7)
 scale = Vector2(2, 2)
 texture = ExtResource("2")
@@ -353,7 +353,7 @@ hframes = 34
 vframes = 24
 frame = 155
 
-[node name="key3" type="Sprite2D" parent="binds/menu"]
+[node name="key3" type="Sprite2D" parent="binds/menu" unique_id=1510124765]
 position = Vector2(280, -7)
 scale = Vector2(2, 2)
 texture = ExtResource("2")
@@ -362,7 +362,7 @@ hframes = 34
 vframes = 24
 frame = 17
 
-[node name="end_turn" type="Label" parent="binds"]
+[node name="end_turn" type="Label" parent="binds" unique_id=537724588]
 layout_mode = 0
 offset_left = 20.0
 offset_top = 327.0
@@ -371,11 +371,11 @@ offset_bottom = 358.0
 theme_override_fonts/font = ExtResource("1_ubwp4")
 text = "TR_END_TURN"
 
-[node name="line" type="Line2D" parent="binds/end_turn"]
+[node name="line" type="Line2D" parent="binds/end_turn" unique_id=253443790]
 points = PackedVector2Array(0, 27, 360, 27)
 width = 1.0
 
-[node name="key" type="Sprite2D" parent="binds/end_turn"]
+[node name="key" type="Sprite2D" parent="binds/end_turn" unique_id=1242839161]
 position = Vector2(180, -7)
 scale = Vector2(2, 2)
 texture = ExtResource("2")
@@ -384,7 +384,7 @@ hframes = 34
 vframes = 24
 frame = 50
 
-[node name="key2" type="Sprite2D" parent="binds/end_turn"]
+[node name="key2" type="Sprite2D" parent="binds/end_turn" unique_id=80902444]
 position = Vector2(230, -7)
 scale = Vector2(2, 2)
 texture = ExtResource("2")
@@ -393,7 +393,7 @@ hframes = 34
 vframes = 24
 frame = 157
 
-[node name="key3" type="Sprite2D" parent="binds/end_turn"]
+[node name="key3" type="Sprite2D" parent="binds/end_turn" unique_id=1345007531]
 visible = false
 position = Vector2(280, -7)
 scale = Vector2(2, 2)
@@ -403,7 +403,7 @@ hframes = 34
 vframes = 24
 frame = 79
 
-[node name="unit_stats" type="Label" parent="binds"]
+[node name="unit_stats" type="Label" parent="binds" unique_id=1662179283]
 layout_mode = 0
 offset_left = 20.0
 offset_top = 367.0
@@ -412,11 +412,11 @@ offset_bottom = 398.0
 theme_override_fonts/font = ExtResource("1_ubwp4")
 text = "TR_UNIT_STATS"
 
-[node name="line" type="Line2D" parent="binds/unit_stats"]
+[node name="line" type="Line2D" parent="binds/unit_stats" unique_id=1956867942]
 points = PackedVector2Array(0, 27, 360, 27)
 width = 1.0
 
-[node name="key" type="Sprite2D" parent="binds/unit_stats"]
+[node name="key" type="Sprite2D" parent="binds/unit_stats" unique_id=401407248]
 position = Vector2(180, -7)
 scale = Vector2(2, 2)
 texture = ExtResource("2")
@@ -425,7 +425,7 @@ hframes = 34
 vframes = 24
 frame = 49
 
-[node name="key2" type="Sprite2D" parent="binds/unit_stats"]
+[node name="key2" type="Sprite2D" parent="binds/unit_stats" unique_id=1691548770]
 position = Vector2(230, -7)
 scale = Vector2(2, 2)
 texture = ExtResource("2")
@@ -434,7 +434,7 @@ hframes = 34
 vframes = 24
 frame = 156
 
-[node name="key3" type="Sprite2D" parent="binds/unit_stats"]
+[node name="key3" type="Sprite2D" parent="binds/unit_stats" unique_id=980920829]
 visible = false
 position = Vector2(280, -7)
 scale = Vector2(2, 2)

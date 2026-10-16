@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://4fm2h6kocq46"]
+[gd_scene format=3 uid="uid://4fm2h6kocq46"]
 
 [ext_resource type="Script" uid="uid://25b1hbrqikr0" path="res://scenes/ui/save/saves.gd" id="2"]
 [ext_resource type="Texture2D" uid="uid://thnrfs1tirjj" path="res://assets/gui/menu/backgrounds/main_panel.png" id="2_ehj22"]
@@ -126,11 +126,11 @@ _data = {
 &"show": SubResource("3")
 }
 
-[node name="saves" type="Node2D"]
+[node name="saves" type="Node2D" unique_id=433540319]
 visible = false
 script = ExtResource("2")
 
-[node name="background" type="NinePatchRect" parent="."]
+[node name="background" type="NinePatchRect" parent="." unique_id=517679287]
 offset_left = -600.0
 offset_top = -350.0
 offset_right = 600.0
@@ -143,7 +143,7 @@ patch_margin_bottom = 8
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 
-[node name="widgets" type="Control" parent="."]
+[node name="widgets" type="Control" parent="." unique_id=133310349]
 layout_mode = 3
 anchors_preset = 0
 offset_left = -600.0
@@ -151,7 +151,7 @@ offset_top = -350.0
 offset_right = 600.0
 offset_bottom = 350.0
 
-[node name="cancel_button" type="TextureButton" parent="widgets"]
+[node name="cancel_button" type="TextureButton" parent="widgets" unique_id=747250627]
 layout_mode = 0
 offset_left = 25.0
 offset_top = 640.0
@@ -162,7 +162,7 @@ texture_pressed = ExtResource("4_3ivj0")
 texture_hover = ExtResource("5_4wdho")
 texture_focused = ExtResource("5_4wdho")
 
-[node name="label" type="Label" parent="widgets/cancel_button"]
+[node name="label" type="Label" parent="widgets/cancel_button" unique_id=167725313]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -174,7 +174,7 @@ text = "TR_CANCEL"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="map_list_background" type="NinePatchRect" parent="widgets"]
+[node name="map_list_background" type="NinePatchRect" parent="widgets" unique_id=596559300]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -190,62 +190,62 @@ patch_margin_bottom = 5
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 
-[node name="save_list" type="Control" parent="widgets"]
+[node name="save_list" type="Control" parent="widgets" unique_id=1676215242]
 anchors_preset = 0
 offset_left = 30.0
 offset_top = 30.0
 offset_right = 1170.0
 offset_bottom = 530.0
 
-[node name="entry0" parent="widgets/save_list" instance=ExtResource("3")]
+[node name="entry0" parent="widgets/save_list" unique_id=2140655103 instance=ExtResource("3")]
 layout_mode = 0
 
-[node name="entry1" parent="widgets/save_list" instance=ExtResource("3")]
+[node name="entry1" parent="widgets/save_list" unique_id=1015744633 instance=ExtResource("3")]
 layout_mode = 0
 offset_top = 50.0
 offset_bottom = 100.0
 
-[node name="entry2" parent="widgets/save_list" instance=ExtResource("3")]
+[node name="entry2" parent="widgets/save_list" unique_id=294668829 instance=ExtResource("3")]
 layout_mode = 0
 offset_top = 100.0
 offset_bottom = 150.0
 
-[node name="entry3" parent="widgets/save_list" instance=ExtResource("3")]
+[node name="entry3" parent="widgets/save_list" unique_id=1084363728 instance=ExtResource("3")]
 layout_mode = 0
 offset_top = 150.0
 offset_bottom = 200.0
 
-[node name="entry4" parent="widgets/save_list" instance=ExtResource("3")]
+[node name="entry4" parent="widgets/save_list" unique_id=273604547 instance=ExtResource("3")]
 layout_mode = 0
 offset_top = 200.0
 offset_bottom = 250.0
 
-[node name="entry5" parent="widgets/save_list" instance=ExtResource("3")]
+[node name="entry5" parent="widgets/save_list" unique_id=264392622 instance=ExtResource("3")]
 layout_mode = 0
 offset_top = 250.0
 offset_bottom = 300.0
 
-[node name="entry6" parent="widgets/save_list" instance=ExtResource("3")]
+[node name="entry6" parent="widgets/save_list" unique_id=647071394 instance=ExtResource("3")]
 layout_mode = 0
 offset_top = 300.0
 offset_bottom = 350.0
 
-[node name="entry7" parent="widgets/save_list" instance=ExtResource("3")]
+[node name="entry7" parent="widgets/save_list" unique_id=380217168 instance=ExtResource("3")]
 layout_mode = 0
 offset_top = 350.0
 offset_bottom = 400.0
 
-[node name="entry8" parent="widgets/save_list" instance=ExtResource("3")]
+[node name="entry8" parent="widgets/save_list" unique_id=277694091 instance=ExtResource("3")]
 layout_mode = 0
 offset_top = 400.0
 offset_bottom = 450.0
 
-[node name="entry9" parent="widgets/save_list" instance=ExtResource("3")]
+[node name="entry9" parent="widgets/save_list" unique_id=485653115 instance=ExtResource("3")]
 layout_mode = 0
 offset_top = 450.0
 offset_bottom = 500.0
 
-[node name="list_prev" type="TextureButton" parent="widgets"]
+[node name="list_prev" type="TextureButton" parent="widgets" unique_id=1248420352]
 layout_mode = 0
 offset_left = 30.0
 offset_top = 540.0
@@ -257,7 +257,7 @@ texture_pressed = ExtResource("4_3ivj0")
 texture_hover = ExtResource("5_4wdho")
 texture_focused = ExtResource("5_4wdho")
 
-[node name="label" type="Label" parent="widgets/list_prev"]
+[node name="label" type="Label" parent="widgets/list_prev" unique_id=492610445]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -269,7 +269,7 @@ text = "TR_PREV"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="list_next" type="TextureButton" parent="widgets"]
+[node name="list_next" type="TextureButton" parent="widgets" unique_id=1915010984]
 layout_mode = 0
 offset_left = 980.0
 offset_top = 540.0
@@ -281,7 +281,7 @@ texture_pressed = ExtResource("4_3ivj0")
 texture_hover = ExtResource("5_4wdho")
 texture_focused = ExtResource("5_4wdho")
 
-[node name="label" type="Label" parent="widgets/list_next"]
+[node name="label" type="Label" parent="widgets/list_next" unique_id=1284872287]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -293,7 +293,7 @@ text = "TR_NEXT"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="new_save_button" type="TextureButton" parent="widgets"]
+[node name="new_save_button" type="TextureButton" parent="widgets" unique_id=2090704236]
 layout_mode = 0
 anchor_left = 0.5
 anchor_top = 1.0
@@ -308,7 +308,7 @@ texture_pressed = ExtResource("10_qqsql")
 texture_hover = ExtResource("11_3vuh8")
 texture_focused = ExtResource("11_3vuh8")
 
-[node name="label" type="Label" parent="widgets/new_save_button"]
+[node name="label" type="Label" parent="widgets/new_save_button" unique_id=1976645574]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -320,7 +320,7 @@ text = "TR_NEW_SAVE"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="load_button" type="TextureButton" parent="widgets"]
+[node name="load_button" type="TextureButton" parent="widgets" unique_id=1632729783]
 layout_mode = 0
 offset_left = 980.0
 offset_top = 640.0
@@ -331,7 +331,7 @@ texture_pressed = ExtResource("4_3ivj0")
 texture_hover = ExtResource("5_4wdho")
 texture_focused = ExtResource("5_4wdho")
 
-[node name="label" type="Label" parent="widgets/load_button"]
+[node name="label" type="Label" parent="widgets/load_button" unique_id=1487873515]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -343,7 +343,7 @@ text = "TR_LOAD"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="save_button" type="TextureButton" parent="widgets"]
+[node name="save_button" type="TextureButton" parent="widgets" unique_id=420201059]
 layout_mode = 0
 offset_left = 780.0
 offset_top = 640.0
@@ -354,7 +354,7 @@ texture_pressed = ExtResource("4_3ivj0")
 texture_hover = ExtResource("5_4wdho")
 texture_focused = ExtResource("5_4wdho")
 
-[node name="label" type="Label" parent="widgets/save_button"]
+[node name="label" type="Label" parent="widgets/save_button" unique_id=1039170389]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -366,10 +366,8 @@ text = "TR_SAVE"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="animations" type="AnimationPlayer" parent="."]
-libraries = {
-"": SubResource("AnimationLibrary_ylvri")
-}
+[node name="animations" type="AnimationPlayer" parent="." unique_id=1754784388]
+libraries/ = SubResource("AnimationLibrary_ylvri")
 speed_scale = 4.0
 
 [connection signal="pressed" from="widgets/cancel_button" to="." method="execute_cancel"]

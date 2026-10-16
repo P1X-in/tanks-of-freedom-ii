@@ -1,11 +1,11 @@
-[gd_scene load_steps=4 format=3 uid="uid://ck7huk1namnnd"]
+[gd_scene format=3 uid="uid://ck7huk1namnnd"]
 
 [ext_resource type="ArrayMesh" uid="uid://bey2w3uwyvqr5" path="res://assets/terrain/snowlands/snow_tile.obj" id="2_7ywra"]
 [ext_resource type="PackedScene" uid="uid://cx8fo1iuv1i0n" path="res://scenes/tiles/tile.tscn" id="3"]
 [ext_resource type="Material" uid="uid://dsu36bregabs6" path="res://assets/materials/arne32.tres" id="3_c4ul1"]
 
-[node name="tile" instance=ExtResource("3")]
+[node name="tile" unique_id=1702484646 instance=ExtResource("3")]
 
-[node name="mesh" parent="." index="0"]
+[node name="mesh" parent="." index="0" unique_id=95862821]
 mesh = ExtResource("2_7ywra")
 surface_material_override/0 = ExtResource("3_c4ul1")

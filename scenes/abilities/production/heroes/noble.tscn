@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://bmcfd230usxlt"]
+[gd_scene format=3 uid="uid://bmcfd230usxlt"]
 
 [ext_resource type="PackedScene" uid="uid://ctxv8fgnc2oo8" path="res://scenes/abilities/production/heroes/hero.tscn" id="1"]
 
-[node name="noble" instance=ExtResource("1")]
+[node name="noble" unique_id=403605780 instance=ExtResource("1")]
+template_name = "hero_noble"
 label = "TR_NOBLE"
 ap_cost = 150
-template_name = "hero_noble"

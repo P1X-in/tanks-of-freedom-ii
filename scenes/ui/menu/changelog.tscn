@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://bs2u3kr8ll868"]
+[gd_scene format=3 uid="uid://bs2u3kr8ll868"]
 
 [ext_resource type="Script" uid="uid://bf2ckro62rs1w" path="res://scenes/ui/menu/changelog.gd" id="1_p3c6l"]
 [ext_resource type="Texture2D" uid="uid://thnrfs1tirjj" path="res://assets/gui/menu/backgrounds/main_panel.png" id="2_u0cw5"]
@@ -145,7 +145,7 @@ _data = {
 &"show": SubResource("2")
 }
 
-[node name="changelog" type="Control"]
+[node name="changelog" type="Control" unique_id=1300216889]
 visible = false
 modulate = Color(1, 1, 1, 0)
 layout_mode = 3
@@ -156,7 +156,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_p3c6l")
 
-[node name="background" type="NinePatchRect" parent="."]
+[node name="background" type="NinePatchRect" parent="." unique_id=275334159]
 layout_mode = 0
 offset_left = -400.0
 offset_top = -300.0
@@ -170,14 +170,14 @@ patch_margin_bottom = 8
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 
-[node name="widgets" type="Control" parent="."]
+[node name="widgets" type="Control" parent="." unique_id=847030417]
 anchors_preset = 0
 offset_left = -400.0
 offset_top = -300.0
 offset_right = 400.0
 offset_bottom = 300.0
 
-[node name="ScrollContainer" type="ScrollContainer" parent="widgets"]
+[node name="ScrollContainer" type="ScrollContainer" parent="widgets" unique_id=1444648752]
 clip_contents = false
 layout_mode = 1
 anchors_preset = 15
@@ -192,7 +192,7 @@ grow_vertical = 2
 mouse_filter = 2
 horizontal_scroll_mode = 0
 
-[node name="RichTextLabel" type="RichTextLabel" parent="widgets/ScrollContainer"]
+[node name="RichTextLabel" type="RichTextLabel" parent="widgets/ScrollContainer" unique_id=158165545]
 custom_minimum_size = Vector2(760, 510)
 layout_mode = 2
 bbcode_enabled = true
@@ -252,7 +252,7 @@ text = "[b]### 1.0.8[/b]
 - Fixed a bug preventing maps from being uploaded
 - Fixed a bug that caused the game to softlock when it could not connect to online relay"
 
-[node name="back_button" type="TextureButton" parent="widgets"]
+[node name="back_button" type="TextureButton" parent="widgets" unique_id=1800441412]
 layout_mode = 0
 offset_left = 305.0
 offset_top = 545.0
@@ -263,7 +263,7 @@ texture_pressed = ExtResource("5_uc3gr")
 texture_hover = ExtResource("6_pxy1y")
 texture_focused = ExtResource("6_pxy1y")
 
-[node name="label" type="Label" parent="widgets/back_button"]
+[node name="label" type="Label" parent="widgets/back_button" unique_id=1855562925]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -275,11 +275,9 @@ text = "TR_BACK"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="animations" type="AnimationPlayer" parent="."]
+[node name="animations" type="AnimationPlayer" parent="." unique_id=269563860]
 reset_on_save = false
-libraries = {
-&"": SubResource("AnimationLibrary_3nwki")
-}
+libraries/ = SubResource("AnimationLibrary_3nwki")
 speed_scale = 4.0
 
 [connection signal="pressed" from="widgets/back_button" to="." method="_on_back_button_pressed"]

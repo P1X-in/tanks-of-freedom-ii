@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://cxxtuldmnlg48"]
+[gd_scene format=3 uid="uid://cxxtuldmnlg48"]
 
 [ext_resource type="Script" uid="uid://b1y6gyhfjkuf0" path="res://scenes/ui/multiplayer/server_panel.gd" id="1_ticp1"]
 [ext_resource type="Texture2D" uid="uid://4ccwqkvp01tf" path="res://assets/gui/menu/backgrounds/sub_panel.png" id="2_kehx0"]
@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://dk8ep1qsmga0q" path="res://assets/gui/menu/buttons/buttonMed_brown_hover.png" id="5_8sdrw"]
 [ext_resource type="FontFile" uid="uid://btstgc45ggura" path="res://assets/fonts/courier.tres" id="6_pxgvn"]
 
-[node name="server_panel" type="Control"]
+[node name="server_panel" type="Control" unique_id=1518270181]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -19,11 +19,13 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ticp1")
 
-[node name="background" type="NinePatchRect" parent="."]
+[node name="background" type="NinePatchRect" parent="." unique_id=1004218264]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 texture = ExtResource("2_kehx0")
 patch_margin_left = 5
 patch_margin_top = 5
@@ -32,7 +34,8 @@ patch_margin_bottom = 5
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 
-[node name="name" type="Label" parent="."]
+[node name="name" type="Label" parent="." unique_id=1436933739]
+layout_mode = 0
 offset_left = 50.0
 offset_top = 3.0
 offset_right = 700.0
@@ -42,7 +45,8 @@ theme_override_font_sizes/font_size = 30
 text = "TR_UNASSIGNED"
 vertical_alignment = 1
 
-[node name="capacity" type="Label" parent="."]
+[node name="capacity" type="Label" parent="." unique_id=561048378]
+layout_mode = 0
 offset_left = 700.0
 offset_top = 3.0
 offset_right = 934.0
@@ -52,7 +56,8 @@ theme_override_font_sizes/font_size = 30
 text = "0/0"
 vertical_alignment = 1
 
-[node name="join" type="TextureButton" parent="."]
+[node name="join" type="TextureButton" parent="." unique_id=256661293]
+layout_mode = 0
 offset_left = 800.0
 offset_top = 10.0
 offset_right = 990.0
@@ -62,7 +67,7 @@ texture_pressed = ExtResource("4_ddw2w")
 texture_hover = ExtResource("5_8sdrw")
 texture_focused = ExtResource("5_8sdrw")
 
-[node name="label" type="Label" parent="join"]
+[node name="label" type="Label" parent="join" unique_id=1244039152]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

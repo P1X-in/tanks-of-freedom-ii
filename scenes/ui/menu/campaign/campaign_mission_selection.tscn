@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=3 uid="uid://cyl32ydicrnad"]
+[gd_scene format=3 uid="uid://cyl32ydicrnad"]
 
 [ext_resource type="Script" uid="uid://csadte7d0wl66" path="res://scenes/ui/menu/campaign/campaign_mission_selection.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://thnrfs1tirjj" path="res://assets/gui/menu/backgrounds/main_panel.png" id="2_es55k"]
@@ -226,7 +226,7 @@ _data = {
 &"show": SubResource("2")
 }
 
-[node name="campaign_mission_selection" type="Control"]
+[node name="campaign_mission_selection" type="Control" unique_id=140806306]
 visible = false
 layout_mode = 3
 anchors_preset = 15
@@ -236,7 +236,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1")
 
-[node name="background" type="NinePatchRect" parent="."]
+[node name="background" type="NinePatchRect" parent="." unique_id=242693217]
 layout_mode = 0
 offset_left = -600.0
 offset_top = -350.0
@@ -250,14 +250,14 @@ patch_margin_bottom = 8
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 
-[node name="widgets" type="Control" parent="."]
+[node name="widgets" type="Control" parent="." unique_id=196071343]
 anchors_preset = 0
 offset_left = -600.0
 offset_top = -350.0
 offset_right = 600.0
 offset_bottom = 350.0
 
-[node name="background" type="NinePatchRect" parent="widgets"]
+[node name="background" type="NinePatchRect" parent="widgets" unique_id=1334266731]
 layout_mode = 0
 offset_left = 110.0
 offset_top = 95.0
@@ -271,40 +271,40 @@ patch_margin_bottom = 5
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 
-[node name="map_view" type="Sprite2D" parent="widgets"]
+[node name="map_view" type="Sprite2D" parent="widgets" unique_id=4799089]
 texture_filter = 4
 position = Vector2(600, 350)
 texture = SubResource("ViewportTexture_ppni4")
 
-[node name="map_viewport" type="SubViewport" parent="widgets"]
+[node name="map_viewport" type="SubViewport" parent="widgets" unique_id=814645844]
 disable_3d = true
 own_world_3d = true
 size = Vector2i(960, 487)
 
-[node name="map" type="Sprite2D" parent="widgets/map_viewport"]
+[node name="map" type="Sprite2D" parent="widgets/map_viewport" unique_id=745383306]
 texture_filter = 4
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("3")
 centered = false
 
-[node name="map_override" type="Sprite2D" parent="widgets/map_viewport"]
+[node name="map_override" type="Sprite2D" parent="widgets/map_viewport" unique_id=2087124843]
 visible = false
 texture = ExtResource("3")
 centered = false
 
-[node name="missions_anchor" type="Control" parent="widgets/map_viewport"]
+[node name="missions_anchor" type="Control" parent="widgets/map_viewport" unique_id=991856435]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 960.0
 offset_bottom = 487.0
 
-[node name="camera" type="Camera2D" parent="widgets/map_viewport"]
+[node name="camera" type="Camera2D" parent="widgets/map_viewport" unique_id=1837881069]
 limit_left = 0
 limit_top = 0
 limit_right = 960
 limit_bottom = 487
 
-[node name="back_button" type="TextureButton" parent="widgets"]
+[node name="back_button" type="TextureButton" parent="widgets" unique_id=141714036]
 layout_mode = 0
 offset_left = 380.0
 offset_top = 645.0
@@ -315,7 +315,7 @@ texture_pressed = ExtResource("6_64pnk")
 texture_hover = ExtResource("7_j6s3u")
 texture_focused = ExtResource("7_j6s3u")
 
-[node name="label" type="Label" parent="widgets/back_button"]
+[node name="label" type="Label" parent="widgets/back_button" unique_id=655516521]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -327,7 +327,7 @@ text = "TR_BACK"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="select_button" type="TextureButton" parent="widgets"]
+[node name="select_button" type="TextureButton" parent="widgets" unique_id=1736102191]
 layout_mode = 0
 offset_left = 630.0
 offset_top = 645.0
@@ -338,7 +338,7 @@ texture_pressed = ExtResource("6_64pnk")
 texture_hover = ExtResource("7_j6s3u")
 texture_focused = ExtResource("7_j6s3u")
 
-[node name="label" type="Label" parent="widgets/select_button"]
+[node name="label" type="Label" parent="widgets/select_button" unique_id=612174288]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -350,7 +350,7 @@ text = "TR_SELECT"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="prev_button" type="TextureButton" parent="widgets"]
+[node name="prev_button" type="TextureButton" parent="widgets" unique_id=2103587289]
 layout_mode = 0
 offset_left = 35.0
 offset_top = 308.0
@@ -362,16 +362,16 @@ texture_pressed = ExtResource("10_cbjjd")
 texture_hover = ExtResource("11_3oxor")
 texture_focused = ExtResource("11_3oxor")
 
-[node name="anchor" type="Control" parent="widgets/prev_button"]
+[node name="anchor" type="Control" parent="widgets/prev_button" unique_id=1882019682]
 anchors_preset = 0
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 
-[node name="arrow_left" parent="widgets/prev_button/anchor" instance=ExtResource("4")]
+[node name="arrow_left" parent="widgets/prev_button/anchor" unique_id=781223465 instance=ExtResource("4")]
 
-[node name="next_button" type="TextureButton" parent="widgets"]
+[node name="next_button" type="TextureButton" parent="widgets" unique_id=2049018747]
 layout_mode = 0
 offset_left = 1085.0
 offset_top = 308.0
@@ -383,16 +383,16 @@ texture_pressed = ExtResource("10_cbjjd")
 texture_hover = ExtResource("11_3oxor")
 texture_focused = ExtResource("11_3oxor")
 
-[node name="anchor" type="Control" parent="widgets/next_button"]
+[node name="anchor" type="Control" parent="widgets/next_button" unique_id=410908080]
 anchors_preset = 0
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 
-[node name="arrow_right" parent="widgets/next_button/anchor" instance=ExtResource("5")]
+[node name="arrow_right" parent="widgets/next_button/anchor" unique_id=296489343 instance=ExtResource("5")]
 
-[node name="title" type="Label" parent="widgets"]
+[node name="title" type="Label" parent="widgets" unique_id=1987380175]
 layout_mode = 0
 offset_left = 40.0
 offset_top = 40.0
@@ -404,20 +404,21 @@ text = "Campaign Title"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="medal" parent="widgets" instance=ExtResource("7")]
+[node name="medal" parent="widgets" unique_id=153961281 instance=ExtResource("7")]
 visible = false
 position = Vector2(40, 50)
 scale = Vector2(2, 2)
 offset = Vector2(60, 53)
 
-[node name="medal_whiteout" parent="widgets" instance=ExtResource("7")]
+[node name="medal_whiteout" parent="widgets" unique_id=1290030733 instance=ExtResource("7")]
 modulate = Color(1, 1, 1, 0)
 position = Vector2(40, 50)
 scale = Vector2(2, 2)
 texture = ExtResource("8")
 offset = Vector2(60, 53)
 
-[node name="zoom_in_button" type="TextureButton" parent="widgets"]
+[node name="zoom_in_button" type="TextureButton" parent="widgets" unique_id=984885026]
+layout_mode = 0
 offset_left = 1032.0
 offset_top = 580.0
 offset_right = 1068.0
@@ -427,7 +428,7 @@ texture_pressed = ExtResource("18_f2m1f")
 texture_hover = ExtResource("19_icgj7")
 texture_focused = ExtResource("19_icgj7")
 
-[node name="label" type="Label" parent="widgets/zoom_in_button"]
+[node name="label" type="Label" parent="widgets/zoom_in_button" unique_id=1823792012]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -439,7 +440,8 @@ text = "+"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="zoom_out_button" type="TextureButton" parent="widgets"]
+[node name="zoom_out_button" type="TextureButton" parent="widgets" unique_id=461284138]
+layout_mode = 0
 offset_left = 982.0
 offset_top = 580.0
 offset_right = 1018.0
@@ -449,7 +451,7 @@ texture_pressed = ExtResource("18_f2m1f")
 texture_hover = ExtResource("19_icgj7")
 texture_focused = ExtResource("19_icgj7")
 
-[node name="label" type="Label" parent="widgets/zoom_out_button"]
+[node name="label" type="Label" parent="widgets/zoom_out_button" unique_id=804594554]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -461,10 +463,8 @@ text = "-"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="animations" type="AnimationPlayer" parent="."]
-libraries = {
-"": SubResource("AnimationLibrary_h4u4c")
-}
+[node name="animations" type="AnimationPlayer" parent="." unique_id=10673202]
+libraries/ = SubResource("AnimationLibrary_h4u4c")
 speed_scale = 4.0
 
 [connection signal="pressed" from="widgets/back_button" to="." method="_on_back_button_pressed"]

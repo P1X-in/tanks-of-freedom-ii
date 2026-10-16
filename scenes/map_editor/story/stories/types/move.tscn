@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://cxb3sdpck3fyf"]
+[gd_scene format=3 uid="uid://cxb3sdpck3fyf"]
 
 [ext_resource type="PackedScene" uid="uid://cyrjqlsuuv5" path="res://scenes/map_editor/story/stories/types/base_edit_action.tscn" id="1_oryes"]
 [ext_resource type="Script" uid="uid://bwr45xw5r0u43" path="res://scenes/map_editor/story/stories/types/move.gd" id="2_ry15m"]
@@ -8,10 +8,10 @@
 [ext_resource type="Texture2D" uid="uid://bewr0f1ty1b3v" path="res://assets/gui/menu/buttons/buttonSquareSmall_brown_hover.png" id="6_d76k3"]
 [ext_resource type="PackedScene" uid="uid://gxr1dxy4v75y" path="res://scenes/ui/icons/pen.tscn" id="7_0bndb"]
 
-[node name="Move" instance=ExtResource("1_oryes")]
+[node name="Move" unique_id=1815662938 instance=ExtResource("1_oryes")]
 script = ExtResource("2_ry15m")
 
-[node name="who" type="Label" parent="." index="4"]
+[node name="who" type="Label" parent="." index="4" unique_id=1735987184]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -25,7 +25,7 @@ theme_override_fonts/font = ExtResource("3_efh7r")
 text = "TR_WHO"
 vertical_alignment = 1
 
-[node name="x" type="LineEdit" parent="who" index="0"]
+[node name="x" type="LineEdit" parent="who" index="0" unique_id=1247486096]
 layout_mode = 0
 offset_left = 395.0
 offset_right = 465.0
@@ -34,7 +34,7 @@ placeholder_text = "X"
 alignment = 1
 max_length = 2
 
-[node name="y" type="LineEdit" parent="who" index="1"]
+[node name="y" type="LineEdit" parent="who" index="1" unique_id=939582314]
 layout_mode = 0
 offset_left = 470.0
 offset_right = 540.0
@@ -43,7 +43,7 @@ placeholder_text = "Y"
 alignment = 1
 max_length = 2
 
-[node name="who_picker_button" type="TextureButton" parent="who" index="2"]
+[node name="who_picker_button" type="TextureButton" parent="who" index="2" unique_id=1115421134]
 layout_mode = 0
 offset_left = 350.0
 offset_right = 386.0
@@ -53,7 +53,7 @@ texture_pressed = ExtResource("5_tw0dr")
 texture_hover = ExtResource("6_d76k3")
 texture_focused = ExtResource("6_d76k3")
 
-[node name="anchor" type="Control" parent="who/who_picker_button" index="0"]
+[node name="anchor" type="Control" parent="who/who_picker_button" index="0" unique_id=1242637379]
 anchors_preset = 0
 anchor_left = 0.5
 anchor_top = 0.5
@@ -62,9 +62,9 @@ anchor_bottom = 0.5
 offset_top = -2.0
 offset_bottom = -2.0
 
-[node name="hourglass" parent="who/who_picker_button/anchor" index="0" instance=ExtResource("7_0bndb")]
+[node name="hourglass" parent="who/who_picker_button/anchor" index="0" unique_id=1109726884 instance=ExtResource("7_0bndb")]
 
-[node name="where" type="Label" parent="." index="5"]
+[node name="where" type="Label" parent="." index="5" unique_id=2019025566]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -78,7 +78,7 @@ theme_override_fonts/font = ExtResource("3_efh7r")
 text = "TR_WHERE"
 vertical_alignment = 1
 
-[node name="x" type="LineEdit" parent="where" index="0"]
+[node name="x" type="LineEdit" parent="where" index="0" unique_id=1263339989]
 layout_mode = 0
 offset_left = 395.0
 offset_right = 465.0
@@ -87,7 +87,7 @@ placeholder_text = "X"
 alignment = 1
 max_length = 2
 
-[node name="y" type="LineEdit" parent="where" index="1"]
+[node name="y" type="LineEdit" parent="where" index="1" unique_id=1063563951]
 layout_mode = 0
 offset_left = 470.0
 offset_right = 540.0
@@ -96,7 +96,7 @@ placeholder_text = "Y"
 alignment = 1
 max_length = 2
 
-[node name="where_picker_button" type="TextureButton" parent="where" index="2"]
+[node name="where_picker_button" type="TextureButton" parent="where" index="2" unique_id=154565075]
 layout_mode = 0
 offset_left = 350.0
 offset_right = 386.0
@@ -106,7 +106,7 @@ texture_pressed = ExtResource("5_tw0dr")
 texture_hover = ExtResource("6_d76k3")
 texture_focused = ExtResource("6_d76k3")
 
-[node name="anchor" type="Control" parent="where/where_picker_button" index="0"]
+[node name="anchor" type="Control" parent="where/where_picker_button" index="0" unique_id=4937651]
 anchors_preset = 0
 anchor_left = 0.5
 anchor_top = 0.5
@@ -115,9 +115,9 @@ anchor_bottom = 0.5
 offset_top = -2.0
 offset_bottom = -2.0
 
-[node name="hourglass" parent="where/where_picker_button/anchor" index="0" instance=ExtResource("7_0bndb")]
+[node name="hourglass" parent="where/where_picker_button/anchor" index="0" unique_id=708150994 instance=ExtResource("7_0bndb")]
 
-[node name="path" type="Label" parent="." index="6"]
+[node name="path" type="Label" parent="." index="6" unique_id=1432786406]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -131,7 +131,7 @@ theme_override_fonts/font = ExtResource("3_efh7r")
 text = "TR_PATH"
 vertical_alignment = 1
 
-[node name="path" type="LineEdit" parent="path" index="0"]
+[node name="path" type="LineEdit" parent="path" index="0" unique_id=575970663]
 layout_mode = 0
 offset_left = 350.0
 offset_right = 540.0

@@ -1,17 +1,17 @@
-[gd_scene load_steps=4 format=3 uid="uid://dgbijxxe8g7qv"]
+[gd_scene format=3 uid="uid://dgbijxxe8g7qv"]
 
 [ext_resource type="ArrayMesh" uid="uid://cliejenmqtm6e" path="res://assets/gui/menu/logo.obj" id="1"]
 [ext_resource type="Material" uid="uid://dsu36bregabs6" path="res://assets/materials/arne32.tres" id="2"]
 [ext_resource type="ArrayMesh" uid="uid://21mp0m0njjj5" path="res://assets/gui/menu/logo2.obj" id="3"]
 
-[node name="logo" type="Node3D"]
+[node name="logo" type="Node3D" unique_id=1555890177]
 
-[node name="mesh" type="MeshInstance3D" parent="."]
+[node name="mesh" type="MeshInstance3D" parent="." unique_id=22037273]
 visible = false
 mesh = ExtResource("1")
 surface_material_override/0 = ExtResource("2")
 
-[node name="mesh2" type="MeshInstance3D" parent="."]
+[node name="mesh2" type="MeshInstance3D" parent="." unique_id=1412367236]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 1, 0, 0, 0)
 mesh = ExtResource("3")
 surface_material_override/0 = ExtResource("2")

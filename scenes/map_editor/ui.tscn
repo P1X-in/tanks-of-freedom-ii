@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://c0go1rlnp6vju"]
+[gd_scene format=3 uid="uid://c0go1rlnp6vju"]
 
 [ext_resource type="Script" uid="uid://bxrupabbug4k0" path="res://scenes/map_editor/ui.gd" id="1"]
 [ext_resource type="PackedScene" uid="uid://k2hh8e6861ja" path="res://scenes/map_editor/tile_view.tscn" id="2"]
@@ -133,7 +133,7 @@ _data = {
 &"show": SubResource("4")
 }
 
-[node name="ui" type="Control"]
+[node name="ui" type="Control" unique_id=1968110780]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -144,7 +144,7 @@ mouse_filter = 2
 theme = ExtResource("6")
 script = ExtResource("1")
 
-[node name="position" type="MarginContainer" parent="."]
+[node name="position" type="MarginContainer" parent="." unique_id=543643475]
 layout_mode = 0
 anchor_top = 1.0
 anchor_bottom = 1.0
@@ -157,11 +157,11 @@ theme_override_constants/margin_top = 0
 theme_override_constants/margin_right = 0
 theme_override_constants/margin_bottom = 0
 
-[node name="label" type="Label" parent="position"]
+[node name="label" type="Label" parent="position" unique_id=1082378558]
 layout_mode = 2
 text = "[0, 0]"
 
-[node name="map_name" type="MarginContainer" parent="."]
+[node name="map_name" type="MarginContainer" parent="." unique_id=450795514]
 visible = false
 layout_mode = 0
 offset_right = 30.0
@@ -171,21 +171,21 @@ theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="background" type="ColorRect" parent="map_name"]
+[node name="background" type="ColorRect" parent="map_name" unique_id=2048113023]
 layout_mode = 2
 color = Color(0.196078, 0.196078, 0.196078, 0.823529)
 
-[node name="inner" type="MarginContainer" parent="map_name"]
+[node name="inner" type="MarginContainer" parent="map_name" unique_id=1313309713]
 layout_mode = 2
 theme_override_constants/margin_left = 5
 theme_override_constants/margin_top = 0
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 0
 
-[node name="label" type="Label" parent="map_name/inner"]
+[node name="label" type="Label" parent="map_name/inner" unique_id=1453195622]
 layout_mode = 2
 
-[node name="edge_pan" type="Control" parent="."]
+[node name="edge_pan" type="Control" parent="." unique_id=2129830971]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -194,7 +194,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
 
-[node name="left" type="Control" parent="edge_pan"]
+[node name="left" type="Control" parent="edge_pan" unique_id=1815370855]
 layout_mode = 1
 anchors_preset = 9
 anchor_bottom = 1.0
@@ -202,7 +202,7 @@ offset_right = 30.0
 grow_vertical = 2
 mouse_filter = 1
 
-[node name="right" type="Control" parent="edge_pan"]
+[node name="right" type="Control" parent="edge_pan" unique_id=107028287]
 layout_mode = 1
 anchors_preset = 11
 anchor_left = 1.0
@@ -214,7 +214,7 @@ grow_horizontal = 0
 grow_vertical = 2
 mouse_filter = 1
 
-[node name="top" type="Control" parent="edge_pan"]
+[node name="top" type="Control" parent="edge_pan" unique_id=115415034]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -223,7 +223,7 @@ offset_bottom = 30.0
 grow_horizontal = 2
 mouse_filter = 1
 
-[node name="bottom" type="Control" parent="edge_pan"]
+[node name="bottom" type="Control" parent="edge_pan" unique_id=250360496]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -235,7 +235,7 @@ grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 1
 
-[node name="tile" type="MarginContainer" parent="."]
+[node name="tile" type="MarginContainer" parent="." unique_id=905590139]
 layout_mode = 0
 anchor_left = 1.0
 anchor_top = 1.0
@@ -250,39 +250,37 @@ theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 20
 
-[node name="wrapper" type="Node2D" parent="tile"]
+[node name="wrapper" type="Node2D" parent="tile" unique_id=1112487769]
 position = Vector2(100, 100)
 
-[node name="tile_view_prev" parent="tile/wrapper" instance=ExtResource("2")]
+[node name="tile_view_prev" parent="tile/wrapper" unique_id=324020742 instance=ExtResource("2")]
 position = Vector2(-100, -30)
 viewport_size = 40
 is_side_tile = true
 
-[node name="tile_type_next" parent="tile/wrapper" instance=ExtResource("2")]
+[node name="tile_type_next" parent="tile/wrapper" unique_id=1484084910 instance=ExtResource("2")]
 position = Vector2(0, -130)
 viewport_size = 40
 is_side_tile = true
 
-[node name="tile_type_prev" parent="tile/wrapper" instance=ExtResource("2")]
+[node name="tile_type_prev" parent="tile/wrapper" unique_id=326495348 instance=ExtResource("2")]
 position = Vector2(0, 70)
 viewport_size = 40
 is_side_tile = true
 
-[node name="tile_view_next" parent="tile/wrapper" instance=ExtResource("2")]
+[node name="tile_view_next" parent="tile/wrapper" unique_id=849775781 instance=ExtResource("2")]
 position = Vector2(100, -30)
 viewport_size = 40
 is_side_tile = true
 
-[node name="tile_view_current" parent="tile/wrapper" instance=ExtResource("2")]
+[node name="tile_view_current" parent="tile/wrapper" unique_id=789662489 instance=ExtResource("2")]
 position = Vector2(0, -30)
 
-[node name="animations" type="AnimationPlayer" parent="tile"]
-libraries = {
-"": SubResource("AnimationLibrary_gsio6")
-}
+[node name="animations" type="AnimationPlayer" parent="tile" unique_id=1843955444]
+libraries/ = SubResource("AnimationLibrary_gsio6")
 speed_scale = 4.0
 
-[node name="radial" type="MarginContainer" parent="."]
+[node name="radial" type="MarginContainer" parent="." unique_id=271831440]
 layout_mode = 0
 anchor_left = 0.5
 anchor_top = 0.5
@@ -293,9 +291,9 @@ offset_top = -20.0
 offset_right = 20.0
 offset_bottom = 20.0
 
-[node name="radial" parent="radial" instance=ExtResource("3")]
+[node name="radial" parent="radial" unique_id=1135959434 instance=ExtResource("3")]
 
-[node name="picker" type="MarginContainer" parent="."]
+[node name="picker" type="MarginContainer" parent="." unique_id=292721565]
 layout_mode = 0
 anchor_left = 0.5
 anchor_top = 0.5
@@ -306,9 +304,9 @@ theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 20
 
-[node name="picker" parent="picker" instance=ExtResource("4")]
+[node name="picker" parent="picker" unique_id=1019591518 instance=ExtResource("4")]
 
-[node name="story" type="MarginContainer" parent="."]
+[node name="story" type="MarginContainer" parent="." unique_id=1701228492]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -326,11 +324,11 @@ theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 20
 
-[node name="StoryEditor" parent="story" instance=ExtResource("6_n424n")]
+[node name="StoryEditor" parent="story" unique_id=1231429747 instance=ExtResource("6_n424n")]
 visible = false
 position = Vector2(20, 20)
 
-[node name="controls" type="MarginContainer" parent="."]
+[node name="controls" type="MarginContainer" parent="." unique_id=106983018]
 layout_mode = 0
 anchor_left = 1.0
 anchor_right = 1.0
@@ -340,11 +338,11 @@ offset_bottom = 600.0
 scale = Vector2(0.9, 0.9)
 mouse_filter = 2
 
-[node name="editor" parent="controls" instance=ExtResource("7")]
+[node name="editor" parent="controls" unique_id=1494293108 instance=ExtResource("7")]
 visible = false
 layout_mode = 2
 
-[node name="minimap" parent="." instance=ExtResource("5")]
+[node name="minimap" parent="." unique_id=949743083 instance=ExtResource("5")]
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -356,8 +354,6 @@ offset_bottom = -100.0
 grow_vertical = 0
 scale = Vector2(0.5, 0.5)
 
-[node name="animations" type="AnimationPlayer" parent="minimap"]
-libraries = {
-"": SubResource("AnimationLibrary_46jqh")
-}
+[node name="animations" type="AnimationPlayer" parent="minimap" unique_id=1183581311]
+libraries/ = SubResource("AnimationLibrary_46jqh")
 speed_scale = 4.0

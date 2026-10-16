@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://s6g08w5ljxvm"]
+[gd_scene format=3 uid="uid://s6g08w5ljxvm"]
 
 [ext_resource type="Script" uid="uid://cta6igsbp2em7" path="res://scenes/tiles/units/templates/heli.gd" id="1"]
 [ext_resource type="PackedScene" uid="uid://du53ax6xw71ai" path="res://scenes/tiles/units/unit.tscn" id="2"]
@@ -9,7 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://b5nul8njrox76" path="res://scenes/abilities/unit/pick_up.tscn" id="8"]
 [ext_resource type="PackedScene" uid="uid://b37tcqfoip0k5" path="res://scenes/abilities/unit/drop_off.tscn" id="9"]
 
-[node name="heli" instance=ExtResource("2")]
+[node name="heli" unique_id=599211594 instance=ExtResource("2")]
 script = ExtResource("1")
 unit_name = "TR_ATT_HELI"
 material_type = "metallic"
@@ -23,35 +23,35 @@ unit_class = "heli"
 main_tile_view_cam_modifier = -10
 side_tile_view_cam_modifier = -25
 
-[node name="mesh" parent="mesh_anchor" index="0"]
+[node name="mesh" parent="mesh_anchor" parent_id_path=PackedInt32Array(779917363) index="0" unique_id=871583833]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 
-[node name="dust" parent="mesh_anchor" index="2"]
+[node name="dust" parent="mesh_anchor" parent_id_path=PackedInt32Array(779917363) index="2" unique_id=1310579682]
 visible = false
 
-[node name="healthbar" parent="mesh_anchor" index="3"]
+[node name="healthbar" parent="mesh_anchor" parent_id_path=PackedInt32Array(779917363) index="3" unique_id=1467933649]
 offset = Vector2(0, 450)
 
-[node name="explosion" parent="." index="3"]
+[node name="explosion" parent="." index="3" unique_id=1288571458]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 
-[node name="pick_up" parent="." index="4" instance=ExtResource("8")]
+[node name="pick_up" parent="." index="4" unique_id=881204106 instance=ExtResource("8")]
 index = 2
 
-[node name="drop_off" parent="." index="5" instance=ExtResource("9")]
+[node name="drop_off" parent="." index="5" unique_id=1355181876 instance=ExtResource("9")]
 index = 2
 
-[node name="spawn" parent="audio" index="0"]
+[node name="spawn" parent="audio" parent_id_path=PackedInt32Array(1290055969) index="0" unique_id=53653071]
 stream = ExtResource("3")
 
-[node name="move" parent="audio" index="1"]
+[node name="move" parent="audio" parent_id_path=PackedInt32Array(1290055969) index="1" unique_id=94820867]
 stream = ExtResource("3")
 
-[node name="attack" parent="audio" index="2"]
+[node name="attack" parent="audio" parent_id_path=PackedInt32Array(1290055969) index="2" unique_id=1274490076]
 stream = ExtResource("7_4xwxc")
 
-[node name="damage" parent="audio" index="4"]
+[node name="damage" parent="audio" parent_id_path=PackedInt32Array(1290055969) index="4" unique_id=1486106983]
 stream = ExtResource("4")
 
-[node name="die" parent="audio" index="5"]
+[node name="die" parent="audio" parent_id_path=PackedInt32Array(1290055969) index="5" unique_id=1296193341]
 stream = ExtResource("6")

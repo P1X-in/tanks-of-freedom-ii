@@ -1,10 +1,10 @@
-[gd_scene load_steps=4 format=3 uid="uid://cocnl04cpm23o"]
+[gd_scene format=3 uid="uid://cocnl04cpm23o"]
 
 [ext_resource type="PackedScene" uid="uid://dprklkmc4f8lq" path="res://scenes/ui/menu/settings/setting_option_rotating.tscn" id="1"]
 [ext_resource type="Script" uid="uid://cicjy1lj1i5ov" path="res://scenes/ui/menu/settings/settings_panel.gd" id="1_r8ffm"]
 [ext_resource type="PackedScene" uid="uid://dp8jphj7nj6ku" path="res://scenes/ui/menu/settings/setting_option.tscn" id="2"]
 
-[node name="settings_gameplay" type="Control"]
+[node name="settings_gameplay" type="Control" unique_id=1447288898]
 custom_minimum_size = Vector2(600, 700)
 layout_mode = 3
 anchors_preset = 0
@@ -12,7 +12,7 @@ offset_right = 600.0
 offset_bottom = 700.0
 script = ExtResource("1_r8ffm")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=202635722]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -22,51 +22,51 @@ offset_top = 20.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="hq_cam" parent="VBoxContainer" instance=ExtResource("2")]
+[node name="hq_cam" parent="VBoxContainer" unique_id=1279708130 instance=ExtResource("2")]
 layout_mode = 2
 option_name = "TR_HQ_CAM"
 option_key = "hq_cam"
 help_tip = "TR_HQ_CAM_DESC"
 
-[node name="cam_shake" parent="VBoxContainer" instance=ExtResource("2")]
+[node name="cam_shake" parent="VBoxContainer" unique_id=42593011 instance=ExtResource("2")]
 layout_mode = 2
 option_name = "TR_CAM_SHAKE"
 option_key = "cam_shake"
 help_tip = "TR_CAM_SHAKE_DESC"
 
-[node name="def_cam_st" parent="VBoxContainer" instance=ExtResource("1")]
+[node name="def_cam_st" parent="VBoxContainer" unique_id=767554753 instance=ExtResource("1")]
 layout_mode = 2
 option_name = "TR_DEF_CAM_ST"
 option_key = "def_cam_st"
 help_tip = "TR_DEF_CAM_ST_DESC"
 available_values = ["TOF", "AW", "FREE"]
 
-[node name="ap_spent" parent="VBoxContainer" instance=ExtResource("2")]
+[node name="ap_spent" parent="VBoxContainer" unique_id=1878267006 instance=ExtResource("2")]
 layout_mode = 2
 option_name = "TR_NOT_AP_SP"
 option_key = "notify_ap_spent"
 help_tip = "TR_NOT_AP_SP_DESC"
 
-[node name="edge_pan" parent="VBoxContainer" instance=ExtResource("2")]
+[node name="edge_pan" parent="VBoxContainer" unique_id=1239623032 instance=ExtResource("2")]
 layout_mode = 2
 option_name = "TR_EDGE_PAN"
 option_key = "edge_pan"
 help_tip = "TR_EDGE_PAN_DESC"
 
-[node name="end_turn_speed" parent="VBoxContainer" instance=ExtResource("1")]
+[node name="end_turn_speed" parent="VBoxContainer" unique_id=1731497250 instance=ExtResource("1")]
 layout_mode = 2
 option_name = "TR_END_TURN_SPEED"
 option_key = "end_turn_speed"
 help_tip = "TR_END_TURN_SPEED_DESC"
 available_values = ["x1", "x2", "x4"]
 
-[node name="show_health" parent="VBoxContainer" instance=ExtResource("2")]
+[node name="show_health" parent="VBoxContainer" unique_id=314975939 instance=ExtResource("2")]
 layout_mode = 2
 option_name = "TR_SHOW_HEALTH"
 option_key = "show_health"
 help_tip = "TR_SHOW_HEALTH_DESC"
 
-[node name="scale_ui" parent="VBoxContainer" instance=ExtResource("2")]
+[node name="scale_ui" parent="VBoxContainer" unique_id=1296334684 instance=ExtResource("2")]
 layout_mode = 2
 option_name = "TR_SCALE_UI"
 option_key = "scale_ui"

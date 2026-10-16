@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://cbg465a8j5ejh"]
+[gd_scene format=3 uid="uid://cbg465a8j5ejh"]
 
 [ext_resource type="Script" uid="uid://bwdbtse7fxnr" path="res://scenes/map_editor/story/story_editor.gd" id="1_1fbvq"]
 [ext_resource type="Texture2D" uid="uid://thnrfs1tirjj" path="res://assets/gui/menu/backgrounds/main_panel.png" id="1_v2xof"]
@@ -14,10 +14,10 @@
 [ext_resource type="PackedScene" uid="uid://dtahaaryqp26j" path="res://scenes/map_editor/story/story_element_picker.tscn" id="9_d6jtt"]
 [ext_resource type="PackedScene" uid="uid://v0w877sln3rh" path="res://scenes/map_editor/story/stories/stories.tscn" id="9_nvsc3"]
 
-[node name="StoryEditor" type="Node2D"]
+[node name="StoryEditor" type="Node2D" unique_id=2040046059]
 script = ExtResource("1_1fbvq")
 
-[node name="background" type="NinePatchRect" parent="."]
+[node name="background" type="NinePatchRect" parent="." unique_id=119627549]
 offset_left = -600.0
 offset_top = -350.0
 offset_right = 600.0
@@ -30,7 +30,7 @@ patch_margin_bottom = 8
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 
-[node name="widgets" type="Control" parent="."]
+[node name="widgets" type="Control" parent="." unique_id=1905654276]
 layout_mode = 3
 anchors_preset = 0
 offset_left = -600.0
@@ -38,15 +38,14 @@ offset_top = -350.0
 offset_right = 600.0
 offset_bottom = 350.0
 
-[node name="tabs" type="Control" parent="widgets"]
-layout_mode = 3
+[node name="tabs" type="Control" parent="widgets" unique_id=2001622375]
 anchors_preset = 0
 offset_left = 25.0
 offset_top = 10.0
 offset_right = 1175.0
 offset_bottom = 50.0
 
-[node name="map_settings_button" type="TextureButton" parent="widgets/tabs"]
+[node name="map_settings_button" type="TextureButton" parent="widgets/tabs" unique_id=1616326065]
 layout_mode = 0
 offset_right = 300.0
 offset_bottom = 40.0
@@ -56,7 +55,7 @@ texture_pressed = ExtResource("3_fvvfw")
 texture_hover = ExtResource("4_422w5")
 texture_focused = ExtResource("4_422w5")
 
-[node name="label" type="Label" parent="widgets/tabs/map_settings_button"]
+[node name="label" type="Label" parent="widgets/tabs/map_settings_button" unique_id=756003412]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -68,7 +67,7 @@ text = "TR_MAP_SETTINGS"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="triggers_button" type="TextureButton" parent="widgets/tabs"]
+[node name="triggers_button" type="TextureButton" parent="widgets/tabs" unique_id=1758938938]
 layout_mode = 0
 offset_left = 425.0
 offset_right = 725.0
@@ -80,7 +79,7 @@ texture_pressed = ExtResource("3_fvvfw")
 texture_hover = ExtResource("4_422w5")
 texture_focused = ExtResource("4_422w5")
 
-[node name="label" type="Label" parent="widgets/tabs/triggers_button"]
+[node name="label" type="Label" parent="widgets/tabs/triggers_button" unique_id=122767193]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -92,7 +91,7 @@ text = "TR_TRIGGERS"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="stories_button" type="TextureButton" parent="widgets/tabs"]
+[node name="stories_button" type="TextureButton" parent="widgets/tabs" unique_id=323174210]
 layout_mode = 0
 offset_left = 850.0
 offset_right = 1150.0
@@ -103,7 +102,7 @@ texture_pressed = ExtResource("3_fvvfw")
 texture_hover = ExtResource("4_422w5")
 texture_focused = ExtResource("4_422w5")
 
-[node name="label" type="Label" parent="widgets/tabs/stories_button"]
+[node name="label" type="Label" parent="widgets/tabs/stories_button" unique_id=1961384785]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -115,7 +114,7 @@ text = "TR_STORIES"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="panels" type="Control" parent="widgets"]
+[node name="panels" type="Control" parent="widgets" unique_id=1631155494]
 custom_minimum_size = Vector2(1150, 0)
 anchors_preset = 0
 offset_left = 25.0
@@ -123,23 +122,23 @@ offset_top = 60.0
 offset_right = 1175.0
 offset_bottom = 630.0
 
-[node name="MapSettings" parent="widgets/panels" instance=ExtResource("7_2mpp0")]
+[node name="MapSettings" parent="widgets/panels" unique_id=568896597 instance=ExtResource("7_2mpp0")]
 visible = false
 layout_mode = 1
 
-[node name="Triggers" parent="widgets/panels" instance=ExtResource("8_b7gmi")]
+[node name="Triggers" parent="widgets/panels" unique_id=127364982 instance=ExtResource("8_b7gmi")]
 visible = false
 layout_mode = 1
 
-[node name="Stories" parent="widgets/panels" instance=ExtResource("9_nvsc3")]
+[node name="Stories" parent="widgets/panels" unique_id=518494158 instance=ExtResource("9_nvsc3")]
 visible = false
 layout_mode = 1
 
-[node name="StoryElementPicker" parent="widgets/panels" instance=ExtResource("9_d6jtt")]
+[node name="StoryElementPicker" parent="widgets/panels" unique_id=946845597 instance=ExtResource("9_d6jtt")]
 visible = false
 layout_mode = 1
 
-[node name="back_button" type="TextureButton" parent="widgets"]
+[node name="back_button" type="TextureButton" parent="widgets" unique_id=1186678031]
 layout_mode = 0
 offset_left = 505.0
 offset_top = 640.0
@@ -150,7 +149,7 @@ texture_pressed = ExtResource("8_wtysv")
 texture_hover = ExtResource("9_78ah5")
 texture_focused = ExtResource("9_78ah5")
 
-[node name="label" type="Label" parent="widgets/back_button"]
+[node name="label" type="Label" parent="widgets/back_button" unique_id=1587463827]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://ymr5550pcmub"]
+[gd_scene format=3 uid="uid://ymr5550pcmub"]
 
 [ext_resource type="Script" uid="uid://cm6d61i3sxaaw" path="res://scenes/ui/menu/credits.gd" id="1_6ghbh"]
 [ext_resource type="Texture2D" uid="uid://thnrfs1tirjj" path="res://assets/gui/menu/backgrounds/main_panel.png" id="2_m4imo"]
@@ -145,7 +145,7 @@ _data = {
 &"show": SubResource("2")
 }
 
-[node name="credits" type="Control"]
+[node name="credits" type="Control" unique_id=953179365]
 visible = false
 modulate = Color(1, 1, 1, 0)
 layout_mode = 3
@@ -156,7 +156,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_6ghbh")
 
-[node name="background" type="NinePatchRect" parent="."]
+[node name="background" type="NinePatchRect" parent="." unique_id=959470154]
 layout_mode = 0
 offset_left = -400.0
 offset_top = -300.0
@@ -170,14 +170,14 @@ patch_margin_bottom = 8
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 
-[node name="widgets" type="Control" parent="."]
+[node name="widgets" type="Control" parent="." unique_id=1511255544]
 anchors_preset = 0
 offset_left = -400.0
 offset_top = -300.0
 offset_right = 400.0
 offset_bottom = 300.0
 
-[node name="credits" type="Label" parent="widgets"]
+[node name="credits" type="Label" parent="widgets" unique_id=1387631470]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -214,7 +214,7 @@ Godot Engine"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="back_button" type="TextureButton" parent="widgets"]
+[node name="back_button" type="TextureButton" parent="widgets" unique_id=1666161708]
 layout_mode = 0
 offset_left = 305.0
 offset_top = 545.0
@@ -225,7 +225,7 @@ texture_pressed = ExtResource("6_x0ham")
 texture_hover = ExtResource("7_aem3t")
 texture_focused = ExtResource("7_aem3t")
 
-[node name="label" type="Label" parent="widgets/back_button"]
+[node name="label" type="Label" parent="widgets/back_button" unique_id=1689884103]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -237,11 +237,9 @@ text = "TR_BACK"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="animations" type="AnimationPlayer" parent="."]
+[node name="animations" type="AnimationPlayer" parent="." unique_id=631116141]
 reset_on_save = false
-libraries = {
-"": SubResource("AnimationLibrary_3nwki")
-}
+libraries/ = SubResource("AnimationLibrary_3nwki")
 speed_scale = 4.0
 
 [connection signal="pressed" from="widgets/back_button" to="." method="_on_back_button_pressed"]

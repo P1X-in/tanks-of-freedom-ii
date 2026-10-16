@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://cen55657i84ui"]
+[gd_scene format=3 uid="uid://cen55657i84ui"]
 
 [ext_resource type="PackedScene" uid="uid://dc4vyffm4fyvi" path="res://scenes/map_editor/story/triggers/types/base_edit_type.tscn" id="1_majaw"]
 [ext_resource type="Script" uid="uid://bcybv6wsl44d7" path="res://scenes/map_editor/story/triggers/types/attacked.gd" id="2_rleaw"]
@@ -8,10 +8,10 @@
 [ext_resource type="Texture2D" uid="uid://bewr0f1ty1b3v" path="res://assets/gui/menu/buttons/buttonSquareSmall_brown_hover.png" id="6_m1o5u"]
 [ext_resource type="PackedScene" uid="uid://gxr1dxy4v75y" path="res://scenes/ui/icons/pen.tscn" id="7_ly267"]
 
-[node name="Attacked" instance=ExtResource("1_majaw")]
+[node name="Attacked" unique_id=64495605 instance=ExtResource("1_majaw")]
 script = ExtResource("2_rleaw")
 
-[node name="vip" type="Label" parent="." index="8"]
+[node name="vip" type="Label" parent="." index="8" unique_id=844946320]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -25,7 +25,7 @@ theme_override_fonts/font = ExtResource("3_d0bnw")
 text = "TR_VIP"
 vertical_alignment = 1
 
-[node name="x" type="LineEdit" parent="vip" index="0"]
+[node name="x" type="LineEdit" parent="vip" index="0" unique_id=1289287451]
 layout_mode = 0
 offset_left = 395.0
 offset_right = 465.0
@@ -34,7 +34,7 @@ placeholder_text = "X"
 alignment = 1
 max_length = 2
 
-[node name="y" type="LineEdit" parent="vip" index="1"]
+[node name="y" type="LineEdit" parent="vip" index="1" unique_id=1631334228]
 layout_mode = 0
 offset_left = 470.0
 offset_right = 540.0
@@ -43,7 +43,7 @@ placeholder_text = "Y"
 alignment = 1
 max_length = 2
 
-[node name="picker_button" type="TextureButton" parent="vip" index="2"]
+[node name="picker_button" type="TextureButton" parent="vip" index="2" unique_id=1658627550]
 layout_mode = 0
 offset_left = 350.0
 offset_right = 386.0
@@ -53,7 +53,7 @@ texture_pressed = ExtResource("5_ptdvh")
 texture_hover = ExtResource("6_m1o5u")
 texture_focused = ExtResource("6_m1o5u")
 
-[node name="anchor" type="Control" parent="vip/picker_button" index="0"]
+[node name="anchor" type="Control" parent="vip/picker_button" index="0" unique_id=96981009]
 anchors_preset = 0
 anchor_left = 0.5
 anchor_top = 0.5
@@ -62,7 +62,7 @@ anchor_bottom = 0.5
 offset_top = -2.0
 offset_bottom = -2.0
 
-[node name="hourglass" parent="vip/picker_button/anchor" index="0" instance=ExtResource("7_ly267")]
+[node name="hourglass" parent="vip/picker_button/anchor" index="0" unique_id=1265241495 instance=ExtResource("7_ly267")]
 
 [connection signal="text_changed" from="vip/x" to="." method="_on_text_changed"]
 [connection signal="text_changed" from="vip/y" to="." method="_on_text_changed"]

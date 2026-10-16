@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://0bbskwqb2iu4"]
+[gd_scene format=3 uid="uid://0bbskwqb2iu4"]
 
 [ext_resource type="Script" uid="uid://ct5knw5g3qgcx" path="res://scenes/ui/board/ap_depleted.gd" id="2"]
 [ext_resource type="FontFile" uid="uid://dkpcsi5rudp7j" path="res://assets/fonts/ttf/courier.ttf" id="2_d3jya"]
@@ -65,11 +65,11 @@ _data = {
 &"flash": SubResource("2")
 }
 
-[node name="ap_depleted" type="Node2D"]
+[node name="ap_depleted" type="Node2D" unique_id=2006730925]
 visible = false
 script = ExtResource("2")
 
-[node name="background" type="NinePatchRect" parent="."]
+[node name="background" type="NinePatchRect" parent="." unique_id=1884358474]
 offset_left = -250.0
 offset_top = -50.0
 offset_right = 250.0
@@ -82,7 +82,7 @@ patch_margin_bottom = 5
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 
-[node name="label" type="Label" parent="background"]
+[node name="label" type="Label" parent="background" unique_id=226118603]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -94,7 +94,5 @@ text = "TR_AP_SPENT"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="animations" type="AnimationPlayer" parent="."]
-libraries = {
-"": SubResource("AnimationLibrary_q6820")
-}
+[node name="animations" type="AnimationPlayer" parent="." unique_id=1719520231]
+libraries/ = SubResource("AnimationLibrary_q6820")

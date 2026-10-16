@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://cdo215we3i3x5"]
+[gd_scene format=3 uid="uid://cdo215we3i3x5"]
 
 [ext_resource type="Script" uid="uid://claky2ltg5gsj" path="res://scenes/map_editor/story/stories/type_selector.gd" id="1_m6qeh"]
 [ext_resource type="Texture2D" uid="uid://cat1jloyg2wym" path="res://assets/gui/menu/buttons/buttonMed_brown.png" id="2_vflhy"]
@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://dk8ep1qsmga0q" path="res://assets/gui/menu/buttons/buttonMed_brown_hover.png" id="4_uw84m"]
 [ext_resource type="FontFile" uid="uid://btstgc45ggura" path="res://assets/fonts/courier.tres" id="5_j3kok"]
 
-[node name="TypeSelector" type="Control"]
+[node name="TypeSelector" type="Control" unique_id=1531970041]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -15,20 +15,20 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_m6qeh")
 
-[node name="buttons" type="VFlowContainer" parent="."]
+[node name="buttons" type="VFlowContainer" parent="." unique_id=118217016]
 layout_mode = 0
 offset_left = -25.0
 offset_right = 553.0
 offset_bottom = 500.0
 
-[node name="activate_hero" type="TextureButton" parent="buttons"]
+[node name="activate_hero" type="TextureButton" parent="buttons" unique_id=1561862795]
 layout_mode = 2
 texture_normal = ExtResource("2_vflhy")
 texture_pressed = ExtResource("3_tqtqa")
 texture_hover = ExtResource("4_uw84m")
 texture_focused = ExtResource("4_uw84m")
 
-[node name="label" type="Label" parent="buttons/activate_hero"]
+[node name="label" type="Label" parent="buttons/activate_hero" unique_id=164699758]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -40,14 +40,14 @@ text = "activate_hero"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ap" type="TextureButton" parent="buttons"]
+[node name="ap" type="TextureButton" parent="buttons" unique_id=2103776046]
 layout_mode = 2
 texture_normal = ExtResource("2_vflhy")
 texture_pressed = ExtResource("3_tqtqa")
 texture_hover = ExtResource("4_uw84m")
 texture_focused = ExtResource("4_uw84m")
 
-[node name="label" type="Label" parent="buttons/ap"]
+[node name="label" type="Label" parent="buttons/ap" unique_id=1642099914]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -59,14 +59,14 @@ text = "ap"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="attack" type="TextureButton" parent="buttons"]
+[node name="attack" type="TextureButton" parent="buttons" unique_id=362896374]
 layout_mode = 2
 texture_normal = ExtResource("2_vflhy")
 texture_pressed = ExtResource("3_tqtqa")
 texture_hover = ExtResource("4_uw84m")
 texture_focused = ExtResource("4_uw84m")
 
-[node name="label" type="Label" parent="buttons/attack"]
+[node name="label" type="Label" parent="buttons/attack" unique_id=242864921]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -78,14 +78,14 @@ text = "attack"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ban_unit" type="TextureButton" parent="buttons"]
+[node name="ban_unit" type="TextureButton" parent="buttons" unique_id=1362239280]
 layout_mode = 2
 texture_normal = ExtResource("2_vflhy")
 texture_pressed = ExtResource("3_tqtqa")
 texture_hover = ExtResource("4_uw84m")
 texture_focused = ExtResource("4_uw84m")
 
-[node name="label" type="Label" parent="buttons/ban_unit"]
+[node name="label" type="Label" parent="buttons/ban_unit" unique_id=1641827699]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -97,14 +97,14 @@ text = "ban_unit"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="camera" type="TextureButton" parent="buttons"]
+[node name="camera" type="TextureButton" parent="buttons" unique_id=404557391]
 layout_mode = 2
 texture_normal = ExtResource("2_vflhy")
 texture_pressed = ExtResource("3_tqtqa")
 texture_hover = ExtResource("4_uw84m")
 texture_focused = ExtResource("4_uw84m")
 
-[node name="label" type="Label" parent="buttons/camera"]
+[node name="label" type="Label" parent="buttons/camera" unique_id=361833418]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -116,14 +116,14 @@ text = "camera"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="claim" type="TextureButton" parent="buttons"]
+[node name="claim" type="TextureButton" parent="buttons" unique_id=1974474603]
 layout_mode = 2
 texture_normal = ExtResource("2_vflhy")
 texture_pressed = ExtResource("3_tqtqa")
 texture_hover = ExtResource("4_uw84m")
 texture_focused = ExtResource("4_uw84m")
 
-[node name="label" type="Label" parent="buttons/claim"]
+[node name="label" type="Label" parent="buttons/claim" unique_id=226333323]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -135,14 +135,14 @@ text = "claim"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="despawn" type="TextureButton" parent="buttons"]
+[node name="despawn" type="TextureButton" parent="buttons" unique_id=524142565]
 layout_mode = 2
 texture_normal = ExtResource("2_vflhy")
 texture_pressed = ExtResource("3_tqtqa")
 texture_hover = ExtResource("4_uw84m")
 texture_focused = ExtResource("4_uw84m")
 
-[node name="label" type="Label" parent="buttons/despawn"]
+[node name="label" type="Label" parent="buttons/despawn" unique_id=2038243459]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -154,14 +154,14 @@ text = "despawn"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="die" type="TextureButton" parent="buttons"]
+[node name="die" type="TextureButton" parent="buttons" unique_id=2102479851]
 layout_mode = 2
 texture_normal = ExtResource("2_vflhy")
 texture_pressed = ExtResource("3_tqtqa")
 texture_hover = ExtResource("4_uw84m")
 texture_focused = ExtResource("4_uw84m")
 
-[node name="label" type="Label" parent="buttons/die"]
+[node name="label" type="Label" parent="buttons/die" unique_id=1526153942]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -173,14 +173,14 @@ text = "die"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="eliminate_player" type="TextureButton" parent="buttons"]
+[node name="eliminate_player" type="TextureButton" parent="buttons" unique_id=981328294]
 layout_mode = 2
 texture_normal = ExtResource("2_vflhy")
 texture_pressed = ExtResource("3_tqtqa")
 texture_hover = ExtResource("4_uw84m")
 texture_focused = ExtResource("4_uw84m")
 
-[node name="label" type="Label" parent="buttons/eliminate_player"]
+[node name="label" type="Label" parent="buttons/eliminate_player" unique_id=1813311874]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -192,14 +192,14 @@ text = "eliminate_player"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="end_game" type="TextureButton" parent="buttons"]
+[node name="end_game" type="TextureButton" parent="buttons" unique_id=1524059914]
 layout_mode = 2
 texture_normal = ExtResource("2_vflhy")
 texture_pressed = ExtResource("3_tqtqa")
 texture_hover = ExtResource("4_uw84m")
 texture_focused = ExtResource("4_uw84m")
 
-[node name="label" type="Label" parent="buttons/end_game"]
+[node name="label" type="Label" parent="buttons/end_game" unique_id=186614428]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -211,14 +211,14 @@ text = "end_game"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="hero_ability" type="TextureButton" parent="buttons"]
+[node name="hero_ability" type="TextureButton" parent="buttons" unique_id=1478327334]
 layout_mode = 2
 texture_normal = ExtResource("2_vflhy")
 texture_pressed = ExtResource("3_tqtqa")
 texture_hover = ExtResource("4_uw84m")
 texture_focused = ExtResource("4_uw84m")
 
-[node name="label" type="Label" parent="buttons/hero_ability"]
+[node name="label" type="Label" parent="buttons/hero_ability" unique_id=400969266]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -230,14 +230,14 @@ text = "hero_ability"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="level_up" type="TextureButton" parent="buttons"]
+[node name="level_up" type="TextureButton" parent="buttons" unique_id=1808492165]
 layout_mode = 2
 texture_normal = ExtResource("2_vflhy")
 texture_pressed = ExtResource("3_tqtqa")
 texture_hover = ExtResource("4_uw84m")
 texture_focused = ExtResource("4_uw84m")
 
-[node name="label" type="Label" parent="buttons/level_up"]
+[node name="label" type="Label" parent="buttons/level_up" unique_id=2129405007]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -249,14 +249,14 @@ text = "level_up"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="lock" type="TextureButton" parent="buttons"]
+[node name="lock" type="TextureButton" parent="buttons" unique_id=752491249]
 layout_mode = 2
 texture_normal = ExtResource("2_vflhy")
 texture_pressed = ExtResource("3_tqtqa")
 texture_hover = ExtResource("4_uw84m")
 texture_focused = ExtResource("4_uw84m")
 
-[node name="label" type="Label" parent="buttons/lock"]
+[node name="label" type="Label" parent="buttons/lock" unique_id=1563064464]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -268,14 +268,14 @@ text = "lock"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="message" type="TextureButton" parent="buttons"]
+[node name="message" type="TextureButton" parent="buttons" unique_id=2049016567]
 layout_mode = 2
 texture_normal = ExtResource("2_vflhy")
 texture_pressed = ExtResource("3_tqtqa")
 texture_hover = ExtResource("4_uw84m")
 texture_focused = ExtResource("4_uw84m")
 
-[node name="label" type="Label" parent="buttons/message"]
+[node name="label" type="Label" parent="buttons/message" unique_id=505551750]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -287,14 +287,14 @@ text = "message"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="move" type="TextureButton" parent="buttons"]
+[node name="move" type="TextureButton" parent="buttons" unique_id=2121076568]
 layout_mode = 2
 texture_normal = ExtResource("2_vflhy")
 texture_pressed = ExtResource("3_tqtqa")
 texture_hover = ExtResource("4_uw84m")
 texture_focused = ExtResource("4_uw84m")
 
-[node name="label" type="Label" parent="buttons/move"]
+[node name="label" type="Label" parent="buttons/move" unique_id=73127238]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -306,14 +306,14 @@ text = "move"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="objective" type="TextureButton" parent="buttons"]
+[node name="objective" type="TextureButton" parent="buttons" unique_id=1700189678]
 layout_mode = 2
 texture_normal = ExtResource("2_vflhy")
 texture_pressed = ExtResource("3_tqtqa")
 texture_hover = ExtResource("4_uw84m")
 texture_focused = ExtResource("4_uw84m")
 
-[node name="label" type="Label" parent="buttons/objective"]
+[node name="label" type="Label" parent="buttons/objective" unique_id=1697417773]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -325,14 +325,14 @@ text = "objective"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="pause_ai" type="TextureButton" parent="buttons"]
+[node name="pause_ai" type="TextureButton" parent="buttons" unique_id=1927746675]
 layout_mode = 2
 texture_normal = ExtResource("2_vflhy")
 texture_pressed = ExtResource("3_tqtqa")
 texture_hover = ExtResource("4_uw84m")
 texture_focused = ExtResource("4_uw84m")
 
-[node name="label" type="Label" parent="buttons/pause_ai"]
+[node name="label" type="Label" parent="buttons/pause_ai" unique_id=490136424]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -344,14 +344,14 @@ text = "pause_ai"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="revive_player" type="TextureButton" parent="buttons"]
+[node name="revive_player" type="TextureButton" parent="buttons" unique_id=1911516338]
 layout_mode = 2
 texture_normal = ExtResource("2_vflhy")
 texture_pressed = ExtResource("3_tqtqa")
 texture_hover = ExtResource("4_uw84m")
 texture_focused = ExtResource("4_uw84m")
 
-[node name="label" type="Label" parent="buttons/revive_player"]
+[node name="label" type="Label" parent="buttons/revive_player" unique_id=624776804]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -363,14 +363,14 @@ text = "revive_player"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="side" type="TextureButton" parent="buttons"]
+[node name="side" type="TextureButton" parent="buttons" unique_id=192555814]
 layout_mode = 2
 texture_normal = ExtResource("2_vflhy")
 texture_pressed = ExtResource("3_tqtqa")
 texture_hover = ExtResource("4_uw84m")
 texture_focused = ExtResource("4_uw84m")
 
-[node name="label" type="Label" parent="buttons/side"]
+[node name="label" type="Label" parent="buttons/side" unique_id=1469953814]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -382,14 +382,14 @@ text = "side"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="spawn" type="TextureButton" parent="buttons"]
+[node name="spawn" type="TextureButton" parent="buttons" unique_id=1275037806]
 layout_mode = 2
 texture_normal = ExtResource("2_vflhy")
 texture_pressed = ExtResource("3_tqtqa")
 texture_hover = ExtResource("4_uw84m")
 texture_focused = ExtResource("4_uw84m")
 
-[node name="label" type="Label" parent="buttons/spawn"]
+[node name="label" type="Label" parent="buttons/spawn" unique_id=321729749]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -401,14 +401,14 @@ text = "spawn"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="target_vip" type="TextureButton" parent="buttons"]
+[node name="target_vip" type="TextureButton" parent="buttons" unique_id=1072271318]
 layout_mode = 2
 texture_normal = ExtResource("2_vflhy")
 texture_pressed = ExtResource("3_tqtqa")
 texture_hover = ExtResource("4_uw84m")
 texture_focused = ExtResource("4_uw84m")
 
-[node name="label" type="Label" parent="buttons/target_vip"]
+[node name="label" type="Label" parent="buttons/target_vip" unique_id=2099827138]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -420,14 +420,14 @@ text = "target_vip"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="terrain_add" type="TextureButton" parent="buttons"]
+[node name="terrain_add" type="TextureButton" parent="buttons" unique_id=40878033]
 layout_mode = 2
 texture_normal = ExtResource("2_vflhy")
 texture_pressed = ExtResource("3_tqtqa")
 texture_hover = ExtResource("4_uw84m")
 texture_focused = ExtResource("4_uw84m")
 
-[node name="label" type="Label" parent="buttons/terrain_add"]
+[node name="label" type="Label" parent="buttons/terrain_add" unique_id=1708524582]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -439,14 +439,14 @@ text = "terrain_add"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="terrain_remove" type="TextureButton" parent="buttons"]
+[node name="terrain_remove" type="TextureButton" parent="buttons" unique_id=994239961]
 layout_mode = 2
 texture_normal = ExtResource("2_vflhy")
 texture_pressed = ExtResource("3_tqtqa")
 texture_hover = ExtResource("4_uw84m")
 texture_focused = ExtResource("4_uw84m")
 
-[node name="label" type="Label" parent="buttons/terrain_remove"]
+[node name="label" type="Label" parent="buttons/terrain_remove" unique_id=408575002]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -458,14 +458,14 @@ text = "terrain_remove"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="tether" type="TextureButton" parent="buttons"]
+[node name="tether" type="TextureButton" parent="buttons" unique_id=1176840841]
 layout_mode = 2
 texture_normal = ExtResource("2_vflhy")
 texture_pressed = ExtResource("3_tqtqa")
 texture_hover = ExtResource("4_uw84m")
 texture_focused = ExtResource("4_uw84m")
 
-[node name="label" type="Label" parent="buttons/tether"]
+[node name="label" type="Label" parent="buttons/tether" unique_id=518531933]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -477,14 +477,14 @@ text = "tether"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="trigger" type="TextureButton" parent="buttons"]
+[node name="trigger" type="TextureButton" parent="buttons" unique_id=404362442]
 layout_mode = 2
 texture_normal = ExtResource("2_vflhy")
 texture_pressed = ExtResource("3_tqtqa")
 texture_hover = ExtResource("4_uw84m")
 texture_focused = ExtResource("4_uw84m")
 
-[node name="label" type="Label" parent="buttons/trigger"]
+[node name="label" type="Label" parent="buttons/trigger" unique_id=611055500]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -496,14 +496,14 @@ text = "trigger"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="trigger_group" type="TextureButton" parent="buttons"]
+[node name="trigger_group" type="TextureButton" parent="buttons" unique_id=1178122555]
 layout_mode = 2
 texture_normal = ExtResource("2_vflhy")
 texture_pressed = ExtResource("3_tqtqa")
 texture_hover = ExtResource("4_uw84m")
 texture_focused = ExtResource("4_uw84m")
 
-[node name="label" type="Label" parent="buttons/trigger_group"]
+[node name="label" type="Label" parent="buttons/trigger_group" unique_id=1669112870]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -515,14 +515,14 @@ text = "trigger_group"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="unlock" type="TextureButton" parent="buttons"]
+[node name="unlock" type="TextureButton" parent="buttons" unique_id=1583430688]
 layout_mode = 2
 texture_normal = ExtResource("2_vflhy")
 texture_pressed = ExtResource("3_tqtqa")
 texture_hover = ExtResource("4_uw84m")
 texture_focused = ExtResource("4_uw84m")
 
-[node name="label" type="Label" parent="buttons/unlock"]
+[node name="label" type="Label" parent="buttons/unlock" unique_id=691906822]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -534,14 +534,14 @@ text = "unlock"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="use_ability" type="TextureButton" parent="buttons"]
+[node name="use_ability" type="TextureButton" parent="buttons" unique_id=1826921874]
 layout_mode = 2
 texture_normal = ExtResource("2_vflhy")
 texture_pressed = ExtResource("3_tqtqa")
 texture_hover = ExtResource("4_uw84m")
 texture_focused = ExtResource("4_uw84m")
 
-[node name="label" type="Label" parent="buttons/use_ability"]
+[node name="label" type="Label" parent="buttons/use_ability" unique_id=10477271]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

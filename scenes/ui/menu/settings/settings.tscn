@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://b6crhl6g0ory"]
+[gd_scene format=3 uid="uid://b6crhl6g0ory"]
 
 [ext_resource type="Script" uid="uid://blnc0p7t7hhb2" path="res://scenes/ui/menu/settings/settings.gd" id="1"]
 [ext_resource type="FontFile" uid="uid://dkpcsi5rudp7j" path="res://assets/fonts/ttf/courier.ttf" id="2_6psbf"]
@@ -128,7 +128,7 @@ _data = {
 &"show": SubResource("2")
 }
 
-[node name="settings" type="Control"]
+[node name="settings" type="Control" unique_id=2008730259]
 visible = false
 layout_mode = 3
 anchors_preset = 15
@@ -138,7 +138,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1")
 
-[node name="background" type="NinePatchRect" parent="."]
+[node name="background" type="NinePatchRect" parent="." unique_id=1385139317]
 layout_mode = 0
 offset_left = -400.0
 offset_top = -350.0
@@ -152,21 +152,21 @@ patch_margin_bottom = 8
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 
-[node name="widgets" type="Control" parent="."]
+[node name="widgets" type="Control" parent="." unique_id=333997692]
 anchors_preset = 0
 offset_left = -400.0
 offset_top = -350.0
 offset_right = 400.0
 offset_bottom = 350.0
 
-[node name="tabs" type="Control" parent="widgets"]
+[node name="tabs" type="Control" parent="widgets" unique_id=655061754]
 anchors_preset = 0
 offset_left = 20.0
 offset_top = 20.0
 offset_right = 210.0
 offset_bottom = 620.0
 
-[node name="general" type="TextureButton" parent="widgets/tabs"]
+[node name="general" type="TextureButton" parent="widgets/tabs" unique_id=1919468346]
 layout_mode = 0
 offset_right = 190.0
 offset_bottom = 40.0
@@ -175,7 +175,7 @@ texture_pressed = ExtResource("9_3yekk")
 texture_hover = ExtResource("10_o8msu")
 texture_focused = ExtResource("10_o8msu")
 
-[node name="label" type="Label" parent="widgets/tabs/general"]
+[node name="label" type="Label" parent="widgets/tabs/general" unique_id=13567200]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -187,7 +187,7 @@ text = "TR_GENERAL"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="video" type="TextureButton" parent="widgets/tabs"]
+[node name="video" type="TextureButton" parent="widgets/tabs" unique_id=629786948]
 layout_mode = 0
 offset_top = 180.0
 offset_right = 190.0
@@ -197,7 +197,7 @@ texture_pressed = ExtResource("9_3yekk")
 texture_hover = ExtResource("10_o8msu")
 texture_focused = ExtResource("10_o8msu")
 
-[node name="label" type="Label" parent="widgets/tabs/video"]
+[node name="label" type="Label" parent="widgets/tabs/video" unique_id=1501838843]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -209,7 +209,7 @@ text = "TR_VIDEO"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="audio" type="TextureButton" parent="widgets/tabs"]
+[node name="audio" type="TextureButton" parent="widgets/tabs" unique_id=845007747]
 layout_mode = 0
 offset_top = 240.0
 offset_right = 190.0
@@ -219,7 +219,7 @@ texture_pressed = ExtResource("9_3yekk")
 texture_hover = ExtResource("10_o8msu")
 texture_focused = ExtResource("10_o8msu")
 
-[node name="label" type="Label" parent="widgets/tabs/audio"]
+[node name="label" type="Label" parent="widgets/tabs/audio" unique_id=1235741725]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -231,7 +231,7 @@ text = "TR_AUDIO"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="gameplay" type="TextureButton" parent="widgets/tabs"]
+[node name="gameplay" type="TextureButton" parent="widgets/tabs" unique_id=1501160695]
 layout_mode = 0
 offset_top = 60.0
 offset_right = 190.0
@@ -241,7 +241,7 @@ texture_pressed = ExtResource("9_3yekk")
 texture_hover = ExtResource("10_o8msu")
 texture_focused = ExtResource("10_o8msu")
 
-[node name="label" type="Label" parent="widgets/tabs/gameplay"]
+[node name="label" type="Label" parent="widgets/tabs/gameplay" unique_id=141257826]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -253,7 +253,7 @@ text = "TR_GAMEPLAY"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="multiplayer" type="TextureButton" parent="widgets/tabs"]
+[node name="multiplayer" type="TextureButton" parent="widgets/tabs" unique_id=545225742]
 layout_mode = 0
 offset_top = 120.0
 offset_right = 190.0
@@ -263,7 +263,7 @@ texture_pressed = ExtResource("9_3yekk")
 texture_hover = ExtResource("10_o8msu")
 texture_focused = ExtResource("10_o8msu")
 
-[node name="label" type="Label" parent="widgets/tabs/multiplayer"]
+[node name="label" type="Label" parent="widgets/tabs/multiplayer" unique_id=178490840]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -275,7 +275,7 @@ text = "TR_MULTIPLAYER"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="controls" type="TextureButton" parent="widgets/tabs"]
+[node name="controls" type="TextureButton" parent="widgets/tabs" unique_id=564663249]
 layout_mode = 0
 offset_top = 500.0
 offset_right = 190.0
@@ -285,7 +285,7 @@ texture_pressed = ExtResource("9_3yekk")
 texture_hover = ExtResource("10_o8msu")
 texture_focused = ExtResource("10_o8msu")
 
-[node name="label" type="Label" parent="widgets/tabs/controls"]
+[node name="label" type="Label" parent="widgets/tabs/controls" unique_id=1569428547]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -297,37 +297,42 @@ text = "TR_CONTROLS"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="boxes" type="Control" parent="widgets"]
+[node name="boxes" type="Control" parent="widgets" unique_id=1361313178]
 anchors_preset = 0
 offset_left = 210.0
 offset_right = 810.0
 offset_bottom = 300.0
 
-[node name="settings_general" parent="widgets/boxes" instance=ExtResource("4")]
+[node name="settings_general" parent="widgets/boxes" unique_id=483989415 instance=ExtResource("4")]
+layout_mode = 0
 offset_right = 0.0
 offset_bottom = 0.0
 
-[node name="settings_video" parent="widgets/boxes" instance=ExtResource("6")]
+[node name="settings_video" parent="widgets/boxes" unique_id=1544450744 instance=ExtResource("6")]
 visible = false
+layout_mode = 0
 offset_right = -500.0
 offset_bottom = -300.0
 
-[node name="settings_audio" parent="widgets/boxes" instance=ExtResource("5")]
+[node name="settings_audio" parent="widgets/boxes" unique_id=891042160 instance=ExtResource("5")]
 visible = false
+layout_mode = 0
 offset_right = 0.0
 offset_bottom = 0.0
 
-[node name="settings_gameplay" parent="widgets/boxes" instance=ExtResource("3")]
+[node name="settings_gameplay" parent="widgets/boxes" unique_id=103207432 instance=ExtResource("3")]
 visible = false
+layout_mode = 0
 offset_right = 0.0
 offset_bottom = 0.0
 
-[node name="settings_multi" parent="widgets/boxes" instance=ExtResource("11_ettfb")]
+[node name="settings_multi" parent="widgets/boxes" unique_id=964214066 instance=ExtResource("11_ettfb")]
 visible = false
+layout_mode = 0
 offset_right = 0.0
 offset_bottom = 0.0
 
-[node name="back_button" type="TextureButton" parent="widgets"]
+[node name="back_button" type="TextureButton" parent="widgets" unique_id=1871661687]
 layout_mode = 0
 offset_left = 305.0
 offset_top = 640.0
@@ -338,7 +343,7 @@ texture_pressed = ExtResource("9_3yekk")
 texture_hover = ExtResource("10_o8msu")
 texture_focused = ExtResource("10_o8msu")
 
-[node name="label" type="Label" parent="widgets/back_button"]
+[node name="label" type="Label" parent="widgets/back_button" unique_id=1853921666]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -350,7 +355,7 @@ text = "TR_BACK"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="help" type="Control" parent="."]
+[node name="help" type="Control" parent="." unique_id=1876433135]
 visible = false
 anchors_preset = 0
 offset_left = 400.0
@@ -358,7 +363,7 @@ offset_top = -350.0
 offset_right = 600.0
 offset_bottom = 350.0
 
-[node name="background" type="NinePatchRect" parent="help"]
+[node name="background" type="NinePatchRect" parent="help" unique_id=826706927]
 layout_mode = 0
 offset_right = 200.0
 offset_bottom = 700.0
@@ -370,7 +375,7 @@ patch_margin_bottom = 5
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 
-[node name="text" type="Label" parent="help"]
+[node name="text" type="Label" parent="help" unique_id=22954503]
 layout_mode = 0
 offset_left = 10.0
 offset_top = 20.0
@@ -379,10 +384,8 @@ offset_bottom = 670.0
 theme_override_fonts/font = ExtResource("2_6psbf")
 autowrap_mode = 3
 
-[node name="animations" type="AnimationPlayer" parent="."]
-libraries = {
-"": SubResource("AnimationLibrary_rhn4h")
-}
+[node name="animations" type="AnimationPlayer" parent="." unique_id=1339329536]
+libraries/ = SubResource("AnimationLibrary_rhn4h")
 speed_scale = 4.0
 
 [connection signal="focus_entered" from="widgets/tabs/general" to="." method="hide_help"]

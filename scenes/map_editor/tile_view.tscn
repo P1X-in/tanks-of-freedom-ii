@@ -1,13 +1,13 @@
-[gd_scene load_steps=4 format=3 uid="uid://k2hh8e6861ja"]
+[gd_scene format=3 uid="uid://k2hh8e6861ja"]
 
 [ext_resource type="PackedScene" uid="uid://cry3kqpb8cvim" path="res://scenes/map_editor/tile_cam.tscn" id="2"]
 [ext_resource type="Texture2D" uid="uid://ci2opj01qhem3" path="res://assets/gui/menu/backgrounds/sub_panel2.png" id="2_uqfeg"]
 [ext_resource type="Script" uid="uid://bgm3hmq5web2c" path="res://scenes/map_editor/tile_view.gd" id="3"]
 
-[node name="tile_view" type="Node2D"]
+[node name="tile_view" type="Node2D" unique_id=991772168]
 script = ExtResource("3")
 
-[node name="background" type="NinePatchRect" parent="."]
+[node name="background" type="NinePatchRect" parent="." unique_id=1274606065]
 offset_left = -50.0
 offset_top = -50.0
 offset_right = 50.0
@@ -20,12 +20,12 @@ patch_margin_bottom = 8
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 
-[node name="screen" type="Sprite2D" parent="."]
+[node name="screen" type="Sprite2D" parent="." unique_id=1563303890]
 position = Vector2(0, 10)
 
-[node name="SubViewport" type="SubViewport" parent="."]
+[node name="SubViewport" type="SubViewport" parent="." unique_id=1030738103]
 own_world_3d = true
 transparent_bg = true
 size = Vector2i(200, 200)
 
-[node name="tile_cam" parent="SubViewport" instance=ExtResource("2")]
+[node name="tile_cam" parent="SubViewport" unique_id=600560467 instance=ExtResource("2")]

@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://dtahaaryqp26j"]
+[gd_scene format=3 uid="uid://dtahaaryqp26j"]
 
 [ext_resource type="PackedScene" uid="uid://82wwyxe6qas2" path="res://scenes/map_editor/story/story_element_picker_list_element.tscn" id="1_60f88"]
 [ext_resource type="Script" uid="uid://c17wmgl1qjaww" path="res://scenes/map_editor/story/story_element_picker.gd" id="1_twooe"]
@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://dk8ep1qsmga0q" path="res://assets/gui/menu/buttons/buttonMed_brown_hover.png" id="4_urfd3"]
 [ext_resource type="FontFile" uid="uid://btstgc45ggura" path="res://assets/fonts/courier.tres" id="5_j3oxr"]
 
-[node name="StoryElementPicker" type="Control"]
+[node name="StoryElementPicker" type="Control" unique_id=1453895607]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -16,92 +16,92 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_twooe")
 
-[node name="elements" type="VFlowContainer" parent="."]
+[node name="elements" type="VFlowContainer" parent="." unique_id=446230041]
 layout_mode = 0
 offset_right = 1080.0
 offset_bottom = 500.0
 
-[node name="StoryElementPickerListElement0" parent="elements" instance=ExtResource("1_60f88")]
+[node name="StoryElementPickerListElement0" parent="elements" unique_id=1800470965 instance=ExtResource("1_60f88")]
 custom_minimum_size = Vector2(570, 45)
 layout_mode = 2
 
-[node name="StoryElementPickerListElement1" parent="elements" instance=ExtResource("1_60f88")]
+[node name="StoryElementPickerListElement1" parent="elements" unique_id=1429760373 instance=ExtResource("1_60f88")]
 custom_minimum_size = Vector2(570, 45)
 layout_mode = 2
 
-[node name="StoryElementPickerListElement2" parent="elements" instance=ExtResource("1_60f88")]
+[node name="StoryElementPickerListElement2" parent="elements" unique_id=130243355 instance=ExtResource("1_60f88")]
 custom_minimum_size = Vector2(570, 45)
 layout_mode = 2
 
-[node name="StoryElementPickerListElement3" parent="elements" instance=ExtResource("1_60f88")]
+[node name="StoryElementPickerListElement3" parent="elements" unique_id=567423009 instance=ExtResource("1_60f88")]
 custom_minimum_size = Vector2(570, 45)
 layout_mode = 2
 
-[node name="StoryElementPickerListElement4" parent="elements" instance=ExtResource("1_60f88")]
+[node name="StoryElementPickerListElement4" parent="elements" unique_id=1885649932 instance=ExtResource("1_60f88")]
 custom_minimum_size = Vector2(570, 45)
 layout_mode = 2
 
-[node name="StoryElementPickerListElement5" parent="elements" instance=ExtResource("1_60f88")]
+[node name="StoryElementPickerListElement5" parent="elements" unique_id=527020730 instance=ExtResource("1_60f88")]
 custom_minimum_size = Vector2(570, 45)
 layout_mode = 2
 
-[node name="StoryElementPickerListElement6" parent="elements" instance=ExtResource("1_60f88")]
+[node name="StoryElementPickerListElement6" parent="elements" unique_id=1006257092 instance=ExtResource("1_60f88")]
 custom_minimum_size = Vector2(570, 45)
 layout_mode = 2
 
-[node name="StoryElementPickerListElement7" parent="elements" instance=ExtResource("1_60f88")]
+[node name="StoryElementPickerListElement7" parent="elements" unique_id=110971075 instance=ExtResource("1_60f88")]
 custom_minimum_size = Vector2(570, 45)
 layout_mode = 2
 
-[node name="StoryElementPickerListElement8" parent="elements" instance=ExtResource("1_60f88")]
+[node name="StoryElementPickerListElement8" parent="elements" unique_id=280780157 instance=ExtResource("1_60f88")]
 custom_minimum_size = Vector2(570, 45)
 layout_mode = 2
 
-[node name="StoryElementPickerListElement9" parent="elements" instance=ExtResource("1_60f88")]
+[node name="StoryElementPickerListElement9" parent="elements" unique_id=1494487459 instance=ExtResource("1_60f88")]
 custom_minimum_size = Vector2(570, 45)
 layout_mode = 2
 
-[node name="StoryElementPickerListElement10" parent="elements" instance=ExtResource("1_60f88")]
+[node name="StoryElementPickerListElement10" parent="elements" unique_id=2029228842 instance=ExtResource("1_60f88")]
 custom_minimum_size = Vector2(570, 45)
 layout_mode = 2
 
-[node name="StoryElementPickerListElement11" parent="elements" instance=ExtResource("1_60f88")]
+[node name="StoryElementPickerListElement11" parent="elements" unique_id=747397764 instance=ExtResource("1_60f88")]
 custom_minimum_size = Vector2(570, 45)
 layout_mode = 2
 
-[node name="StoryElementPickerListElement12" parent="elements" instance=ExtResource("1_60f88")]
+[node name="StoryElementPickerListElement12" parent="elements" unique_id=2021019227 instance=ExtResource("1_60f88")]
 custom_minimum_size = Vector2(570, 45)
 layout_mode = 2
 
-[node name="StoryElementPickerListElement13" parent="elements" instance=ExtResource("1_60f88")]
+[node name="StoryElementPickerListElement13" parent="elements" unique_id=1377648965 instance=ExtResource("1_60f88")]
 custom_minimum_size = Vector2(570, 45)
 layout_mode = 2
 
-[node name="StoryElementPickerListElement14" parent="elements" instance=ExtResource("1_60f88")]
+[node name="StoryElementPickerListElement14" parent="elements" unique_id=433192464 instance=ExtResource("1_60f88")]
 custom_minimum_size = Vector2(570, 45)
 layout_mode = 2
 
-[node name="StoryElementPickerListElement15" parent="elements" instance=ExtResource("1_60f88")]
+[node name="StoryElementPickerListElement15" parent="elements" unique_id=35314630 instance=ExtResource("1_60f88")]
 custom_minimum_size = Vector2(570, 45)
 layout_mode = 2
 
-[node name="StoryElementPickerListElement16" parent="elements" instance=ExtResource("1_60f88")]
+[node name="StoryElementPickerListElement16" parent="elements" unique_id=1863787960 instance=ExtResource("1_60f88")]
 custom_minimum_size = Vector2(570, 45)
 layout_mode = 2
 
-[node name="StoryElementPickerListElement17" parent="elements" instance=ExtResource("1_60f88")]
+[node name="StoryElementPickerListElement17" parent="elements" unique_id=614695853 instance=ExtResource("1_60f88")]
 custom_minimum_size = Vector2(570, 45)
 layout_mode = 2
 
-[node name="StoryElementPickerListElement18" parent="elements" instance=ExtResource("1_60f88")]
+[node name="StoryElementPickerListElement18" parent="elements" unique_id=1199446069 instance=ExtResource("1_60f88")]
 custom_minimum_size = Vector2(570, 45)
 layout_mode = 2
 
-[node name="StoryElementPickerListElement19" parent="elements" instance=ExtResource("1_60f88")]
+[node name="StoryElementPickerListElement19" parent="elements" unique_id=723060559 instance=ExtResource("1_60f88")]
 custom_minimum_size = Vector2(570, 45)
 layout_mode = 2
 
-[node name="prev" type="TextureButton" parent="."]
+[node name="prev" type="TextureButton" parent="." unique_id=1600492341]
 layout_mode = 0
 offset_left = 25.0
 offset_top = 510.0
@@ -113,7 +113,7 @@ texture_pressed = ExtResource("3_lgpko")
 texture_hover = ExtResource("4_urfd3")
 texture_focused = ExtResource("4_urfd3")
 
-[node name="label" type="Label" parent="prev"]
+[node name="label" type="Label" parent="prev" unique_id=1006869048]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -125,7 +125,7 @@ text = "TR_PREV"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="next" type="TextureButton" parent="."]
+[node name="next" type="TextureButton" parent="." unique_id=841289734]
 layout_mode = 0
 offset_left = 940.0
 offset_top = 510.0
@@ -137,7 +137,7 @@ texture_pressed = ExtResource("3_lgpko")
 texture_hover = ExtResource("4_urfd3")
 texture_focused = ExtResource("4_urfd3")
 
-[node name="label" type="Label" parent="next"]
+[node name="label" type="Label" parent="next" unique_id=2001757817]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

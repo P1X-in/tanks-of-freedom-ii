@@ -1,7 +1,7 @@
-[gd_scene load_steps=2 format=3 uid="uid://coewlyl7ibtgj"]
+[gd_scene format=3 uid="uid://coewlyl7ibtgj"]
 
 [ext_resource type="Texture2D" uid="uid://cvpvy8c07h11f" path="res://assets/gui/icons/nations/blue.png" id="1"]
 
-[node name="blue" type="Sprite2D"]
+[node name="blue" type="Sprite2D" unique_id=962923774]
 scale = Vector2(2, 2)
 texture = ExtResource("1")

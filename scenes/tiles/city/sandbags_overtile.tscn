@@ -1,136 +1,136 @@
-[gd_scene load_steps=4 format=3 uid="uid://caaq4jkqycc72"]
+[gd_scene format=3 uid="uid://caaq4jkqycc72"]
 
 [ext_resource type="PackedScene" uid="uid://cx8fo1iuv1i0n" path="res://scenes/tiles/tile.tscn" id="2"]
 [ext_resource type="PackedScene" uid="uid://bgwe56bvsucbp" path="res://assets/terrain/variety/elements/sandbag.tscn" id="3"]
 [ext_resource type="Material" uid="uid://dsu36bregabs6" path="res://assets/materials/arne32.tres" id="3_1ylln"]
 
-[node name="sandbags" instance=ExtResource("2")]
+[node name="sandbags" unique_id=2040055915 instance=ExtResource("2")]
 unit_vertical_offset = 1
 
-[node name="sandbag1" parent="mesh" index="0" instance=ExtResource("3")]
+[node name="sandbag1" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="0" unique_id=859982377 instance=ExtResource("3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7, 0, -2.6)
 surface_material_override/0 = ExtResource("3_1ylln")
 
-[node name="sandbag2" parent="mesh" index="1" instance=ExtResource("3")]
+[node name="sandbag2" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="1" unique_id=702663152 instance=ExtResource("3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0, -2.6)
 surface_material_override/0 = ExtResource("3_1ylln")
 
-[node name="sandbag3" parent="mesh" index="2" instance=ExtResource("3")]
+[node name="sandbag3" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="2" unique_id=1955321598 instance=ExtResource("3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 0, -2.6)
 surface_material_override/0 = ExtResource("3_1ylln")
 
-[node name="sandbag4" parent="mesh" index="3" instance=ExtResource("3")]
+[node name="sandbag4" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="3" unique_id=24278453 instance=ExtResource("3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0, 2.4)
 surface_material_override/0 = ExtResource("3_1ylln")
 
-[node name="sandbag5" parent="mesh" index="4" instance=ExtResource("3")]
+[node name="sandbag5" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="4" unique_id=2100727669 instance=ExtResource("3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0, 2.4)
 surface_material_override/0 = ExtResource("3_1ylln")
 
-[node name="sandbag6" parent="mesh" index="5" instance=ExtResource("3")]
+[node name="sandbag6" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="5" unique_id=1204312515 instance=ExtResource("3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 0, 2.2)
 surface_material_override/0 = ExtResource("3_1ylln")
 
-[node name="sandbag7" parent="mesh" index="6" instance=ExtResource("3")]
+[node name="sandbag7" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="6" unique_id=1211083958 instance=ExtResource("3")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -2.5, 0, 1)
 surface_material_override/0 = ExtResource("3_1ylln")
 
-[node name="sandbag8" parent="mesh" index="7" instance=ExtResource("3")]
+[node name="sandbag8" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="7" unique_id=322869334 instance=ExtResource("3")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -2.2, 0, -0.5)
 surface_material_override/0 = ExtResource("3_1ylln")
 
-[node name="sandbag9" parent="mesh" index="8" instance=ExtResource("3")]
+[node name="sandbag9" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="8" unique_id=875039790 instance=ExtResource("3")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -2.5, 0, -1.8)
 surface_material_override/0 = ExtResource("3_1ylln")
 
-[node name="sandbag10" parent="mesh" index="9" instance=ExtResource("3")]
+[node name="sandbag10" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="9" unique_id=1529077035 instance=ExtResource("3")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 2.5, 0, -1.4)
 surface_material_override/0 = ExtResource("3_1ylln")
 
-[node name="sandbag11" parent="mesh" index="10" instance=ExtResource("3")]
+[node name="sandbag11" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="10" unique_id=131441219 instance=ExtResource("3")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 2.6, 0, 0.2)
 surface_material_override/0 = ExtResource("3_1ylln")
 
-[node name="sandbag12" parent="mesh" index="11" instance=ExtResource("3")]
+[node name="sandbag12" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="11" unique_id=924215226 instance=ExtResource("3")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 2.7, 0, 1.9)
 surface_material_override/0 = ExtResource("3_1ylln")
 
-[node name="sandbag13" parent="mesh" index="12" instance=ExtResource("3")]
+[node name="sandbag13" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="12" unique_id=249501868 instance=ExtResource("3")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 2.4, 0.3, 1.5)
 surface_material_override/0 = ExtResource("3_1ylln")
 
-[node name="sandbag14" parent="mesh" index="13" instance=ExtResource("3")]
+[node name="sandbag14" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="13" unique_id=1811558209 instance=ExtResource("3")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 2.5, 0.3, -0.3)
 surface_material_override/0 = ExtResource("3_1ylln")
 
-[node name="sandbag15" parent="mesh" index="14" instance=ExtResource("3")]
+[node name="sandbag15" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="14" unique_id=1721409325 instance=ExtResource("3")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 2.3, 0.3, -2)
 surface_material_override/0 = ExtResource("3_1ylln")
 
-[node name="sandbag16" parent="mesh" index="15" instance=ExtResource("3")]
+[node name="sandbag16" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="15" unique_id=1658961040 instance=ExtResource("3")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -1.9, 0.3, -2)
 surface_material_override/0 = ExtResource("3_1ylln")
 
-[node name="sandbag17" parent="mesh" index="16" instance=ExtResource("3")]
+[node name="sandbag17" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="16" unique_id=622205979 instance=ExtResource("3")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -2.4, 0.3, -0.1)
 surface_material_override/0 = ExtResource("3_1ylln")
 
-[node name="sandbag18" parent="mesh" index="17" instance=ExtResource("3")]
+[node name="sandbag18" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="17" unique_id=2065842278 instance=ExtResource("3")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -2.1, 0.3, 1.5)
 surface_material_override/0 = ExtResource("3_1ylln")
 
-[node name="sandbag19" parent="mesh" index="18" instance=ExtResource("3")]
+[node name="sandbag19" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="18" unique_id=261255349 instance=ExtResource("3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0.3, 2.2)
 surface_material_override/0 = ExtResource("3_1ylln")
 
-[node name="sandbag20" parent="mesh" index="19" instance=ExtResource("3")]
+[node name="sandbag20" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="19" unique_id=1831872224 instance=ExtResource("3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.3, 2.3)
 surface_material_override/0 = ExtResource("3_1ylln")
 
-[node name="sandbag21" parent="mesh" index="20" instance=ExtResource("3")]
+[node name="sandbag21" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="20" unique_id=37679096 instance=ExtResource("3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 0.3, -2.5)
 surface_material_override/0 = ExtResource("3_1ylln")
 
-[node name="sandbag22" parent="mesh" index="21" instance=ExtResource("3")]
+[node name="sandbag22" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="21" unique_id=955424549 instance=ExtResource("3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 0.3, -2.4)
 surface_material_override/0 = ExtResource("3_1ylln")
 
-[node name="sandbag23" parent="mesh" index="22" instance=ExtResource("3")]
+[node name="sandbag23" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="22" unique_id=573180050 instance=ExtResource("3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0.6, -2.4)
 surface_material_override/0 = ExtResource("3_1ylln")
 
-[node name="sandbag24" parent="mesh" index="23" instance=ExtResource("3")]
+[node name="sandbag24" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="23" unique_id=396318838 instance=ExtResource("3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.6, -2.3)
 surface_material_override/0 = ExtResource("3_1ylln")
 
-[node name="sandbag25" parent="mesh" index="24" instance=ExtResource("3")]
+[node name="sandbag25" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="24" unique_id=1215318191 instance=ExtResource("3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0.6, -2.1)
 surface_material_override/0 = ExtResource("3_1ylln")
 
-[node name="sandbag26" parent="mesh" index="25" instance=ExtResource("3")]
+[node name="sandbag26" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="25" unique_id=1144336722 instance=ExtResource("3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 0.6, 2.1)
 surface_material_override/0 = ExtResource("3_1ylln")
 
-[node name="sandbag27" parent="mesh" index="26" instance=ExtResource("3")]
+[node name="sandbag27" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="26" unique_id=1128299246 instance=ExtResource("3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.6, 2.3)
 surface_material_override/0 = ExtResource("3_1ylln")
 
-[node name="sandbag28" parent="mesh" index="27" instance=ExtResource("3")]
+[node name="sandbag28" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="27" unique_id=1901201471 instance=ExtResource("3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0.6, 1.9)
 surface_material_override/0 = ExtResource("3_1ylln")
 
-[node name="sandbag29" parent="mesh" index="28" instance=ExtResource("3")]
+[node name="sandbag29" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="28" unique_id=67987827 instance=ExtResource("3")]
 transform = Transform3D(1.19249e-08, 0, -1, 0, 1, 0, 1, 0, 1.19249e-08, -2.2, 0.6, 0.7)
 surface_material_override/0 = ExtResource("3_1ylln")
 
-[node name="sandbag30" parent="mesh" index="29" instance=ExtResource("3")]
+[node name="sandbag30" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="29" unique_id=499050186 instance=ExtResource("3")]
 transform = Transform3D(1.19249e-08, 0, -1, 0, 1, 0, 1, 0, 1.19249e-08, -2.1, 0.6, -1)
 surface_material_override/0 = ExtResource("3_1ylln")
 
-[node name="sandbag31" parent="mesh" index="30" instance=ExtResource("3")]
+[node name="sandbag31" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="30" unique_id=1545211262 instance=ExtResource("3")]
 transform = Transform3D(1.19249e-08, 0, -1, 0, 1, 0, 1, 0, 1.19249e-08, 2.3, 0.6, -0.9)
 surface_material_override/0 = ExtResource("3_1ylln")
 
-[node name="sandbag32" parent="mesh" index="31" instance=ExtResource("3")]
+[node name="sandbag32" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="31" unique_id=1902035628 instance=ExtResource("3")]
 transform = Transform3D(1.19249e-08, 0, -1, 0, 1, 0, 1, 0, 1.19249e-08, 2.2, 0.6, 0.8)
 surface_material_override/0 = ExtResource("3_1ylln")

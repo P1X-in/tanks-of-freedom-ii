@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://cry3kqpb8cvim"]
+[gd_scene format=3 uid="uid://cry3kqpb8cvim"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_5umwj"]
 load_path = "res://.godot/imported/kloppenheim_03_4k.hdr-9393188a22828feb8b70131e4dd3d668.bptc.ctex"
@@ -23,21 +23,21 @@ ssil_enabled = true
 adjustment_enabled = true
 adjustment_saturation = 1.1
 
-[node name="tile_cam" type="Node3D"]
+[node name="tile_cam" type="Node3D" unique_id=846568554]
 
-[node name="pivot" type="Node3D" parent="."]
+[node name="pivot" type="Node3D" parent="." unique_id=45690291]
 transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 0, 0, 0)
 
-[node name="arm" type="Node3D" parent="pivot"]
+[node name="arm" type="Node3D" parent="pivot" unique_id=1210230727]
 transform = Transform3D(1, 0, 0, 0, 0.866025, 0.5, 0, -0.5, 0.866025, 0, 0, 0)
 
-[node name="lens" type="Camera3D" parent="pivot/arm"]
+[node name="lens" type="Camera3D" parent="pivot/arm" unique_id=157914605]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 20)
 projection = 1
 size = 20.0
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=802421100]
 environment = SubResource("Environment_gx6lk")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1051154131]
 transform = Transform3D(1, 0, 0, 0, 0.707107, 0.707107, 0, -0.707107, 0.707107, 0, 50, 50)

@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://cyrjqlsuuv5"]
+[gd_scene format=3 uid="uid://cyrjqlsuuv5"]
 
 [ext_resource type="Script" uid="uid://5t0ed5i3d83t" path="res://scenes/map_editor/story/stories/types/base_edit_action.gd" id="1_vs4ea"]
 [ext_resource type="FontFile" uid="uid://btstgc45ggura" path="res://assets/fonts/courier.tres" id="2_q50do"]
@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://dk8ep1qsmga0q" path="res://assets/gui/menu/buttons/buttonMed_brown_hover.png" id="5_gdoov"]
 [ext_resource type="Texture2D" uid="uid://cty1cg40iadkv" path="res://assets/gui/menu/buttons/buttonShort_brown_hover.png" id="5_rkxsf"]
 
-[node name="BaseEditAction" type="Control"]
+[node name="BaseEditAction" type="Control" unique_id=1430699985]
 custom_minimum_size = Vector2(550, 500)
 layout_mode = 3
 anchors_preset = 15
@@ -21,7 +21,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_vs4ea")
 
-[node name="step_no" type="Label" parent="."]
+[node name="step_no" type="Label" parent="." unique_id=2145716915]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -34,14 +34,14 @@ theme_override_fonts/font = ExtResource("2_q50do")
 text = "TR_STEP_NO"
 vertical_alignment = 1
 
-[node name="no" type="LineEdit" parent="step_no"]
+[node name="no" type="LineEdit" parent="step_no" unique_id=171350730]
 layout_mode = 0
 offset_left = 250.0
 offset_right = 320.0
 offset_bottom = 40.0
 alignment = 1
 
-[node name="move_button" type="TextureButton" parent="step_no"]
+[node name="move_button" type="TextureButton" parent="step_no" unique_id=1351204667]
 layout_mode = 0
 offset_left = 330.0
 offset_right = 430.0
@@ -51,7 +51,7 @@ texture_pressed = ExtResource("4_mcyx7")
 texture_hover = ExtResource("5_rkxsf")
 texture_focused = ExtResource("5_rkxsf")
 
-[node name="label" type="Label" parent="step_no/move_button"]
+[node name="label" type="Label" parent="step_no/move_button" unique_id=2074380304]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -63,7 +63,7 @@ text = "TR_MOVE"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="delete_button" type="TextureButton" parent="step_no"]
+[node name="delete_button" type="TextureButton" parent="step_no" unique_id=775817741]
 layout_mode = 0
 offset_left = 440.0
 offset_right = 540.0
@@ -73,7 +73,7 @@ texture_pressed = ExtResource("4_mcyx7")
 texture_hover = ExtResource("5_rkxsf")
 texture_focused = ExtResource("5_rkxsf")
 
-[node name="label" type="Label" parent="step_no/delete_button"]
+[node name="label" type="Label" parent="step_no/delete_button" unique_id=2041455687]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -85,7 +85,7 @@ text = "TR_DELETE"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="action" type="Label" parent="."]
+[node name="action" type="Label" parent="." unique_id=1978701144]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -99,7 +99,7 @@ theme_override_fonts/font = ExtResource("2_q50do")
 text = "assassination"
 vertical_alignment = 1
 
-[node name="change_button" type="TextureButton" parent="."]
+[node name="change_button" type="TextureButton" parent="." unique_id=2075311236]
 layout_mode = 0
 offset_left = 350.0
 offset_top = 50.0
@@ -110,7 +110,7 @@ texture_pressed = ExtResource("4_cqfsd")
 texture_hover = ExtResource("5_gdoov")
 texture_focused = ExtResource("5_gdoov")
 
-[node name="label" type="Label" parent="change_button"]
+[node name="label" type="Label" parent="change_button" unique_id=1876777947]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -122,7 +122,7 @@ text = "TR_CHANGE"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="delay" type="Label" parent="."]
+[node name="delay" type="Label" parent="." unique_id=1617392789]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -136,7 +136,7 @@ theme_override_fonts/font = ExtResource("2_q50do")
 text = "TR_DELAY"
 vertical_alignment = 1
 
-[node name="delay" type="LineEdit" parent="delay"]
+[node name="delay" type="LineEdit" parent="delay" unique_id=967665263]
 layout_mode = 0
 offset_left = 350.0
 offset_right = 540.0

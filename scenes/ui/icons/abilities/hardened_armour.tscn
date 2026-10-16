@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3 uid="uid://byfikugt8m8v"]
+[gd_scene format=3 uid="uid://byfikugt8m8v"]
 
 [ext_resource type="Texture2D" uid="uid://by14d52yrqmvj" path="res://assets/gui/icons/abilities/hardened_armour.png" id="1"]
 
-[node name="hardened_armour" type="Sprite2D"]
+[node name="hardened_armour" type="Sprite2D" unique_id=1049814233]
 texture = ExtResource("1")

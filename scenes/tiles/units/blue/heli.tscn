@@ -1,15 +1,15 @@
-[gd_scene load_steps=5 format=3 uid="uid://cwqvkkak44hnt"]
+[gd_scene format=3 uid="uid://cwqvkkak44hnt"]
 
 [ext_resource type="ArrayMesh" uid="uid://ojyaj0eq0e4r" path="res://assets/units/blue/heli_modern.obj" id="1"]
 [ext_resource type="PackedScene" uid="uid://s6g08w5ljxvm" path="res://scenes/tiles/units/templates/heli.tscn" id="3"]
 [ext_resource type="Material" uid="uid://bd7bg72rx00b2" path="res://assets/materials/arne32_blue.tres" id="3_fh0kq"]
 [ext_resource type="PackedScene" uid="uid://c0l38miqu1l5t" path="res://scenes/tiles/units/blue/heli_rotor.tscn" id="4"]
 
-[node name="heli" instance=ExtResource("3")]
+[node name="heli" unique_id=748113971 instance=ExtResource("3")]
 side = "blue"
 
-[node name="mesh" parent="mesh_anchor" index="0"]
+[node name="mesh" parent="mesh_anchor" parent_id_path=PackedInt32Array(779917363) index="0" unique_id=871583833]
 mesh = ExtResource("1")
 surface_material_override/0 = ExtResource("3_fh0kq")
 
-[node name="rotor" parent="mesh_anchor/mesh" index="0" instance=ExtResource("4")]
+[node name="rotor" parent="mesh_anchor/mesh" index="0" unique_id=529954315 instance=ExtResource("4")]

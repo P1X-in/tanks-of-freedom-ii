@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://d1s0e8uya4j0a"]
+[gd_scene format=3 uid="uid://d1s0e8uya4j0a"]
 
 [ext_resource type="PackedScene" uid="uid://dc4vyffm4fyvi" path="res://scenes/map_editor/story/triggers/types/base_edit_type.tscn" id="1_287jo"]
 [ext_resource type="Script" uid="uid://dhsp2e4ddcylk" path="res://scenes/map_editor/story/triggers/types/move.gd" id="2_4uja3"]
@@ -10,37 +10,37 @@
 [ext_resource type="Texture2D" uid="uid://bewr0f1ty1b3v" path="res://assets/gui/menu/buttons/buttonSquareSmall_brown_hover.png" id="6_2mfvo"]
 [ext_resource type="Texture2D" uid="uid://by1obiwt54odo" path="res://assets/gui/menu/buttons/buttonSquare_brown_hover.png" id="6_6nmlc"]
 [ext_resource type="PackedScene" uid="uid://gxr1dxy4v75y" path="res://scenes/ui/icons/pen.tscn" id="7_ainhf"]
-[ext_resource type="PackedScene" path="res://scenes/ui/icons/arrow_left.tscn" id="7_uy8un"]
-[ext_resource type="PackedScene" path="res://scenes/ui/icons/arrow_right.tscn" id="8_2ew0g"]
+[ext_resource type="PackedScene" uid="uid://shs741dswr0v" path="res://scenes/ui/icons/arrow_left.tscn" id="7_uy8un"]
+[ext_resource type="PackedScene" uid="uid://b2gykaq7wpo1q" path="res://scenes/ui/icons/arrow_right.tscn" id="8_2ew0g"]
 
-[node name="Move" instance=ExtResource("1_287jo")]
+[node name="Move" unique_id=1906542361 instance=ExtResource("1_287jo")]
 script = ExtResource("2_4uja3")
 
-[node name="type" parent="." index="2"]
+[node name="type" parent="." index="2" unique_id=255164317]
 offset_top = 45.0
 offset_bottom = -415.0
 
-[node name="change_button" parent="." index="3"]
+[node name="change_button" parent="." index="3" unique_id=1141162903]
 offset_top = 45.0
 offset_bottom = 85.0
 
-[node name="story" parent="." index="4"]
+[node name="story" parent="." index="4" unique_id=1629679255]
 offset_top = 90.0
 offset_bottom = -370.0
 
-[node name="story_button" parent="." index="5"]
+[node name="story_button" parent="." index="5" unique_id=696599863]
 offset_top = 90.0
 offset_bottom = 130.0
 
-[node name="oneoff" parent="." index="6"]
+[node name="oneoff" parent="." index="6" unique_id=1206107330]
 offset_top = 135.0
 offset_bottom = -325.0
 
-[node name="oneoff_button" parent="." index="7"]
+[node name="oneoff_button" parent="." index="7" unique_id=1769078988]
 offset_top = 135.0
 offset_bottom = 175.0
 
-[node name="player_id" type="Label" parent="." index="8"]
+[node name="player_id" type="Label" parent="." index="8" unique_id=441359416]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -54,7 +54,7 @@ theme_override_fonts/font = ExtResource("3_1334m")
 text = "TR_PLAYER_ID"
 vertical_alignment = 1
 
-[node name="id" type="LineEdit" parent="player_id" index="0"]
+[node name="id" type="LineEdit" parent="player_id" index="0" unique_id=410530631]
 layout_mode = 0
 offset_left = 350.0
 offset_right = 540.0
@@ -62,7 +62,7 @@ offset_bottom = 40.0
 alignment = 1
 max_length = 1
 
-[node name="player_side" type="Label" parent="." index="9"]
+[node name="player_side" type="Label" parent="." index="9" unique_id=1612599301]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -76,14 +76,14 @@ theme_override_fonts/font = ExtResource("3_1334m")
 text = "TR_PLAYER_SIDE"
 vertical_alignment = 1
 
-[node name="side" type="LineEdit" parent="player_side" index="0"]
+[node name="side" type="LineEdit" parent="player_side" index="0" unique_id=169238893]
 layout_mode = 0
 offset_left = 400.0
 offset_right = 540.0
 offset_bottom = 40.0
 alignment = 1
 
-[node name="side_picker_button" type="TextureButton" parent="player_side" index="1"]
+[node name="side_picker_button" type="TextureButton" parent="player_side" index="1" unique_id=1332623254]
 layout_mode = 0
 offset_left = 350.0
 offset_right = 386.0
@@ -93,7 +93,7 @@ texture_pressed = ExtResource("5_8bm6e")
 texture_hover = ExtResource("6_2mfvo")
 texture_focused = ExtResource("6_2mfvo")
 
-[node name="anchor" type="Control" parent="player_side/side_picker_button" index="0"]
+[node name="anchor" type="Control" parent="player_side/side_picker_button" index="0" unique_id=1801195187]
 anchors_preset = 0
 anchor_left = 0.5
 anchor_top = 0.5
@@ -102,9 +102,9 @@ anchor_bottom = 0.5
 offset_top = -2.0
 offset_bottom = -2.0
 
-[node name="hourglass" parent="player_side/side_picker_button/anchor" index="0" instance=ExtResource("7_ainhf")]
+[node name="hourglass" parent="player_side/side_picker_button/anchor" index="0" unique_id=420262843 instance=ExtResource("7_ainhf")]
 
-[node name="vip" type="Label" parent="." index="10"]
+[node name="vip" type="Label" parent="." index="10" unique_id=1387178661]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -118,7 +118,7 @@ theme_override_fonts/font = ExtResource("3_1334m")
 text = "TR_VIP"
 vertical_alignment = 1
 
-[node name="x" type="LineEdit" parent="vip" index="0"]
+[node name="x" type="LineEdit" parent="vip" index="0" unique_id=1294144666]
 layout_mode = 0
 offset_left = 395.0
 offset_right = 465.0
@@ -127,7 +127,7 @@ placeholder_text = "X"
 alignment = 1
 max_length = 2
 
-[node name="y" type="LineEdit" parent="vip" index="1"]
+[node name="y" type="LineEdit" parent="vip" index="1" unique_id=223065572]
 layout_mode = 0
 offset_left = 470.0
 offset_right = 540.0
@@ -136,7 +136,7 @@ placeholder_text = "Y"
 alignment = 1
 max_length = 2
 
-[node name="vip_picker_button" type="TextureButton" parent="vip" index="2"]
+[node name="vip_picker_button" type="TextureButton" parent="vip" index="2" unique_id=125034752]
 layout_mode = 0
 offset_left = 350.0
 offset_right = 386.0
@@ -146,7 +146,7 @@ texture_pressed = ExtResource("5_8bm6e")
 texture_hover = ExtResource("6_2mfvo")
 texture_focused = ExtResource("6_2mfvo")
 
-[node name="anchor" type="Control" parent="vip/vip_picker_button" index="0"]
+[node name="anchor" type="Control" parent="vip/vip_picker_button" index="0" unique_id=2087156922]
 anchors_preset = 0
 anchor_left = 0.5
 anchor_top = 0.5
@@ -155,9 +155,9 @@ anchor_bottom = 0.5
 offset_top = -2.0
 offset_bottom = -2.0
 
-[node name="hourglass" parent="vip/vip_picker_button/anchor" index="0" instance=ExtResource("7_ainhf")]
+[node name="hourglass" parent="vip/vip_picker_button/anchor" index="0" unique_id=787265283 instance=ExtResource("7_ainhf")]
 
-[node name="unit_tag" type="Label" parent="." index="11"]
+[node name="unit_tag" type="Label" parent="." index="11" unique_id=1751666217]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -171,14 +171,14 @@ theme_override_fonts/font = ExtResource("3_1334m")
 text = "TR_UNIT_TAG"
 vertical_alignment = 1
 
-[node name="tag" type="LineEdit" parent="unit_tag" index="0"]
+[node name="tag" type="LineEdit" parent="unit_tag" index="0" unique_id=1122009625]
 layout_mode = 0
 offset_left = 350.0
 offset_right = 540.0
 offset_bottom = 40.0
 alignment = 1
 
-[node name="excluded" type="Label" parent="." index="12"]
+[node name="excluded" type="Label" parent="." index="12" unique_id=1017587614]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -192,7 +192,7 @@ theme_override_fonts/font = ExtResource("3_1334m")
 text = "TR_EXCLUDED_VIPS"
 vertical_alignment = 1
 
-[node name="prev_button" type="TextureButton" parent="excluded" index="0"]
+[node name="prev_button" type="TextureButton" parent="excluded" index="0" unique_id=477242274]
 layout_mode = 0
 offset_left = 200.0
 offset_right = 280.0
@@ -204,16 +204,16 @@ texture_pressed = ExtResource("5_43xg1")
 texture_hover = ExtResource("6_6nmlc")
 texture_focused = ExtResource("6_6nmlc")
 
-[node name="anchor" type="Control" parent="excluded/prev_button" index="0"]
+[node name="anchor" type="Control" parent="excluded/prev_button" index="0" unique_id=622265304]
 anchors_preset = 0
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 
-[node name="arrow_left" parent="excluded/prev_button/anchor" index="0" instance=ExtResource("7_uy8un")]
+[node name="arrow_left" parent="excluded/prev_button/anchor" index="0" unique_id=704729801 instance=ExtResource("7_uy8un")]
 
-[node name="no" type="Label" parent="excluded" index="1"]
+[node name="no" type="Label" parent="excluded" index="1" unique_id=231540617]
 layout_mode = 0
 offset_left = 250.0
 offset_right = 290.0
@@ -224,7 +224,7 @@ text = "1/1
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="next_button" type="TextureButton" parent="excluded" index="2"]
+[node name="next_button" type="TextureButton" parent="excluded" index="2" unique_id=1753664569]
 layout_mode = 0
 offset_left = 300.0
 offset_right = 380.0
@@ -236,16 +236,16 @@ texture_pressed = ExtResource("5_43xg1")
 texture_hover = ExtResource("6_6nmlc")
 texture_focused = ExtResource("6_6nmlc")
 
-[node name="anchor" type="Control" parent="excluded/next_button" index="0"]
+[node name="anchor" type="Control" parent="excluded/next_button" index="0" unique_id=124186093]
 anchors_preset = 0
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 
-[node name="arrow_right" parent="excluded/next_button/anchor" index="0" instance=ExtResource("8_2ew0g")]
+[node name="arrow_right" parent="excluded/next_button/anchor" index="0" unique_id=1895544235 instance=ExtResource("8_2ew0g")]
 
-[node name="x" type="LineEdit" parent="excluded" index="3"]
+[node name="x" type="LineEdit" parent="excluded" index="3" unique_id=626528038]
 layout_mode = 0
 offset_left = 395.0
 offset_right = 465.0
@@ -254,7 +254,7 @@ placeholder_text = "X"
 alignment = 1
 max_length = 2
 
-[node name="y" type="LineEdit" parent="excluded" index="4"]
+[node name="y" type="LineEdit" parent="excluded" index="4" unique_id=857657768]
 layout_mode = 0
 offset_left = 470.0
 offset_right = 540.0
@@ -263,7 +263,7 @@ placeholder_text = "Y"
 alignment = 1
 max_length = 2
 
-[node name="excluded_picker_button" type="TextureButton" parent="excluded" index="5"]
+[node name="excluded_picker_button" type="TextureButton" parent="excluded" index="5" unique_id=1798328269]
 layout_mode = 0
 offset_left = 350.0
 offset_right = 386.0
@@ -273,7 +273,7 @@ texture_pressed = ExtResource("5_8bm6e")
 texture_hover = ExtResource("6_2mfvo")
 texture_focused = ExtResource("6_2mfvo")
 
-[node name="anchor" type="Control" parent="excluded/excluded_picker_button" index="0"]
+[node name="anchor" type="Control" parent="excluded/excluded_picker_button" index="0" unique_id=1861688475]
 anchors_preset = 0
 anchor_left = 0.5
 anchor_top = 0.5
@@ -282,9 +282,9 @@ anchor_bottom = 0.5
 offset_top = -2.0
 offset_bottom = -2.0
 
-[node name="hourglass" parent="excluded/excluded_picker_button/anchor" index="0" instance=ExtResource("7_ainhf")]
+[node name="hourglass" parent="excluded/excluded_picker_button/anchor" index="0" unique_id=890752046 instance=ExtResource("7_ainhf")]
 
-[node name="fields" type="Label" parent="." index="13"]
+[node name="fields" type="Label" parent="." index="13" unique_id=310192925]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -298,7 +298,7 @@ theme_override_fonts/font = ExtResource("3_1334m")
 text = "TR_WATCHED_FIELDS"
 vertical_alignment = 1
 
-[node name="prev_button" type="TextureButton" parent="fields" index="0"]
+[node name="prev_button" type="TextureButton" parent="fields" index="0" unique_id=1266907627]
 layout_mode = 0
 offset_left = 200.0
 offset_right = 280.0
@@ -310,16 +310,16 @@ texture_pressed = ExtResource("5_43xg1")
 texture_hover = ExtResource("6_6nmlc")
 texture_focused = ExtResource("6_6nmlc")
 
-[node name="anchor" type="Control" parent="fields/prev_button" index="0"]
+[node name="anchor" type="Control" parent="fields/prev_button" index="0" unique_id=511343265]
 anchors_preset = 0
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 
-[node name="arrow_left" parent="fields/prev_button/anchor" index="0" instance=ExtResource("7_uy8un")]
+[node name="arrow_left" parent="fields/prev_button/anchor" index="0" unique_id=1894599859 instance=ExtResource("7_uy8un")]
 
-[node name="no" type="Label" parent="fields" index="1"]
+[node name="no" type="Label" parent="fields" index="1" unique_id=1024799374]
 layout_mode = 0
 offset_left = 250.0
 offset_right = 290.0
@@ -330,7 +330,7 @@ text = "1/1
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="next_button" type="TextureButton" parent="fields" index="2"]
+[node name="next_button" type="TextureButton" parent="fields" index="2" unique_id=87861775]
 layout_mode = 0
 offset_left = 300.0
 offset_right = 380.0
@@ -342,16 +342,16 @@ texture_pressed = ExtResource("5_43xg1")
 texture_hover = ExtResource("6_6nmlc")
 texture_focused = ExtResource("6_6nmlc")
 
-[node name="anchor" type="Control" parent="fields/next_button" index="0"]
+[node name="anchor" type="Control" parent="fields/next_button" index="0" unique_id=1588648050]
 anchors_preset = 0
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 
-[node name="arrow_right" parent="fields/next_button/anchor" index="0" instance=ExtResource("8_2ew0g")]
+[node name="arrow_right" parent="fields/next_button/anchor" index="0" unique_id=276186738 instance=ExtResource("8_2ew0g")]
 
-[node name="x1" type="LineEdit" parent="fields" index="3"]
+[node name="x1" type="LineEdit" parent="fields" index="3" unique_id=750116421]
 layout_mode = 0
 offset_left = 395.0
 offset_top = -20.0
@@ -361,7 +361,7 @@ placeholder_text = "X1"
 alignment = 1
 max_length = 2
 
-[node name="x2" type="LineEdit" parent="fields" index="4"]
+[node name="x2" type="LineEdit" parent="fields" index="4" unique_id=143199902]
 layout_mode = 0
 offset_left = 395.0
 offset_top = 25.0
@@ -371,7 +371,7 @@ placeholder_text = "X2"
 alignment = 1
 max_length = 2
 
-[node name="y1" type="LineEdit" parent="fields" index="5"]
+[node name="y1" type="LineEdit" parent="fields" index="5" unique_id=209329198]
 layout_mode = 0
 offset_left = 470.0
 offset_top = -20.0
@@ -381,7 +381,7 @@ placeholder_text = "Y1"
 alignment = 1
 max_length = 2
 
-[node name="y2" type="LineEdit" parent="fields" index="6"]
+[node name="y2" type="LineEdit" parent="fields" index="6" unique_id=421317860]
 layout_mode = 0
 offset_left = 470.0
 offset_top = 25.0
@@ -391,7 +391,7 @@ placeholder_text = "Y2"
 alignment = 1
 max_length = 2
 
-[node name="fields1_picker_button" type="TextureButton" parent="fields" index="7"]
+[node name="fields1_picker_button" type="TextureButton" parent="fields" index="7" unique_id=1035345625]
 layout_mode = 0
 offset_left = 350.0
 offset_top = -20.0
@@ -402,7 +402,7 @@ texture_pressed = ExtResource("5_8bm6e")
 texture_hover = ExtResource("6_2mfvo")
 texture_focused = ExtResource("6_2mfvo")
 
-[node name="anchor" type="Control" parent="fields/fields1_picker_button" index="0"]
+[node name="anchor" type="Control" parent="fields/fields1_picker_button" index="0" unique_id=1279294984]
 anchors_preset = 0
 anchor_left = 0.5
 anchor_top = 0.5
@@ -411,9 +411,9 @@ anchor_bottom = 0.5
 offset_top = -2.0
 offset_bottom = -2.0
 
-[node name="hourglass" parent="fields/fields1_picker_button/anchor" index="0" instance=ExtResource("7_ainhf")]
+[node name="hourglass" parent="fields/fields1_picker_button/anchor" index="0" unique_id=1133462912 instance=ExtResource("7_ainhf")]
 
-[node name="fields2_picker_button" type="TextureButton" parent="fields" index="8"]
+[node name="fields2_picker_button" type="TextureButton" parent="fields" index="8" unique_id=966374753]
 layout_mode = 0
 offset_left = 350.0
 offset_top = 25.0
@@ -424,7 +424,7 @@ texture_pressed = ExtResource("5_8bm6e")
 texture_hover = ExtResource("6_2mfvo")
 texture_focused = ExtResource("6_2mfvo")
 
-[node name="anchor" type="Control" parent="fields/fields2_picker_button" index="0"]
+[node name="anchor" type="Control" parent="fields/fields2_picker_button" index="0" unique_id=1243044295]
 anchors_preset = 0
 anchor_left = 0.5
 anchor_top = 0.5
@@ -433,7 +433,7 @@ anchor_bottom = 0.5
 offset_top = -2.0
 offset_bottom = -2.0
 
-[node name="hourglass" parent="fields/fields2_picker_button/anchor" index="0" instance=ExtResource("7_ainhf")]
+[node name="hourglass" parent="fields/fields2_picker_button/anchor" index="0" unique_id=1338705702 instance=ExtResource("7_ainhf")]
 
 [connection signal="text_changed" from="player_id/id" to="." method="_on_text_changed"]
 [connection signal="text_changed" from="player_side/side" to="." method="_on_text_changed"]

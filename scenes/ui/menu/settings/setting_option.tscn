@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://dp8jphj7nj6ku"]
+[gd_scene format=3 uid="uid://dp8jphj7nj6ku"]
 
 [ext_resource type="Script" uid="uid://bf6fkfnkuognf" path="res://scenes/ui/menu/settings/setting_option.gd" id="2"]
 [ext_resource type="FontFile" uid="uid://dkpcsi5rudp7j" path="res://assets/fonts/ttf/courier.ttf" id="2_kfs5u"]
@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://bbdwp6f0d3nib" path="res://assets/gui/menu/buttons/buttonMed_brown_pressed.png" id="4_welay"]
 [ext_resource type="Texture2D" uid="uid://dk8ep1qsmga0q" path="res://assets/gui/menu/buttons/buttonMed_brown_hover.png" id="5_23mih"]
 
-[node name="option" type="Control"]
+[node name="option" type="Control" unique_id=595157488]
 custom_minimum_size = Vector2(550, 50)
 layout_mode = 3
 anchors_preset = 0
@@ -17,7 +17,7 @@ offset_right = 570.0
 offset_bottom = 70.0
 script = ExtResource("2")
 
-[node name="label" type="Label" parent="."]
+[node name="label" type="Label" parent="." unique_id=1885049456]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -26,7 +26,7 @@ text = "Option
 "
 vertical_alignment = 1
 
-[node name="toggle" type="TextureButton" parent="."]
+[node name="toggle" type="TextureButton" parent="." unique_id=87458575]
 layout_mode = 0
 offset_left = 360.0
 offset_top = 5.0
@@ -37,7 +37,7 @@ texture_pressed = ExtResource("4_welay")
 texture_hover = ExtResource("5_23mih")
 texture_focused = ExtResource("5_23mih")
 
-[node name="label" type="Label" parent="toggle"]
+[node name="label" type="Label" parent="toggle" unique_id=470127813]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

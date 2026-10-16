@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3 uid="uid://bv1abt0uj0qjn"]
+[gd_scene format=3 uid="uid://bv1abt0uj0qjn"]
 
 [ext_resource type="Texture2D" uid="uid://2v8bmql01vdf" path="res://assets/gui/icons/abilities/medkit.png" id="1"]
 
-[node name="medkit" type="Sprite2D"]
+[node name="medkit" type="Sprite2D" unique_id=1842305559]
 texture = ExtResource("1")

@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=3 uid="uid://dg2dljfus8ij1"]
+[gd_scene format=3 uid="uid://dg2dljfus8ij1"]
 
 [ext_resource type="Script" uid="uid://bt0tap08gwreq" path="res://scenes/board/ui/ui.gd" id="1"]
 [ext_resource type="PackedScene" uid="uid://5bep6mdci41m" path="res://scenes/ui/radial/radial.tscn" id="2"]
@@ -23,7 +23,7 @@
 [ext_resource type="PackedScene" uid="uid://ce08h2jnhhsh4" path="res://scenes/ui/board/hover_menu.tscn" id="20_f08si"]
 [ext_resource type="PackedScene" uid="uid://dpv3yr6wjfwey" path="res://scenes/ui/board/turn_time.tscn" id="22_5syy3"]
 
-[node name="ui" type="Control"]
+[node name="ui" type="Control" unique_id=1840946041]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -36,16 +36,16 @@ mouse_filter = 2
 theme = ExtResource("4")
 script = ExtResource("1")
 
-[node name="resources" type="MarginContainer" parent="."]
+[node name="resources" type="MarginContainer" parent="." unique_id=954736733]
 layout_mode = 0
 offset_left = 60.0
 offset_top = 70.0
 offset_right = 60.0
 offset_bottom = 70.0
 
-[node name="coin_view" parent="resources" instance=ExtResource("3")]
+[node name="coin_view" parent="resources" unique_id=1466992755 instance=ExtResource("3")]
 
-[node name="label" type="Label" parent="resources/coin_view"]
+[node name="label" type="Label" parent="resources/coin_view" unique_id=486670256]
 offset_left = -30.0
 offset_top = -27.0
 offset_right = 30.0
@@ -58,17 +58,17 @@ text = "0000"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="tile_highlight" type="MarginContainer" parent="."]
+[node name="tile_highlight" type="MarginContainer" parent="." unique_id=1609626077]
 layout_mode = 0
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_top = -40.0
 offset_bottom = -40.0
 
-[node name="tile_view" parent="tile_highlight" instance=ExtResource("5")]
+[node name="tile_view" parent="tile_highlight" unique_id=793870289 instance=ExtResource("5")]
 position = Vector2(60, -20)
 
-[node name="hp" type="Label" parent="tile_highlight/tile_view"]
+[node name="hp" type="Label" parent="tile_highlight/tile_view" unique_id=1510278376]
 offset_left = -50.0
 offset_top = 30.0
 offset_right = 50.0
@@ -79,54 +79,54 @@ theme_override_fonts/font = ExtResource("5_m22p8")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="level1" type="Node2D" parent="tile_highlight"]
+[node name="level1" type="Node2D" parent="tile_highlight" unique_id=2005126715]
 visible = false
 
-[node name="star" parent="tile_highlight/level1" instance=ExtResource("11")]
+[node name="star" parent="tile_highlight/level1" unique_id=1379023463 instance=ExtResource("11")]
 position = Vector2(60, -70)
 
-[node name="level2" type="Node2D" parent="tile_highlight"]
+[node name="level2" type="Node2D" parent="tile_highlight" unique_id=1125806684]
 visible = false
 
-[node name="star" parent="tile_highlight/level2" instance=ExtResource("11")]
+[node name="star" parent="tile_highlight/level2" unique_id=1781996170 instance=ExtResource("11")]
 position = Vector2(50, -70)
 
-[node name="star2" parent="tile_highlight/level2" instance=ExtResource("11")]
+[node name="star2" parent="tile_highlight/level2" unique_id=1315642178 instance=ExtResource("11")]
 position = Vector2(70, -70)
 
-[node name="level3" type="Node2D" parent="tile_highlight"]
+[node name="level3" type="Node2D" parent="tile_highlight" unique_id=33837057]
 visible = false
 
-[node name="star" parent="tile_highlight/level3" instance=ExtResource("11")]
+[node name="star" parent="tile_highlight/level3" unique_id=2042438128 instance=ExtResource("11")]
 position = Vector2(50, -65)
 
-[node name="star2" parent="tile_highlight/level3" instance=ExtResource("11")]
+[node name="star2" parent="tile_highlight/level3" unique_id=1769997011 instance=ExtResource("11")]
 position = Vector2(70, -65)
 
-[node name="star3" parent="tile_highlight/level3" instance=ExtResource("11")]
+[node name="star3" parent="tile_highlight/level3" unique_id=1738342513 instance=ExtResource("11")]
 position = Vector2(60, -80)
 
-[node name="abilities" type="Node2D" parent="tile_highlight"]
+[node name="abilities" type="Node2D" parent="tile_highlight" unique_id=209839001]
 position = Vector2(20, -20)
 
-[node name="ab1" type="Node2D" parent="tile_highlight/abilities"]
+[node name="ab1" type="Node2D" parent="tile_highlight/abilities" unique_id=2098495712]
 visible = false
 position = Vector2(120, 0)
 
-[node name="bg" type="Sprite2D" parent="tile_highlight/abilities/ab1"]
+[node name="bg" type="Sprite2D" parent="tile_highlight/abilities/ab1" unique_id=1193423353]
 position = Vector2(50, 0)
 texture = ExtResource("13")
 
-[node name="anchor" type="Node2D" parent="tile_highlight/abilities/ab1"]
+[node name="anchor" type="Node2D" parent="tile_highlight/abilities/ab1" unique_id=765671336]
 position = Vector2(50, 0)
 
-[node name="disabled" type="Sprite2D" parent="tile_highlight/abilities/ab1"]
+[node name="disabled" type="Sprite2D" parent="tile_highlight/abilities/ab1" unique_id=1832423653]
 visible = false
 modulate = Color(1, 1, 1, 0.823529)
 position = Vector2(50, 0)
 texture = ExtResource("13")
 
-[node name="cd" type="Label" parent="tile_highlight/abilities/ab1/disabled"]
+[node name="cd" type="Label" parent="tile_highlight/abilities/ab1/disabled" unique_id=385825399]
 offset_left = -100.0
 offset_top = -95.0
 offset_bottom = 5.0
@@ -138,7 +138,7 @@ text = "1"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="label" type="Label" parent="tile_highlight/abilities/ab1"]
+[node name="label" type="Label" parent="tile_highlight/abilities/ab1" unique_id=1268806568]
 offset_left = -25.0
 offset_top = 10.0
 offset_right = 125.0
@@ -151,24 +151,24 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 
-[node name="ab2" type="Node2D" parent="tile_highlight/abilities"]
+[node name="ab2" type="Node2D" parent="tile_highlight/abilities" unique_id=2023405804]
 visible = false
 position = Vector2(260, 0)
 
-[node name="bg" type="Sprite2D" parent="tile_highlight/abilities/ab2"]
+[node name="bg" type="Sprite2D" parent="tile_highlight/abilities/ab2" unique_id=2051125644]
 position = Vector2(50, 0)
 texture = ExtResource("13")
 
-[node name="anchor" type="Node2D" parent="tile_highlight/abilities/ab2"]
+[node name="anchor" type="Node2D" parent="tile_highlight/abilities/ab2" unique_id=411733576]
 position = Vector2(50, 0)
 
-[node name="disabled" type="Sprite2D" parent="tile_highlight/abilities/ab2"]
+[node name="disabled" type="Sprite2D" parent="tile_highlight/abilities/ab2" unique_id=718769168]
 visible = false
 modulate = Color(1, 1, 1, 0.823529)
 position = Vector2(50, 0)
 texture = ExtResource("13")
 
-[node name="cd" type="Label" parent="tile_highlight/abilities/ab2/disabled"]
+[node name="cd" type="Label" parent="tile_highlight/abilities/ab2/disabled" unique_id=1349303483]
 offset_left = -100.0
 offset_top = -95.0
 offset_bottom = 5.0
@@ -180,7 +180,7 @@ text = "1"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="label" type="Label" parent="tile_highlight/abilities/ab2"]
+[node name="label" type="Label" parent="tile_highlight/abilities/ab2" unique_id=1696938123]
 offset_left = -25.0
 offset_top = 10.0
 offset_right = 125.0
@@ -193,24 +193,24 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 
-[node name="ab3" type="Node2D" parent="tile_highlight/abilities"]
+[node name="ab3" type="Node2D" parent="tile_highlight/abilities" unique_id=1411915748]
 visible = false
 position = Vector2(400, 0)
 
-[node name="bg" type="Sprite2D" parent="tile_highlight/abilities/ab3"]
+[node name="bg" type="Sprite2D" parent="tile_highlight/abilities/ab3" unique_id=421711616]
 position = Vector2(50, 0)
 texture = ExtResource("13")
 
-[node name="anchor" type="Node2D" parent="tile_highlight/abilities/ab3"]
+[node name="anchor" type="Node2D" parent="tile_highlight/abilities/ab3" unique_id=887730415]
 position = Vector2(50, 0)
 
-[node name="disabled" type="Sprite2D" parent="tile_highlight/abilities/ab3"]
+[node name="disabled" type="Sprite2D" parent="tile_highlight/abilities/ab3" unique_id=2086678998]
 visible = false
 modulate = Color(1, 1, 1, 0.823529)
 position = Vector2(50, 0)
 texture = ExtResource("13")
 
-[node name="cd" type="Label" parent="tile_highlight/abilities/ab3/disabled"]
+[node name="cd" type="Label" parent="tile_highlight/abilities/ab3/disabled" unique_id=437857748]
 offset_left = -100.0
 offset_top = -95.0
 offset_bottom = 5.0
@@ -222,7 +222,7 @@ text = "1"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="label" type="Label" parent="tile_highlight/abilities/ab3"]
+[node name="label" type="Label" parent="tile_highlight/abilities/ab3" unique_id=214549076]
 offset_left = -25.0
 offset_top = 10.0
 offset_right = 125.0
@@ -235,7 +235,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 
-[node name="end_turn" type="MarginContainer" parent="."]
+[node name="end_turn" type="MarginContainer" parent="." unique_id=851532080]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -245,10 +245,10 @@ anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="end_turn" parent="end_turn" instance=ExtResource("7")]
+[node name="end_turn" parent="end_turn" unique_id=1625465010 instance=ExtResource("7")]
 visible = false
 
-[node name="start_turn" type="MarginContainer" parent="."]
+[node name="start_turn" type="MarginContainer" parent="." unique_id=554570057]
 layout_mode = 0
 anchor_left = 0.5
 anchor_top = 0.5
@@ -259,29 +259,29 @@ offset_top = -20.0
 offset_right = 20.0
 offset_bottom = 20.0
 
-[node name="start_turn" parent="start_turn" instance=ExtResource("8")]
+[node name="start_turn" parent="start_turn" unique_id=1194079945 instance=ExtResource("8")]
 
-[node name="cinematic_bars" type="MarginContainer" parent="."]
+[node name="cinematic_bars" type="MarginContainer" parent="." unique_id=58133225]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 
-[node name="cinematic_bars" parent="cinematic_bars" instance=ExtResource("10")]
+[node name="cinematic_bars" parent="cinematic_bars" unique_id=52718500 instance=ExtResource("10")]
 layout_mode = 2
 mouse_filter = 2
 
-[node name="objectives" type="MarginContainer" parent="."]
+[node name="objectives" type="MarginContainer" parent="." unique_id=1400397813]
 layout_mode = 0
 anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -40.0
 offset_bottom = 40.0
 
-[node name="objectives" parent="objectives" instance=ExtResource("15")]
+[node name="objectives" parent="objectives" unique_id=271058075 instance=ExtResource("15")]
 layout_mode = 2
 
-[node name="ap_depleted" type="MarginContainer" parent="."]
+[node name="ap_depleted" type="MarginContainer" parent="." unique_id=1085672537]
 layout_mode = 0
 anchor_left = 0.5
 anchor_top = 0.5
@@ -292,9 +292,9 @@ offset_top = -20.0
 offset_right = 20.0
 offset_bottom = 20.0
 
-[node name="ap_depleted" parent="ap_depleted" instance=ExtResource("16")]
+[node name="ap_depleted" parent="ap_depleted" unique_id=2057164197 instance=ExtResource("16")]
 
-[node name="edge_pan" type="Control" parent="."]
+[node name="edge_pan" type="Control" parent="." unique_id=2141150795]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -303,7 +303,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
 
-[node name="left" type="Control" parent="edge_pan"]
+[node name="left" type="Control" parent="edge_pan" unique_id=1764001254]
 layout_mode = 1
 anchors_preset = 9
 anchor_bottom = 1.0
@@ -311,7 +311,7 @@ offset_right = 30.0
 grow_vertical = 2
 mouse_filter = 1
 
-[node name="right" type="Control" parent="edge_pan"]
+[node name="right" type="Control" parent="edge_pan" unique_id=992444634]
 layout_mode = 1
 anchors_preset = 11
 anchor_left = 1.0
@@ -323,7 +323,7 @@ grow_horizontal = 0
 grow_vertical = 2
 mouse_filter = 1
 
-[node name="top" type="Control" parent="edge_pan"]
+[node name="top" type="Control" parent="edge_pan" unique_id=260899741]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -332,7 +332,7 @@ offset_bottom = 30.0
 grow_horizontal = 2
 mouse_filter = 1
 
-[node name="bottom" type="Control" parent="edge_pan"]
+[node name="bottom" type="Control" parent="edge_pan" unique_id=1542149547]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -344,7 +344,7 @@ grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 1
 
-[node name="unit_stats" type="MarginContainer" parent="."]
+[node name="unit_stats" type="MarginContainer" parent="." unique_id=52174375]
 layout_mode = 0
 anchor_left = 0.5
 anchor_top = 0.5
@@ -355,10 +355,10 @@ offset_top = -20.0
 offset_right = 20.0
 offset_bottom = 20.0
 
-[node name="unit_stats" parent="unit_stats" instance=ExtResource("12")]
+[node name="unit_stats" parent="unit_stats" unique_id=708905405 instance=ExtResource("12")]
 visible = false
 
-[node name="story_dialog" type="MarginContainer" parent="."]
+[node name="story_dialog" type="MarginContainer" parent="." unique_id=285443637]
 layout_mode = 0
 anchor_left = 0.5
 anchor_top = 1.0
@@ -369,10 +369,10 @@ offset_top = -180.0
 offset_right = 6.10352e-05
 offset_bottom = -180.0
 
-[node name="story_dialog" parent="story_dialog" instance=ExtResource("9")]
+[node name="story_dialog" parent="story_dialog" unique_id=1396445816 instance=ExtResource("9")]
 visible = false
 
-[node name="end_turn_confirm" type="MarginContainer" parent="."]
+[node name="end_turn_confirm" type="MarginContainer" parent="." unique_id=193159181]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -382,10 +382,10 @@ anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="end_turn_confirm" parent="end_turn_confirm" instance=ExtResource("9_70tj2")]
+[node name="end_turn_confirm" parent="end_turn_confirm" unique_id=1752396462 instance=ExtResource("9_70tj2")]
 visible = false
 
-[node name="summary" type="MarginContainer" parent="."]
+[node name="summary" type="MarginContainer" parent="." unique_id=1921855709]
 layout_mode = 0
 anchor_left = 0.5
 anchor_top = 0.5
@@ -396,10 +396,10 @@ offset_top = -20.0
 offset_right = 20.0
 offset_bottom = 20.0
 
-[node name="summary_view" parent="summary" instance=ExtResource("6")]
+[node name="summary_view" parent="summary" unique_id=2076180750 instance=ExtResource("6")]
 visible = false
 
-[node name="radial" type="MarginContainer" parent="."]
+[node name="radial" type="MarginContainer" parent="." unique_id=34285445]
 layout_mode = 0
 anchor_left = 0.5
 anchor_top = 0.5
@@ -410,9 +410,9 @@ offset_top = -20.0
 offset_right = 20.0
 offset_bottom = 20.0
 
-[node name="radial" parent="radial" instance=ExtResource("2")]
+[node name="radial" parent="radial" unique_id=518597300 instance=ExtResource("2")]
 
-[node name="saves" type="MarginContainer" parent="."]
+[node name="saves" type="MarginContainer" parent="." unique_id=1876810106]
 layout_mode = 0
 anchor_left = 0.5
 anchor_top = 0.5
@@ -423,9 +423,9 @@ offset_top = -20.0
 offset_right = 20.0
 offset_bottom = 20.0
 
-[node name="saves" parent="saves" instance=ExtResource("17")]
+[node name="saves" parent="saves" unique_id=1417263069 instance=ExtResource("17")]
 
-[node name="controls" type="MarginContainer" parent="."]
+[node name="controls" type="MarginContainer" parent="." unique_id=179941119]
 layout_mode = 0
 anchor_left = 1.0
 anchor_top = 0.5
@@ -436,11 +436,11 @@ offset_top = -250.0
 offset_bottom = 250.0
 mouse_filter = 2
 
-[node name="game" parent="controls" instance=ExtResource("18")]
+[node name="game" parent="controls" unique_id=194719921 instance=ExtResource("18")]
 visible = false
 layout_mode = 2
 
-[node name="settings" type="MarginContainer" parent="."]
+[node name="settings" type="MarginContainer" parent="." unique_id=290512456]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -454,10 +454,10 @@ offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="settings" parent="settings" instance=ExtResource("19_xcys2")]
+[node name="settings" parent="settings" unique_id=1934947062 instance=ExtResource("19_xcys2")]
 layout_mode = 2
 
-[node name="buttons" type="MarginContainer" parent="."]
+[node name="buttons" type="MarginContainer" parent="." unique_id=1647100332]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -470,10 +470,10 @@ offset_right = 0.00012207
 grow_horizontal = 0
 grow_vertical = 0
 
-[node name="hover_menu" parent="buttons" instance=ExtResource("20_f08si")]
+[node name="hover_menu" parent="buttons" unique_id=1043076569 instance=ExtResource("20_f08si")]
 layout_mode = 2
 
-[node name="TurnTime" parent="." instance=ExtResource("22_5syy3")]
+[node name="TurnTime" parent="." unique_id=930966745 instance=ExtResource("22_5syy3")]
 visible = false
 layout_mode = 1
 anchors_preset = 3

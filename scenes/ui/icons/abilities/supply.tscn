@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3 uid="uid://dmx1sv1br61xi"]
+[gd_scene format=3 uid="uid://dmx1sv1br61xi"]
 
 [ext_resource type="Texture2D" uid="uid://b4prb47ckq3um" path="res://assets/gui/icons/abilities/supply.png" id="1"]
 
-[node name="supply" type="Sprite2D"]
+[node name="supply" type="Sprite2D" unique_id=1683117656]
 texture = ExtResource("1")

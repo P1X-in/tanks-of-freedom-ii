@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://bt44aj6h74877"]
+[gd_scene format=3 uid="uid://bt44aj6h74877"]
 
 [ext_resource type="PackedScene" uid="uid://g57qxsxmttcy" path="res://assets/terrain/sandlands/dunes/dune_2.tscn" id="2"]
 [ext_resource type="PackedScene" uid="uid://cx8fo1iuv1i0n" path="res://scenes/tiles/tile.tscn" id="3"]
@@ -7,41 +7,41 @@
 [ext_resource type="PackedScene" uid="uid://cximluyjyfgpr" path="res://assets/terrain/sandlands/plants/cactus_3.tscn" id="5"]
 [ext_resource type="PackedScene" uid="uid://dj42hlv4vdel6" path="res://assets/terrain/sandlands/plants/cactus_4.tscn" id="6"]
 
-[node name="tile" instance=ExtResource("3")]
+[node name="tile" unique_id=1431661920 instance=ExtResource("3")]
 
-[node name="dune_2" parent="mesh" index="0" instance=ExtResource("2")]
+[node name="dune_2" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="0" unique_id=1433297972 instance=ExtResource("2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.2)
 surface_material_override/0 = ExtResource("3_ci74f")
 
-[node name="cactus_1_1" parent="mesh" index="1" instance=ExtResource("4")]
+[node name="cactus_1_1" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="1" unique_id=1479933402 instance=ExtResource("4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0, -1.7)
 
-[node name="cactus_1_2" parent="mesh" index="2" instance=ExtResource("4")]
+[node name="cactus_1_2" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="2" unique_id=18316059 instance=ExtResource("4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 0, 1)
 
-[node name="cactus_1_3" parent="mesh" index="3" instance=ExtResource("4")]
+[node name="cactus_1_3" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="3" unique_id=1003201888 instance=ExtResource("4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 3)
 
-[node name="cactus_3_1" parent="mesh" index="4" instance=ExtResource("5")]
+[node name="cactus_3_1" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="4" unique_id=2143281842 instance=ExtResource("5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0, -2.7)
 
-[node name="cactus_3_2" parent="mesh" index="5" instance=ExtResource("5")]
+[node name="cactus_3_2" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="5" unique_id=1165801845 instance=ExtResource("5")]
 transform = Transform3D(1.19249e-08, 0, -1, 0, 1, 0, 1, 0, 1.19249e-08, 1.5, 0, 0.5)
 
-[node name="cactus_3_3" parent="mesh" index="6" instance=ExtResource("5")]
+[node name="cactus_3_3" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="6" unique_id=692025301 instance=ExtResource("5")]
 transform = Transform3D(1.19249e-08, 0, -1, 0, 1, 0, 1, 0, 1.19249e-08, 0, 0.4, -0.2)
 
-[node name="cactus_3_4" parent="mesh" index="7" instance=ExtResource("5")]
+[node name="cactus_3_4" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="7" unique_id=948530000 instance=ExtResource("5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.6, 1)
 
-[node name="cactus_3_5" parent="mesh" index="8" instance=ExtResource("5")]
+[node name="cactus_3_5" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="8" unique_id=14960115 instance=ExtResource("5")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0.6, -1.5)
 
-[node name="cactus_4_1" parent="mesh" index="9" instance=ExtResource("6")]
+[node name="cactus_4_1" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="9" unique_id=191348251 instance=ExtResource("6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, 0, 2.7)
 
-[node name="cactus_4_2" parent="mesh" index="10" instance=ExtResource("6")]
+[node name="cactus_4_2" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="10" unique_id=4887558 instance=ExtResource("6")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 1.9, 0, 1.8)
 
-[node name="cactus_4_3" parent="mesh" index="11" instance=ExtResource("6")]
+[node name="cactus_4_3" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="11" unique_id=790245323 instance=ExtResource("6")]
 transform = Transform3D(1.19249e-08, 0, -1, 0, 1, 0, 1, 0, 1.19249e-08, 3, 0, 2)

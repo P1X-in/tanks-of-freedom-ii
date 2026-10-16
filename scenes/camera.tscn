@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://dfmdw1ysub4x1"]
+[gd_scene format=3 uid="uid://dfmdw1ysub4x1"]
 
 [ext_resource type="Script" uid="uid://s5k1abkx40vj" path="res://scenes/camera.gd" id="2"]
 [ext_resource type="PackedScene" uid="uid://cimdedognx6dh" path="res://assets/gui/markers/pointer.tscn" id="3"]
@@ -41,22 +41,22 @@ _data = {
 &"fov": SubResource("2")
 }
 
-[node name="camera" type="Node3D"]
+[node name="camera" type="Node3D" unique_id=1377995804]
 script = ExtResource("2")
 camera_distance_min = 15
 tof_camera_distance_min = 15
 aw_camera_distance_min = 15
 
-[node name="pointer" parent="." instance=ExtResource("3")]
+[node name="pointer" parent="." unique_id=1365069608 instance=ExtResource("3")]
 visible = false
 
-[node name="pivot" type="Node3D" parent="."]
+[node name="pivot" type="Node3D" parent="." unique_id=387501238]
 transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 0, 0, 0)
 
-[node name="arm" type="Node3D" parent="pivot"]
+[node name="arm" type="Node3D" parent="pivot" unique_id=643791211]
 transform = Transform3D(1, 0, 0, 0, 0.819152, 0.573577, 0, -0.573577, 0.819152, 0, 0, 0)
 
-[node name="lens" type="Camera3D" parent="pivot/arm"]
+[node name="lens" type="Camera3D" parent="pivot/arm" unique_id=184420811]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 30)
 attributes = ExtResource("3_cjjgt")
 current = true
@@ -64,13 +64,13 @@ fov = 50.0
 size = 65.0
 far = 400.0
 
-[node name="tof_pivot" type="Node3D" parent="."]
+[node name="tof_pivot" type="Node3D" parent="." unique_id=2028638590]
 transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 0, 0, 0)
 
-[node name="tof_arm" type="Node3D" parent="tof_pivot"]
+[node name="tof_arm" type="Node3D" parent="tof_pivot" unique_id=995001699]
 transform = Transform3D(1, 0, 0, 0, 0.866025, 0.5, 0, -0.5, 0.866025, 0, 0, 0)
 
-[node name="tof_style_camera" type="Camera3D" parent="tof_pivot/tof_arm"]
+[node name="tof_style_camera" type="Camera3D" parent="tof_pivot/tof_arm" unique_id=600805379]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 2.98023e-08, 1, 0, 0, 50)
 attributes = ExtResource("3_cjjgt")
 projection = 1
@@ -78,19 +78,17 @@ current = true
 size = 40.0
 far = 300.0
 
-[node name="aw_pivot" type="Node3D" parent="."]
+[node name="aw_pivot" type="Node3D" parent="." unique_id=1784801365]
 
-[node name="aw_arm" type="Node3D" parent="aw_pivot"]
+[node name="aw_arm" type="Node3D" parent="aw_pivot" unique_id=1692161722]
 transform = Transform3D(1, 0, 0, 0, 0.707107, 0.707107, 0, -0.707107, 0.707107, 0, 0, 0)
 
-[node name="aw_style_camera" type="Camera3D" parent="aw_pivot/aw_arm"]
+[node name="aw_style_camera" type="Camera3D" parent="aw_pivot/aw_arm" unique_id=1751199386]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 2.98023e-08, 1, 0, 0, 50)
 attributes = ExtResource("3_cjjgt")
 projection = 1
 size = 40.0
 far = 300.0
 
-[node name="animations" type="AnimationPlayer" parent="."]
-libraries = {
-"": SubResource("AnimationLibrary_2gb6w")
-}
+[node name="animations" type="AnimationPlayer" parent="." unique_id=777572443]
+libraries/ = SubResource("AnimationLibrary_2gb6w")

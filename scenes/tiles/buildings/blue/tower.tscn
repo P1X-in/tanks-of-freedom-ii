@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://nhd7usw4yg58"]
+[gd_scene format=3 uid="uid://nhd7usw4yg58"]
 
 [ext_resource type="ArrayMesh" uid="uid://bu87skmt6004s" path="res://assets/buildings/blue/tower.obj" id="1"]
 [ext_resource type="Material" uid="uid://bd7bg72rx00b2" path="res://assets/materials/arne32_blue.tres" id="2"]
@@ -39,20 +39,18 @@ _data = {
 &"ap_gain": SubResource("1")
 }
 
-[node name="tower" instance=ExtResource("3")]
+[node name="tower" unique_id=348208685 instance=ExtResource("3")]
 script = ExtResource("4")
 side = "blue"
 require_crew = false
 ap_gain = 15
 
-[node name="mesh" parent="." index="0"]
+[node name="mesh" parent="." index="0" unique_id=95862821]
 mesh = ExtResource("1")
 surface_material_override/0 = ExtResource("2")
 
-[node name="animations" parent="." index="2"]
-libraries = {
-"": SubResource("AnimationLibrary_673n6")
-}
+[node name="animations" parent="." index="2" unique_id=1284932299]
+libraries/ = SubResource("AnimationLibrary_673n6")
 
-[node name="capture" parent="audio" index="0"]
+[node name="capture" parent="audio" parent_id_path=PackedInt32Array(396927147) index="0" unique_id=64868534]
 stream = ExtResource("5_1544k")

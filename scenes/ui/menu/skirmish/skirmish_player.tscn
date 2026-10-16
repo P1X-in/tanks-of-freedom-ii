@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://dl5ci1t5c1agk"]
+[gd_scene format=3 uid="uid://dl5ci1t5c1agk"]
 
 [ext_resource type="Script" uid="uid://b318ws854hfj8" path="res://scenes/ui/menu/skirmish/skirmish_player.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://4ccwqkvp01tf" path="res://assets/gui/menu/backgrounds/sub_panel.png" id="2_fl6im"]
@@ -13,7 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://dk8ep1qsmga0q" path="res://assets/gui/menu/buttons/buttonMed_brown_hover.png" id="11_43ovw"]
 [ext_resource type="FontFile" uid="uid://btstgc45ggura" path="res://assets/fonts/courier.tres" id="12_70hox"]
 
-[node name="skirmish_player" type="Control"]
+[node name="skirmish_player" type="Control" unique_id=716593447]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -24,7 +24,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1")
 
-[node name="background" type="NinePatchRect" parent="."]
+[node name="background" type="NinePatchRect" parent="." unique_id=92467065]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -36,7 +36,7 @@ patch_margin_bottom = 5
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 
-[node name="blue_player" type="Label" parent="."]
+[node name="blue_player" type="Label" parent="." unique_id=1745260230]
 layout_mode = 0
 offset_left = 15.0
 offset_right = 515.0
@@ -46,7 +46,7 @@ theme_override_font_sizes/font_size = 30
 text = "TR_SAP_DAWN"
 vertical_alignment = 1
 
-[node name="red_player" type="Label" parent="."]
+[node name="red_player" type="Label" parent="." unique_id=1781687946]
 visible = false
 layout_mode = 0
 offset_left = 15.0
@@ -57,7 +57,7 @@ theme_override_font_sizes/font_size = 30
 text = "TR_RUBY_DUSK"
 vertical_alignment = 1
 
-[node name="yellow_player" type="Label" parent="."]
+[node name="yellow_player" type="Label" parent="." unique_id=1900755376]
 visible = false
 layout_mode = 0
 offset_left = 15.0
@@ -68,7 +68,7 @@ theme_override_font_sizes/font_size = 30
 text = "TR_AMBER_NOON"
 vertical_alignment = 1
 
-[node name="green_player" type="Label" parent="."]
+[node name="green_player" type="Label" parent="." unique_id=1823419464]
 visible = false
 layout_mode = 0
 offset_left = 15.0
@@ -79,7 +79,7 @@ theme_override_font_sizes/font_size = 30
 text = "TR_JADE_TWILIGHT"
 vertical_alignment = 1
 
-[node name="black_player" type="Label" parent="."]
+[node name="black_player" type="Label" parent="." unique_id=1992135913]
 visible = false
 layout_mode = 0
 offset_left = 15.0
@@ -90,31 +90,31 @@ theme_override_font_sizes/font_size = 30
 text = "TR_OBS_NIGHT"
 vertical_alignment = 1
 
-[node name="border_blue" type="Sprite2D" parent="."]
+[node name="border_blue" type="Sprite2D" parent="." unique_id=939634143]
 position = Vector2(325, 62)
 texture = ExtResource("4")
 
-[node name="border_red" type="Sprite2D" parent="."]
+[node name="border_red" type="Sprite2D" parent="." unique_id=1491226311]
 visible = false
 position = Vector2(325, 62)
 texture = ExtResource("3")
 
-[node name="border_yellow" type="Sprite2D" parent="."]
+[node name="border_yellow" type="Sprite2D" parent="." unique_id=1943370437]
 visible = false
 position = Vector2(325, 62)
 texture = ExtResource("5")
 
-[node name="border_green" type="Sprite2D" parent="."]
+[node name="border_green" type="Sprite2D" parent="." unique_id=132391996]
 visible = false
 position = Vector2(325, 62)
 texture = ExtResource("6")
 
-[node name="border_black" type="Sprite2D" parent="."]
+[node name="border_black" type="Sprite2D" parent="." unique_id=470180598]
 visible = false
 position = Vector2(325, 62)
 texture = ExtResource("7")
 
-[node name="player_type" type="TextureButton" parent="."]
+[node name="player_type" type="TextureButton" parent="." unique_id=44177459]
 layout_mode = 0
 offset_left = 450.0
 offset_top = 3.0
@@ -125,7 +125,7 @@ texture_pressed = ExtResource("10_dej36")
 texture_hover = ExtResource("11_43ovw")
 texture_focused = ExtResource("11_43ovw")
 
-[node name="label" type="Label" parent="player_type"]
+[node name="label" type="Label" parent="player_type" unique_id=1977352163]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -137,7 +137,7 @@ text = "TR_HUMAN"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="starting_ap" type="TextureButton" parent="."]
+[node name="starting_ap" type="TextureButton" parent="." unique_id=1456288626]
 layout_mode = 0
 offset_left = 450.0
 offset_top = 43.0
@@ -148,7 +148,7 @@ texture_pressed = ExtResource("10_dej36")
 texture_hover = ExtResource("11_43ovw")
 texture_focused = ExtResource("11_43ovw")
 
-[node name="label" type="Label" parent="starting_ap"]
+[node name="label" type="Label" parent="starting_ap" unique_id=942079563]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -160,7 +160,7 @@ text = "50 AP"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="team" type="TextureButton" parent="."]
+[node name="team" type="TextureButton" parent="." unique_id=1197984975]
 layout_mode = 0
 offset_left = 450.0
 offset_top = 83.0
@@ -171,7 +171,7 @@ texture_pressed = ExtResource("10_dej36")
 texture_hover = ExtResource("11_43ovw")
 texture_focused = ExtResource("11_43ovw")
 
-[node name="label" type="Label" parent="team"]
+[node name="label" type="Label" parent="team" unique_id=1024018664]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -183,7 +183,7 @@ text = "Team 1"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="swap" type="TextureButton" parent="."]
+[node name="swap" type="TextureButton" parent="." unique_id=873118753]
 layout_mode = 0
 offset_left = 100.0
 offset_top = -20.0
@@ -194,7 +194,7 @@ texture_pressed = ExtResource("10_dej36")
 texture_hover = ExtResource("11_43ovw")
 texture_focused = ExtResource("11_43ovw")
 
-[node name="label" type="Label" parent="swap"]
+[node name="label" type="Label" parent="swap" unique_id=1215776696]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

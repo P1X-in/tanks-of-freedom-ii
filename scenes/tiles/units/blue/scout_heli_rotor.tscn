@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://jmrbebeergcb"]
+[gd_scene format=3 uid="uid://jmrbebeergcb"]
 
 [ext_resource type="ArrayMesh" uid="uid://d1fxypqw3pwec" path="res://assets/units/blue/scout_heli_rotor.obj" id="2"]
 [ext_resource type="Material" uid="uid://dsu36bregabs6" path="res://assets/materials/arne32.tres" id="2_trtx1"]
@@ -24,16 +24,14 @@ _data = {
 &"rotation": SubResource("1")
 }
 
-[node name="rotor" type="Node3D"]
+[node name="rotor" type="Node3D" unique_id=1798630226]
 
-[node name="rotor" type="MeshInstance3D" parent="."]
+[node name="rotor" type="MeshInstance3D" parent="." unique_id=1231811238]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0.6)
 mesh = ExtResource("2")
 surface_material_override/0 = ExtResource("2_trtx1")
 
-[node name="animations" type="AnimationPlayer" parent="rotor"]
-autoplay = "rotation"
+[node name="animations" type="AnimationPlayer" parent="rotor" unique_id=1119542748]
+libraries/ = SubResource("AnimationLibrary_8oix2")
+autoplay = &"rotation"
 speed_scale = 4.0
-libraries = {
-"": SubResource("AnimationLibrary_8oix2")
-}

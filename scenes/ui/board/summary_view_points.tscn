@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://b5i31jke8jkj1"]
+[gd_scene format=3 uid="uid://b5i31jke8jkj1"]
 
 [ext_resource type="Texture2D" uid="uid://4ccwqkvp01tf" path="res://assets/gui/menu/backgrounds/sub_panel.png" id="1_2cblg"]
 [ext_resource type="Script" uid="uid://d38feddweee2n" path="res://scenes/ui/board/summary_view_points.gd" id="1_6jvbd"]
@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://bdjcbovjyx7j5" path="res://scenes/ui/icons/tank.tscn" id="5_uxqda"]
 [ext_resource type="PackedScene" uid="uid://npd40qtkohuq" path="res://scenes/ui/icons/coin.tscn" id="6_hxpuq"]
 
-[node name="SummaryViewPoints" type="Control"]
+[node name="SummaryViewPoints" type="Control" unique_id=1126872059]
 custom_minimum_size = Vector2(200, 200)
 layout_mode = 3
 anchors_preset = 15
@@ -18,8 +18,9 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_6jvbd")
 
-[node name="background" type="NinePatchRect" parent="."]
+[node name="background" type="NinePatchRect" parent="." unique_id=1822343898]
 custom_minimum_size = Vector2(200, 200)
+layout_mode = 0
 offset_right = 200.0
 offset_bottom = 200.0
 texture = ExtResource("1_2cblg")
@@ -30,18 +31,18 @@ patch_margin_bottom = 5
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 
-[node name="icon_anchor" type="CenterContainer" parent="background"]
+[node name="icon_anchor" type="CenterContainer" parent="background" unique_id=1297340180]
 layout_mode = 0
 offset_right = 200.0
 offset_bottom = 60.0
 
-[node name="icon_anchor" type="Control" parent="background/icon_anchor"]
+[node name="icon_anchor" type="Control" parent="background/icon_anchor" unique_id=1656351201]
 layout_mode = 2
 
-[node name="building" parent="background" instance=ExtResource("3_ydfc3")]
+[node name="building" parent="background" unique_id=1427419709 instance=ExtResource("3_ydfc3")]
 position = Vector2(30, 74)
 
-[node name="building_points" type="Label" parent="background"]
+[node name="building_points" type="Label" parent="background" unique_id=381771067]
 custom_minimum_size = Vector2(150, 40)
 layout_mode = 0
 offset_left = 50.0
@@ -55,10 +56,10 @@ text = "100
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="tank" parent="background" instance=ExtResource("5_uxqda")]
+[node name="tank" parent="background" unique_id=239573266 instance=ExtResource("5_uxqda")]
 position = Vector2(30, 115)
 
-[node name="unit_points" type="Label" parent="background"]
+[node name="unit_points" type="Label" parent="background" unique_id=174411030]
 custom_minimum_size = Vector2(150, 40)
 layout_mode = 0
 offset_left = 50.0
@@ -72,11 +73,11 @@ text = "100
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="coin" parent="background" instance=ExtResource("6_hxpuq")]
+[node name="coin" parent="background" unique_id=829972113 instance=ExtResource("6_hxpuq")]
 position = Vector2(30, 148)
 scale = Vector2(0.8, 0.8)
 
-[node name="ap_points" type="Label" parent="background"]
+[node name="ap_points" type="Label" parent="background" unique_id=2065426651]
 custom_minimum_size = Vector2(150, 40)
 layout_mode = 0
 offset_left = 50.0
@@ -90,7 +91,7 @@ text = "100
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="total_points" type="Label" parent="background"]
+[node name="total_points" type="Label" parent="background" unique_id=525434128]
 custom_minimum_size = Vector2(150, 40)
 layout_mode = 0
 offset_top = 165.0

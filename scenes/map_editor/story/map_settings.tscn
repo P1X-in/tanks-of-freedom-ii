@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://b71wopr1381hv"]
+[gd_scene format=3 uid="uid://b71wopr1381hv"]
 
 [ext_resource type="Script" uid="uid://dlhmlltxipiaj" path="res://scenes/map_editor/story/map_settings.gd" id="1_ym3fw"]
 [ext_resource type="FontFile" uid="uid://dkpcsi5rudp7j" path="res://assets/fonts/ttf/courier.ttf" id="2_m2k20"]
@@ -11,7 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://bewr0f1ty1b3v" path="res://assets/gui/menu/buttons/buttonSquareSmall_brown_hover.png" id="9_fq5eb"]
 [ext_resource type="PackedScene" uid="uid://gxr1dxy4v75y" path="res://scenes/ui/icons/pen.tscn" id="10_yptlp"]
 
-[node name="MapSettings" type="Control"]
+[node name="MapSettings" type="Control" unique_id=1739212495]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -20,7 +20,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ym3fw")
 
-[node name="skip_initial_hq_cam" type="Label" parent="."]
+[node name="skip_initial_hq_cam" type="Label" parent="." unique_id=392794041]
 layout_mode = 0
 offset_left = 10.0
 offset_top = 10.0
@@ -30,7 +30,7 @@ theme_override_fonts/font = ExtResource("2_m2k20")
 text = "TR_INITIAL_SKIP_HQ_CAM"
 vertical_alignment = 1
 
-[node name="skip_initial_hq_cam_toggle" type="TextureButton" parent="skip_initial_hq_cam"]
+[node name="skip_initial_hq_cam_toggle" type="TextureButton" parent="skip_initial_hq_cam" unique_id=1828580475]
 layout_mode = 0
 offset_left = 350.0
 offset_right = 540.0
@@ -40,7 +40,7 @@ texture_pressed = ExtResource("4_18ge0")
 texture_hover = ExtResource("5_flqyd")
 texture_focused = ExtResource("5_flqyd")
 
-[node name="label" type="Label" parent="skip_initial_hq_cam/skip_initial_hq_cam_toggle"]
+[node name="label" type="Label" parent="skip_initial_hq_cam/skip_initial_hq_cam_toggle" unique_id=957080617]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -52,7 +52,7 @@ text = "TR_OFF"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="initial_cam_position" type="Label" parent="."]
+[node name="initial_cam_position" type="Label" parent="." unique_id=1495534012]
 layout_mode = 0
 offset_left = 10.0
 offset_top = 70.0
@@ -62,7 +62,7 @@ theme_override_fonts/font = ExtResource("2_m2k20")
 text = "TR_INITIAL_CAM_POSITION"
 vertical_alignment = 1
 
-[node name="x" type="LineEdit" parent="initial_cam_position"]
+[node name="x" type="LineEdit" parent="initial_cam_position" unique_id=748827874]
 layout_mode = 0
 offset_left = 395.0
 offset_right = 465.0
@@ -71,7 +71,7 @@ mouse_default_cursor_shape = 0
 placeholder_text = "X"
 alignment = 1
 
-[node name="y" type="LineEdit" parent="initial_cam_position"]
+[node name="y" type="LineEdit" parent="initial_cam_position" unique_id=1603223723]
 layout_mode = 0
 offset_left = 470.0
 offset_right = 540.0
@@ -80,7 +80,7 @@ mouse_default_cursor_shape = 0
 placeholder_text = "Y"
 alignment = 1
 
-[node name="picker_button" type="TextureButton" parent="initial_cam_position"]
+[node name="picker_button" type="TextureButton" parent="initial_cam_position" unique_id=1328200899]
 layout_mode = 0
 offset_left = 350.0
 offset_right = 386.0
@@ -90,7 +90,7 @@ texture_pressed = ExtResource("8_7oq04")
 texture_hover = ExtResource("9_fq5eb")
 texture_focused = ExtResource("9_fq5eb")
 
-[node name="anchor" type="Control" parent="initial_cam_position/picker_button"]
+[node name="anchor" type="Control" parent="initial_cam_position/picker_button" unique_id=959042506]
 anchors_preset = 0
 anchor_left = 0.5
 anchor_top = 0.5
@@ -99,9 +99,9 @@ anchor_bottom = 0.5
 offset_top = -2.0
 offset_bottom = -2.0
 
-[node name="hourglass" parent="initial_cam_position/picker_button/anchor" instance=ExtResource("10_yptlp")]
+[node name="hourglass" parent="initial_cam_position/picker_button/anchor" unique_id=399399911 instance=ExtResource("10_yptlp")]
 
-[node name="track" type="Label" parent="."]
+[node name="track" type="Label" parent="." unique_id=877544676]
 layout_mode = 0
 offset_left = 10.0
 offset_top = 130.0
@@ -111,7 +111,7 @@ theme_override_fonts/font = ExtResource("2_m2k20")
 text = "TR_TRACK"
 vertical_alignment = 1
 
-[node name="track_button" type="TextureButton" parent="track"]
+[node name="track_button" type="TextureButton" parent="track" unique_id=336433857]
 layout_mode = 0
 offset_left = 350.0
 offset_right = 540.0
@@ -121,7 +121,7 @@ texture_pressed = ExtResource("4_18ge0")
 texture_hover = ExtResource("5_flqyd")
 texture_focused = ExtResource("5_flqyd")
 
-[node name="label" type="Label" parent="track/track_button"]
+[node name="label" type="Label" parent="track/track_button" unique_id=280769261]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -133,7 +133,7 @@ text = "TR_RANDOM"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="allow_level_up" type="Label" parent="."]
+[node name="allow_level_up" type="Label" parent="." unique_id=762084799]
 layout_mode = 0
 offset_left = 10.0
 offset_top = 190.0
@@ -143,7 +143,7 @@ theme_override_fonts/font = ExtResource("2_m2k20")
 text = "TR_ALLOW_LEVEL_UP"
 vertical_alignment = 1
 
-[node name="allow_level_up_toggle" type="TextureButton" parent="allow_level_up"]
+[node name="allow_level_up_toggle" type="TextureButton" parent="allow_level_up" unique_id=2004754586]
 layout_mode = 0
 offset_left = 350.0
 offset_right = 540.0
@@ -153,7 +153,7 @@ texture_pressed = ExtResource("4_18ge0")
 texture_hover = ExtResource("5_flqyd")
 texture_focused = ExtResource("5_flqyd")
 
-[node name="label" type="Label" parent="allow_level_up/allow_level_up_toggle"]
+[node name="label" type="Label" parent="allow_level_up/allow_level_up_toggle" unique_id=897117494]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

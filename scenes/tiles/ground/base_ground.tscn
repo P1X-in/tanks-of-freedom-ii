@@ -1,9 +1,9 @@
-[gd_scene load_steps=3 format=3 uid="uid://besqifsd1pqmm"]
+[gd_scene format=3 uid="uid://besqifsd1pqmm"]
 
 [ext_resource type="PackedScene" uid="uid://2tj73ejmcn0s" path="res://scenes/tiles/ground/mouse_collision.tscn" id="2"]
 [ext_resource type="Script" uid="uid://bs8pr03s1wxtc" path="res://scenes/tiles/ground/ground.gd" id="3"]
 
-[node name="base_ground" type="Node3D"]
+[node name="base_ground" type="Node3D" unique_id=323262249]
 script = ExtResource("3")
 
-[node name="mouse_collision" parent="." instance=ExtResource("2")]
+[node name="mouse_collision" parent="." unique_id=1049889245 instance=ExtResource("2")]

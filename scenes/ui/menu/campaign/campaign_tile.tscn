@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://beirm1evrukrk"]
+[gd_scene format=3 uid="uid://beirm1evrukrk"]
 
 [ext_resource type="Texture2D" uid="uid://dlkd6uhej4jjt" path="res://assets/gui/campaign/campaign_tile_pressed.png" id="2"]
 [ext_resource type="Texture2D" uid="uid://4ccwqkvp01tf" path="res://assets/gui/menu/backgrounds/sub_panel.png" id="2_m0iv7"]
@@ -8,7 +8,7 @@
 [ext_resource type="Script" uid="uid://2hq4s0ix5u8y" path="res://scenes/ui/menu/campaign/campaign_tile.gd" id="6"]
 [ext_resource type="PackedScene" uid="uid://ctj4mfrt4ynwb" path="res://scenes/ui/icons/medal.tscn" id="7"]
 
-[node name="campaign" type="Control"]
+[node name="campaign" type="Control" unique_id=2024368269]
 layout_mode = 3
 anchors_preset = 0
 offset_left = 40.0
@@ -17,7 +17,7 @@ offset_right = 580.0
 offset_bottom = 220.0
 script = ExtResource("6")
 
-[node name="background" type="NinePatchRect" parent="."]
+[node name="background" type="NinePatchRect" parent="." unique_id=1243826626]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -33,14 +33,14 @@ patch_margin_bottom = 5
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 
-[node name="icon_anchor" type="Control" parent="."]
+[node name="icon_anchor" type="Control" parent="." unique_id=164045361]
 anchors_preset = 0
 offset_left = 270.0
 offset_top = 60.0
 offset_right = 270.0
 offset_bottom = 60.0
 
-[node name="label" type="Label" parent="."]
+[node name="label" type="Label" parent="." unique_id=280714119]
 layout_mode = 0
 anchor_top = 1.0
 anchor_right = 1.0
@@ -53,7 +53,7 @@ text = "Campaign Name"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="button" type="TextureButton" parent="."]
+[node name="button" type="TextureButton" parent="." unique_id=669681882]
 layout_mode = 0
 offset_right = 540.0
 offset_bottom = 180.0
@@ -62,7 +62,7 @@ texture_hover = ExtResource("3")
 texture_disabled = ExtResource("4")
 texture_focused = ExtResource("3")
 
-[node name="tick" parent="." instance=ExtResource("7")]
+[node name="tick" parent="." unique_id=1513742370 instance=ExtResource("7")]
 position = Vector2(40, 60)
 scale = Vector2(2, 2)
 

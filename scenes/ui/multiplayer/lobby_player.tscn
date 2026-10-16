@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://b784hcbwfshhc"]
+[gd_scene format=3 uid="uid://b784hcbwfshhc"]
 
 [ext_resource type="Script" uid="uid://c2cfl848ie3kb" path="res://scenes/ui/multiplayer/lobby_player.gd" id="1_4yq5k"]
 [ext_resource type="Texture2D" uid="uid://4ccwqkvp01tf" path="res://assets/gui/menu/backgrounds/sub_panel.png" id="2_tnnia"]
@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://dk8ep1qsmga0q" path="res://assets/gui/menu/buttons/buttonMed_brown_hover.png" id="11_82ixr"]
 [ext_resource type="FontFile" uid="uid://btstgc45ggura" path="res://assets/fonts/courier.tres" id="12_svnh1"]
 
-[node name="lan_player" type="Control"]
+[node name="lan_player" type="Control" unique_id=1922253362]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -19,7 +19,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_4yq5k")
 
-[node name="background" type="NinePatchRect" parent="."]
+[node name="background" type="NinePatchRect" parent="." unique_id=1273183098]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -31,7 +31,7 @@ patch_margin_bottom = 5
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 
-[node name="player" type="Label" parent="."]
+[node name="player" type="Label" parent="." unique_id=901545306]
 layout_mode = 0
 offset_left = 100.0
 offset_right = 450.0
@@ -41,14 +41,14 @@ theme_override_font_sizes/font_size = 30
 text = "TR_UNASSIGNED"
 vertical_alignment = 1
 
-[node name="icon" type="Control" parent="."]
+[node name="icon" type="Control" parent="." unique_id=1313240030]
 anchors_preset = 0
 offset_left = 55.0
 offset_top = 60.0
 offset_right = 55.0
 offset_bottom = 60.0
 
-[node name="join" type="TextureButton" parent="."]
+[node name="join" type="TextureButton" parent="." unique_id=988650081]
 layout_mode = 0
 offset_left = 450.0
 offset_top = 3.0
@@ -59,7 +59,7 @@ texture_pressed = ExtResource("10_vvr84")
 texture_hover = ExtResource("11_82ixr")
 texture_focused = ExtResource("11_82ixr")
 
-[node name="label" type="Label" parent="join"]
+[node name="label" type="Label" parent="join" unique_id=433053706]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -71,7 +71,7 @@ text = "TR_JOIN"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="starting_ap" type="TextureButton" parent="."]
+[node name="starting_ap" type="TextureButton" parent="." unique_id=993441399]
 layout_mode = 0
 offset_left = 450.0
 offset_top = 43.0
@@ -82,7 +82,7 @@ texture_pressed = ExtResource("10_vvr84")
 texture_hover = ExtResource("11_82ixr")
 texture_focused = ExtResource("11_82ixr")
 
-[node name="label" type="Label" parent="starting_ap"]
+[node name="label" type="Label" parent="starting_ap" unique_id=575696429]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -94,7 +94,7 @@ text = "50 AP"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="starting_ap_label" type="Label" parent="."]
+[node name="starting_ap_label" type="Label" parent="." unique_id=1495767354]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -111,7 +111,7 @@ text = "50 AP"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="team" type="TextureButton" parent="."]
+[node name="team" type="TextureButton" parent="." unique_id=749331965]
 layout_mode = 0
 offset_left = 450.0
 offset_top = 83.0
@@ -122,7 +122,7 @@ texture_pressed = ExtResource("10_vvr84")
 texture_hover = ExtResource("11_82ixr")
 texture_focused = ExtResource("11_82ixr")
 
-[node name="label" type="Label" parent="team"]
+[node name="label" type="Label" parent="team" unique_id=836847625]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -134,7 +134,7 @@ text = "Team 1"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="team_label" type="Label" parent="."]
+[node name="team_label" type="Label" parent="." unique_id=304307916]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -151,7 +151,7 @@ text = "Team 1"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="swap" type="TextureButton" parent="."]
+[node name="swap" type="TextureButton" parent="." unique_id=1448934619]
 layout_mode = 0
 offset_left = 100.0
 offset_top = -20.0
@@ -162,7 +162,7 @@ texture_pressed = ExtResource("10_vvr84")
 texture_hover = ExtResource("11_82ixr")
 texture_focused = ExtResource("11_82ixr")
 
-[node name="label" type="Label" parent="swap"]
+[node name="label" type="Label" parent="swap" unique_id=622854085]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://bbgb5st5tw8p7"]
+[gd_scene format=3 uid="uid://bbgb5st5tw8p7"]
 
 [ext_resource type="PackedScene" uid="uid://du53ax6xw71ai" path="res://scenes/tiles/units/unit.tscn" id="1"]
 [ext_resource type="AudioStream" uid="uid://cde82w3txg5pn" path="res://assets/units/audio/tank_die.wav" id="3"]
@@ -9,7 +9,7 @@
 [ext_resource type="AudioStream" uid="uid://dg5ix6u5ctkil" path="res://assets/units/audio/tank_hit.wav" id="8"]
 [ext_resource type="Script" uid="uid://6ruvojtnqojv" path="res://scenes/tiles/units/templates/tank.gd" id="9"]
 
-[node name="tank" instance=ExtResource("1")]
+[node name="tank" unique_id=1290247803 instance=ExtResource("1")]
 script = ExtResource("9")
 unit_name = "TR_TANK"
 material_type = "metallic"
@@ -21,23 +21,23 @@ unit_class = "tank"
 main_tile_view_cam_modifier = -10
 side_tile_view_cam_modifier = -25
 
-[node name="long_range_shell" parent="." index="4" instance=ExtResource("7")]
+[node name="long_range_shell" parent="." index="4" unique_id=16480014 instance=ExtResource("7")]
 index = 2
 
-[node name="spawn" parent="audio" index="0"]
+[node name="spawn" parent="audio" parent_id_path=PackedInt32Array(1290055969) index="0" unique_id=53653071]
 stream = ExtResource("5")
 
-[node name="move" parent="audio" index="1"]
+[node name="move" parent="audio" parent_id_path=PackedInt32Array(1290055969) index="1" unique_id=94820867]
 stream = ExtResource("5")
 
-[node name="attack" parent="audio" index="2"]
+[node name="attack" parent="audio" parent_id_path=PackedInt32Array(1290055969) index="2" unique_id=1274490076]
 stream = ExtResource("4")
 
-[node name="hit" parent="audio" index="3"]
+[node name="hit" parent="audio" parent_id_path=PackedInt32Array(1290055969) index="3" unique_id=902290178]
 stream = ExtResource("8")
 
-[node name="damage" parent="audio" index="4"]
+[node name="damage" parent="audio" parent_id_path=PackedInt32Array(1290055969) index="4" unique_id=1486106983]
 stream = ExtResource("6")
 
-[node name="die" parent="audio" index="5"]
+[node name="die" parent="audio" parent_id_path=PackedInt32Array(1290055969) index="5" unique_id=1296193341]
 stream = ExtResource("3")

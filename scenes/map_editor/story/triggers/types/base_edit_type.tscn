@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://dc4vyffm4fyvi"]
+[gd_scene format=3 uid="uid://dc4vyffm4fyvi"]
 
 [ext_resource type="Script" uid="uid://cra7owamg7psb" path="res://scenes/map_editor/story/triggers/types/base_edit_type.gd" id="1_5gawb"]
 [ext_resource type="FontFile" uid="uid://btstgc45ggura" path="res://assets/fonts/courier.tres" id="2_2oown"]
@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bbdwp6f0d3nib" path="res://assets/gui/menu/buttons/buttonMed_brown_pressed.png" id="4_f5jys"]
 [ext_resource type="Texture2D" uid="uid://dk8ep1qsmga0q" path="res://assets/gui/menu/buttons/buttonMed_brown_hover.png" id="5_ysv25"]
 
-[node name="BaseEditType" type="Control"]
+[node name="BaseEditType" type="Control" unique_id=249424528]
 custom_minimum_size = Vector2(550, 500)
 layout_mode = 3
 anchors_preset = 15
@@ -18,7 +18,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_5gawb")
 
-[node name="name" type="Label" parent="."]
+[node name="name" type="Label" parent="." unique_id=1095893709]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -31,7 +31,7 @@ theme_override_fonts/font = ExtResource("2_2oown")
 text = "trigger name"
 vertical_alignment = 1
 
-[node name="delete_button" type="TextureButton" parent="."]
+[node name="delete_button" type="TextureButton" parent="." unique_id=1123121105]
 layout_mode = 0
 offset_left = 350.0
 offset_right = 540.0
@@ -41,7 +41,7 @@ texture_pressed = ExtResource("4_f5jys")
 texture_hover = ExtResource("5_ysv25")
 texture_focused = ExtResource("5_ysv25")
 
-[node name="label" type="Label" parent="delete_button"]
+[node name="label" type="Label" parent="delete_button" unique_id=999058111]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -53,7 +53,7 @@ text = "TR_DELETE"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="type" type="Label" parent="."]
+[node name="type" type="Label" parent="." unique_id=255164317]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -67,7 +67,7 @@ theme_override_fonts/font = ExtResource("2_2oown")
 text = "assassination"
 vertical_alignment = 1
 
-[node name="change_button" type="TextureButton" parent="."]
+[node name="change_button" type="TextureButton" parent="." unique_id=1141162903]
 layout_mode = 0
 offset_left = 350.0
 offset_top = 50.0
@@ -78,7 +78,7 @@ texture_pressed = ExtResource("4_f5jys")
 texture_hover = ExtResource("5_ysv25")
 texture_focused = ExtResource("5_ysv25")
 
-[node name="label" type="Label" parent="change_button"]
+[node name="label" type="Label" parent="change_button" unique_id=2062643743]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -90,7 +90,7 @@ text = "TR_CHANGE"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="story" type="Label" parent="."]
+[node name="story" type="Label" parent="." unique_id=1629679255]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -103,7 +103,7 @@ grow_vertical = 2
 theme_override_fonts/font = ExtResource("2_2oown")
 vertical_alignment = 1
 
-[node name="story_button" type="TextureButton" parent="."]
+[node name="story_button" type="TextureButton" parent="." unique_id=696599863]
 layout_mode = 0
 offset_left = 350.0
 offset_top = 100.0
@@ -114,7 +114,7 @@ texture_pressed = ExtResource("4_f5jys")
 texture_hover = ExtResource("5_ysv25")
 texture_focused = ExtResource("5_ysv25")
 
-[node name="label" type="Label" parent="story_button"]
+[node name="label" type="Label" parent="story_button" unique_id=1550713018]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -126,7 +126,7 @@ text = "TR_SELECT"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="oneoff" type="Label" parent="."]
+[node name="oneoff" type="Label" parent="." unique_id=1206107330]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -140,7 +140,7 @@ theme_override_fonts/font = ExtResource("2_2oown")
 text = "TR_ONEOFF"
 vertical_alignment = 1
 
-[node name="oneoff_button" type="TextureButton" parent="."]
+[node name="oneoff_button" type="TextureButton" parent="." unique_id=1769078988]
 layout_mode = 0
 offset_left = 350.0
 offset_top = 150.0
@@ -151,7 +151,7 @@ texture_pressed = ExtResource("4_f5jys")
 texture_hover = ExtResource("5_ysv25")
 texture_focused = ExtResource("5_ysv25")
 
-[node name="label" type="Label" parent="oneoff_button"]
+[node name="label" type="Label" parent="oneoff_button" unique_id=1041234262]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

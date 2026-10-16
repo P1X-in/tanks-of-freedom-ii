@@ -1,46 +1,46 @@
-[gd_scene load_steps=5 format=3 uid="uid://n2hpo7qa8gi0"]
+[gd_scene format=3 uid="uid://n2hpo7qa8gi0"]
 
 [ext_resource type="PackedScene" uid="uid://cx8fo1iuv1i0n" path="res://scenes/tiles/tile.tscn" id="2"]
 [ext_resource type="PackedScene" uid="uid://8pogi546vbxy" path="res://assets/terrain/grasslands/plants_small/flower_2.tscn" id="3"]
 [ext_resource type="PackedScene" uid="uid://1qwvynlrsbuq" path="res://assets/terrain/grasslands/plants_small/flower_g_4.tscn" id="4"]
 [ext_resource type="PackedScene" uid="uid://xaj27bh3khy5" path="res://assets/terrain/grasslands/plants_small/flower_g_8.tscn" id="5"]
 
-[node name="flowers" instance=ExtResource("2")]
+[node name="flowers" unique_id=1776017513 instance=ExtResource("2")]
 main_tile_view_cam_modifier = -10
 side_tile_view_cam_modifier = -25
 
-[node name="mesh" parent="." index="0"]
+[node name="mesh" parent="." index="0" unique_id=95862821]
 cast_shadow = 0
 
-[node name="flower_g_8_1" parent="mesh" index="0" instance=ExtResource("5")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1, 0, -1.6)
+[node name="flower_2_11" parent="mesh" index="0" unique_id=1698665056 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9, 0, 0.9)
 
-[node name="flower_2_2" parent="mesh" index="0" instance=ExtResource("3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9, 0, -0.5)
-
-[node name="flower_2_3" parent="mesh" index="0" instance=ExtResource("3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 0, -2.6)
-
-[node name="flower_g_4_4" parent="mesh" index="0" instance=ExtResource("4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, -1.4)
-
-[node name="flower_2_5" parent="mesh" index="0" instance=ExtResource("3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 0, 0.6)
-
-[node name="flower_g_8_6" parent="mesh" index="0" instance=ExtResource("5")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0, -0.4)
-
-[node name="flower_g_8_7" parent="mesh" index="0" instance=ExtResource("5")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0.8)
-
-[node name="flower_2_8" parent="mesh" index="0" instance=ExtResource("3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0, -2.7)
-
-[node name="flower_2_9" parent="mesh" index="0" instance=ExtResource("3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0, 1)
-
-[node name="flower_g_4_10" parent="mesh" index="0" instance=ExtResource("4")]
+[node name="flower_g_4_10" parent="mesh" index="1" unique_id=1186749838 instance=ExtResource("4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 0, -0.7)
 
-[node name="flower_2_11" parent="mesh" index="0" instance=ExtResource("3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9, 0, 0.9)
+[node name="flower_2_9" parent="mesh" index="2" unique_id=707384012 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0, 1)
+
+[node name="flower_2_8" parent="mesh" index="3" unique_id=1038171427 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0, -2.7)
+
+[node name="flower_g_8_7" parent="mesh" index="4" unique_id=733482079 instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0.8)
+
+[node name="flower_g_8_6" parent="mesh" index="5" unique_id=1728291402 instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0, -0.4)
+
+[node name="flower_2_5" parent="mesh" index="6" unique_id=965604309 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 0, 0.6)
+
+[node name="flower_g_4_4" parent="mesh" index="7" unique_id=777608672 instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, -1.4)
+
+[node name="flower_2_3" parent="mesh" index="8" unique_id=1659956201 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 0, -2.6)
+
+[node name="flower_2_2" parent="mesh" index="9" unique_id=47890484 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9, 0, -0.5)
+
+[node name="flower_g_8_1" parent="mesh" index="10" unique_id=367391931 instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1, 0, -1.6)

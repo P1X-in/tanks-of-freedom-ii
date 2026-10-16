@@ -1,16 +1,16 @@
-[gd_scene load_steps=5 format=3 uid="uid://d14lc4e1vhvhw"]
+[gd_scene format=3 uid="uid://d14lc4e1vhvhw"]
 
 [ext_resource type="ArrayMesh" uid="uid://dv4laf6q41jjy" path="res://assets/terrain/sandlands/sand_river_2_tile.obj" id="2_bjcg6"]
 [ext_resource type="Material" uid="uid://dsu36bregabs6" path="res://assets/materials/arne32.tres" id="3_wdgu1"]
 [ext_resource type="ArrayMesh" uid="uid://bt800syayyykk" path="res://assets/terrain/reflections/river_2_reflection.obj" id="4"]
-[ext_resource type="PackedScene" path="res://scenes/tiles/reflective_tile.tscn" id="5"]
+[ext_resource type="PackedScene" uid="uid://byvbd6eopx6ad" path="res://scenes/tiles/reflective_tile.tscn" id="5"]
 
-[node name="tile" instance=ExtResource("5")]
+[node name="tile" unique_id=1329977613 instance=ExtResource("5")]
 
-[node name="mesh" parent="." index="0"]
+[node name="mesh" parent="." index="0" unique_id=95862821]
 mesh = ExtResource("2_bjcg6")
 surface_material_override/0 = ExtResource("3_wdgu1")
 
-[node name="reflection" parent="." index="1"]
+[node name="reflection" parent="." index="1" unique_id=353639771]
 mesh = ExtResource("4")
 surface_material_override/0 = ExtResource("3_wdgu1")

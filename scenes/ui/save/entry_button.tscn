@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://c25khmnk6x2xp"]
+[gd_scene format=3 uid="uid://c25khmnk6x2xp"]
 
 [ext_resource type="Script" uid="uid://y8j2l5oushqq" path="res://scenes/ui/save/entry_button.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://do38eoq6m2l2k" path="res://assets/gui/saves/entry_focused.png" id="3"]
@@ -6,7 +6,7 @@
 [ext_resource type="FontFile" uid="uid://dkpcsi5rudp7j" path="res://assets/fonts/ttf/courier.ttf" id="4_i4yor"]
 [ext_resource type="PackedScene" uid="uid://b6leaqbp4x4wb" path="res://scenes/ui/icons/star.tscn" id="5"]
 
-[node name="entry" type="TextureButton"]
+[node name="entry" type="TextureButton" unique_id=1017527007]
 offset_right = 1140.0
 offset_bottom = 50.0
 texture_pressed = ExtResource("4")
@@ -14,7 +14,7 @@ texture_hover = ExtResource("3")
 texture_focused = ExtResource("3")
 script = ExtResource("1")
 
-[node name="label" type="Label" parent="."]
+[node name="label" type="Label" parent="." unique_id=1226015042]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -23,13 +23,13 @@ text = "some map name"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="stars" type="Node2D" parent="."]
+[node name="stars" type="Node2D" parent="." unique_id=1737128851]
 visible = false
 
-[node name="star" parent="stars" instance=ExtResource("5")]
+[node name="star" parent="stars" unique_id=1977721968 instance=ExtResource("5")]
 position = Vector2(50, 25)
 
-[node name="star2" parent="stars" instance=ExtResource("5")]
+[node name="star2" parent="stars" unique_id=242207612 instance=ExtResource("5")]
 position = Vector2(1090, 25)
 
 [connection signal="pressed" from="." to="." method="_on_button_pressed"]

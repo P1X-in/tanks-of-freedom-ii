@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://cmua826hw7vt"]
+[gd_scene format=3 uid="uid://cmua826hw7vt"]
 
 [ext_resource type="ArrayMesh" uid="uid://b3y5andoavdw3" path="res://assets/gui/markers/attack_marker.obj" id="1"]
 [ext_resource type="Material" uid="uid://dsu36bregabs6" path="res://assets/materials/arne32.tres" id="2"]
@@ -25,16 +25,14 @@ _data = {
 &"rotation": SubResource("1")
 }
 
-[node name="attack_marker" type="Node3D"]
+[node name="attack_marker" type="Node3D" unique_id=1682864998]
 
-[node name="mesh" type="MeshInstance3D" parent="."]
+[node name="mesh" type="MeshInstance3D" parent="." unique_id=827998024]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 cast_shadow = 0
 mesh = ExtResource("1")
 surface_material_override/0 = ExtResource("2")
 
-[node name="animations" type="AnimationPlayer" parent="."]
-autoplay = "rotation"
-libraries = {
-"": SubResource("AnimationLibrary_eus6n")
-}
+[node name="animations" type="AnimationPlayer" parent="." unique_id=723800417]
+libraries/ = SubResource("AnimationLibrary_eus6n")
+autoplay = &"rotation"

@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://3o50cgqau2vx"]
+[gd_scene format=3 uid="uid://3o50cgqau2vx"]
 
 [ext_resource type="ArrayMesh" uid="uid://lxll07864mt1" path="res://assets/units/green/heli_rotor.obj" id="1"]
 [ext_resource type="Material" uid="uid://dsu36bregabs6" path="res://assets/materials/arne32.tres" id="2_ddwm0"]
@@ -69,28 +69,24 @@ _data = {
 &"rotate": SubResource("2")
 }
 
-[node name="rotor" type="Node3D"]
+[node name="rotor" type="Node3D" unique_id=1396724935]
 
-[node name="rotor" type="MeshInstance3D" parent="."]
+[node name="rotor" type="MeshInstance3D" parent="." unique_id=423091971]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 1.4, 0.1)
 mesh = ExtResource("1")
 surface_material_override/0 = ExtResource("2_ddwm0")
 
-[node name="animations" type="AnimationPlayer" parent="rotor"]
-autoplay = "rotate"
+[node name="animations" type="AnimationPlayer" parent="rotor" unique_id=9458701]
+libraries/ = SubResource("AnimationLibrary_k2i6m")
+autoplay = &"rotate"
 speed_scale = 8.0
-libraries = {
-"": SubResource("AnimationLibrary_k2i6m")
-}
 
-[node name="rotor2" type="MeshInstance3D" parent="."]
+[node name="rotor2" type="MeshInstance3D" parent="." unique_id=236065891]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 1.4, 0.1)
 mesh = ExtResource("1")
 surface_material_override/0 = ExtResource("2_ddwm0")
 
-[node name="animations" type="AnimationPlayer" parent="rotor2"]
-autoplay = "rotate"
+[node name="animations" type="AnimationPlayer" parent="rotor2" unique_id=260538822]
+libraries/ = SubResource("AnimationLibrary_njllm")
+autoplay = &"rotate"
 speed_scale = 8.0
-libraries = {
-"": SubResource("AnimationLibrary_njllm")
-}
