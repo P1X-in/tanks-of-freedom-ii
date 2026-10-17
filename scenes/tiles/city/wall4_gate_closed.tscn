@@ -6,7 +6,6 @@
 [ext_resource type="ArrayMesh" uid="uid://cpstotc4l14tv" path="res://assets/terrain/variety/walls/wall4_gate_closed.obj" id="4_huwg1"]
 
 [node name="wall_gate_closed" unique_id=131841517 instance=ExtResource("1_xqqbq")]
-unit_vertical_offset = 1
 
 [node name="mesh" parent="." index="0" unique_id=95862821]
 mesh = ExtResource("2_cm0rt")

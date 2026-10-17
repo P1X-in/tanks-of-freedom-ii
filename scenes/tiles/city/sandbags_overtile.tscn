@@ -5,7 +5,6 @@
 [ext_resource type="Material" uid="uid://dsu36bregabs6" path="res://assets/materials/arne32.tres" id="3_1ylln"]
 
 [node name="sandbags" unique_id=2040055915 instance=ExtResource("2")]
-unit_vertical_offset = 1
 
 [node name="sandbag1" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="0" unique_id=859982377 instance=ExtResource("3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7, 0, -2.6)

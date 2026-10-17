@@ -5,7 +5,6 @@
 [ext_resource type="Material" uid="uid://dsu36bregabs6" path="res://assets/materials/arne32.tres" id="3_g6buj"]
 
 [node name="wall_straight2" unique_id=967504613 instance=ExtResource("1_owjcm")]
-unit_vertical_offset = 1
 
 [node name="mesh" parent="." index="0" unique_id=95862821]
 mesh = ExtResource("2_de5xk")

@@ -1,3 +1,4 @@
+class_name GameMap
 extends Node3D
 
 const TILE_SIZE = 8

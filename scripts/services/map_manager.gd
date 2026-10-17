@@ -1,114 +1,129 @@
+class_name GlobalMapManager
 extends Node
 
-const MAX_MAP_SIZE := 40
-const LIST_FILE_PATH := "user://known_maps_list.json"
-const ONLINE_FILE_PATH := "user://online_maps_list.json"
-const MAP_PATH := "user://"
-const BUNDLED_MAP_PATH := "res://assets/maps/skirmish"
-const SPECIAL_MAP_PATH := "res://assets/maps/special"
-const MAP_EXTENSION := ".tofmap.json"
-const ONLINE_MAP_EXTENSION := ".tofmap.online.json"
+const MAX_MAP_SIZE: int = 40
+const LIST_FILE_PATH: String = "user://known_maps_list.json"
+const ONLINE_FILE_PATH: String = "user://online_maps_list.json"
+const MAP_PATH: String = "user://"
+const BUNDLED_MAP_PATH: String = "res://assets/maps/skirmish"
+const SPECIAL_MAP_PATH: String = "res://assets/maps/special"
+const MAP_EXTENSION: String = ".tofmap.json"
+const ONLINE_MAP_EXTENSION: String = ".tofmap.online.json"
 
-const LIST_STOCK = "stock"
-const LIST_CUSTOM = "custom"
-const LIST_DOWNLOADED = "downloaded"
+const LIST_STOCK: String = "stock"
+const LIST_CUSTOM: String = "custom"
+const LIST_DOWNLOADED: String = "downloaded"
 
-var filesystem = preload("res://scripts/services/filesystem.gd").new()
+var filesystem: FilesystemManager = preload("res://scripts/services/filesystem.gd").new()
 
-var maps := {}
-var skirmish := {}
-var special := {}
-var online := {}
+var maps: Dictionary[String, Dictionary] = {}
+var skirmish: Dictionary[String, Dictionary] = {}
+var special: Dictionary[String, Dictionary] = {}
+var online: Dictionary[String, Dictionary] = {}
+
 
 func _ready() -> void:
-	self._load_bundled_maps()
-	self.load_list_from_file()
+	_load_bundled_maps()
+	load_list_from_file()
+
 
 func add_map_to_list(map_name: String) -> void:
-	self.maps[map_name] = {
+	maps[map_name] = {
 		"name" : map_name,
 		"online_id" : null,
 		"verified" : false
 	}
-	self.save_list_to_file()
+	save_list_to_file()
 
 
 func add_online_map_to_list(map_name: String, code: String) -> void:
-	self.online[code] = {
+	online[code] = {
 		"name" : map_name,
 		"online_id" : code
 	}
-	self.save_list_to_file()
+	save_list_to_file()
 
 
 func verify_map(map_name: String, verified: bool) -> void:
-	if self.maps.has(map_name):
-		self.maps[map_name]["verified"] = verified
-		self.save_list_to_file()
+	if maps.has(map_name):
+		maps[map_name]["verified"] = verified
+		save_list_to_file()
+
 
 func is_verified(map_name: String) -> bool:
-	if self.maps.has(map_name):
-		if self.maps[map_name].has("verified"):
-			return self.maps[map_name]["verified"]
+	if maps.has(map_name):
+		if maps[map_name].has("verified"):
+			return maps[map_name]["verified"]
 	return false
 
 
 func save_list_to_file() -> void:
-	self.filesystem.write_data_as_json_to_file(self.LIST_FILE_PATH, self.maps)
-	self.filesystem.write_data_as_json_to_file(self.ONLINE_FILE_PATH, self.online)
+	filesystem.write_data_as_json_to_file(LIST_FILE_PATH, maps)
+	filesystem.write_data_as_json_to_file(ONLINE_FILE_PATH, online)
+
 
 func load_list_from_file() -> void:
-	self.maps = self.filesystem.read_json_from_file(self.LIST_FILE_PATH)
-	self.online = self.filesystem.read_json_from_file(self.ONLINE_FILE_PATH)
+	var loaded_maps: Dictionary = filesystem.read_json_from_file(LIST_FILE_PATH)
+	for map_name: String in loaded_maps:
+		maps[map_name] = loaded_maps[map_name]
+
+	loaded_maps = filesystem.read_json_from_file(ONLINE_FILE_PATH)
+	for map_name: String in loaded_maps:
+		online[map_name] = loaded_maps[map_name]
+
 
 func _load_bundled_maps() -> void:
-	self._load_bundled_skirmish_maps()
-	self._load_bundled_special_maps()
+	_load_bundled_skirmish_maps()
+	_load_bundled_special_maps()
+
 
 func _load_bundled_skirmish_maps() -> void:
-	var loaded_maps = self._load_map_names_from_dir(self.BUNDLED_MAP_PATH)
-	for map_name in loaded_maps:
-		self.skirmish[map_name] = {
+	var loaded_maps: Array[String] = _load_map_names_from_dir(BUNDLED_MAP_PATH)
+	for map_name: String in loaded_maps:
+		skirmish[map_name] = {
 			"name" : map_name,
 			"online_id" : null
 		}
+
 
 func _load_bundled_special_maps() -> void:
-	var loaded_maps = self._load_map_names_from_dir(self.SPECIAL_MAP_PATH)
-	for map_name in loaded_maps:
-		self.special[map_name] = {
+	var loaded_maps: Array[String] = _load_map_names_from_dir(SPECIAL_MAP_PATH)
+	for map_name: String in loaded_maps:
+		special[map_name] = {
 			"name" : map_name,
 			"online_id" : null
 		}
 
-func _load_map_names_from_dir(dir_path) -> Array:
-	var names = []
 
-	if self.filesystem.dir_exists(dir_path):
-		var file_list = self.filesystem.dir_list(dir_path, true)
+func _load_map_names_from_dir(dir_path: String) -> Array[String]:
+	var names: Array[String] = []
 
-		for file_name in file_list:
-			if file_name.ends_with(self.MAP_EXTENSION):
-				names.append(file_name.replace(self.MAP_EXTENSION, ""))
+	if filesystem.dir_exists(dir_path):
+		var file_list: Array[String] = filesystem.dir_list(dir_path, true)
+
+		for file_name: String in file_list:
+			if file_name.ends_with(MAP_EXTENSION):
+				names.append(file_name.replace(MAP_EXTENSION, ""))
 
 	return names
 
-func get_maps_page(list:String, page_number: int, page_size: int) -> Array:
-	var pages_count = self.get_pages_count(list, page_size)
+
+func get_maps_page(list: String, page_number: int, page_size: int) -> Array:
+	var pages_count: int = get_pages_count(list, page_size)
 
 	if page_number >= pages_count:
 		return []
 
-	var index_start := page_number * page_size
-	var index_end := index_start + page_size
+	var index_start: int = page_number * page_size
+	var index_end: int = index_start + page_size
 
-	var map_key_list := []
-	if list == self.LIST_STOCK:
-		map_key_list = self.skirmish.keys()
-	elif list == self.LIST_CUSTOM:
-		map_key_list = self.maps.keys()
-	elif list == self.LIST_DOWNLOADED:
-		map_key_list = self.online.keys()
+	var map_key_list: Array[String] = []
+	if list == LIST_STOCK:
+		map_key_list = skirmish.keys()
+	elif list == LIST_CUSTOM:
+		map_key_list = maps.keys()
+	elif list == LIST_DOWNLOADED:
+		map_key_list = online.keys()
 
 	map_key_list.sort()
 
@@ -116,8 +131,8 @@ func get_maps_page(list:String, page_number: int, page_size: int) -> Array:
 	if index_end > maps_count:
 		index_end = maps_count
 
-	var index = index_start
-	var output := []
+	var index: int = index_start
+	var output: Array[String] = []
 
 	while index < index_end:
 		output.append(map_key_list[index])
@@ -125,80 +140,94 @@ func get_maps_page(list:String, page_number: int, page_size: int) -> Array:
 
 	return output
 
-func get_pages_count(list:String, page_size: int) -> int:
-	var total_map_count := 0
-	if list == self.LIST_STOCK:
-		total_map_count = self.skirmish.size()
-	elif list == self.LIST_CUSTOM:
-		total_map_count = self.maps.size()
-	elif list == self.LIST_DOWNLOADED:
-		total_map_count = self.online.size()
 
-	var last_page_overflow := total_map_count % page_size
+func get_pages_count(list: String, page_size: int) -> int:
+	var total_map_count: int = 0
+	if list == LIST_STOCK:
+		total_map_count = skirmish.size()
+	elif list == LIST_CUSTOM:
+		total_map_count = maps.size()
+	elif list == LIST_DOWNLOADED:
+		total_map_count = online.size()
+
+	var last_page_overflow: int = total_map_count % page_size
 	@warning_ignore("integer_division")
-	var pages_count := (total_map_count - last_page_overflow) / page_size
+	var pages_count: int = (total_map_count - last_page_overflow) / page_size
 
 	if last_page_overflow > 0:
 		pages_count += 1
 
 	return pages_count
 
+
 func map_exists(map_name: String) -> bool:
-	if self.is_reserved_name(map_name):
+	if is_reserved_name(map_name):
 		return true
-	var filepath = self._get_user_map_path(map_name)
-	return self.filesystem.file_exists(filepath)
+	var filepath: String = _get_user_map_path(map_name)
+	return filesystem.file_exists(filepath)
+
 
 func get_map_data(map_name: String) -> Dictionary:
-	var filepath := self.get_map_path(map_name)
-	return self.filesystem.read_json_from_file(filepath)
+	var filepath: String = get_map_path(map_name)
+	return filesystem.read_json_from_file(filepath)
+
 
 func save_map_to_file(filename: String, content: Dictionary) -> void:
-	var filepath = self._get_user_map_path(filename)
-	self.filesystem.write_data_as_json_to_file(filepath, content)
+	var filepath: String = _get_user_map_path(filename)
+	filesystem.write_data_as_json_to_file(filepath, content)
+
 
 func save_online_to_file(code: String, content: Dictionary) -> void:
-	var filepath = self._get_online_map_path(code)
-	self.filesystem.write_data_as_json_to_file(filepath, content)
+	var filepath: String = _get_online_map_path(code)
+	filesystem.write_data_as_json_to_file(filepath, content)
+
 
 func get_map_path(map_name: String) -> String:
-	if self._is_bundled(map_name):
-		return self.BUNDLED_MAP_PATH + "/" + map_name + self.MAP_EXTENSION
-	elif self._is_special(map_name):
-		return self.SPECIAL_MAP_PATH + "/" + map_name + self.MAP_EXTENSION
-	elif self._is_online(map_name):
-		return self._get_online_map_path(map_name)
+	if _is_bundled(map_name):
+		return BUNDLED_MAP_PATH + "/" + map_name + MAP_EXTENSION
+	elif _is_special(map_name):
+		return SPECIAL_MAP_PATH + "/" + map_name + MAP_EXTENSION
+	elif _is_online(map_name):
+		return _get_online_map_path(map_name)
 	else:
-		return self._get_user_map_path(map_name)
+		return _get_user_map_path(map_name)
+
 
 func _get_user_map_path(map_name: String) -> String:
-	return self.MAP_PATH + map_name + self.MAP_EXTENSION
+	return MAP_PATH + map_name + MAP_EXTENSION
+
 
 func _get_online_map_path(map_code: String) -> String:
-	return self.MAP_PATH + map_code + self.ONLINE_MAP_EXTENSION
+	return MAP_PATH + map_code + ONLINE_MAP_EXTENSION
+
 
 func get_map_details(map_key: String) -> Dictionary:
-	if self._is_bundled(map_key):
-		return self.skirmish[map_key]
-	if self._is_special(map_key):
-		return self.special[map_key]
-	if self._is_online(map_key):
-		return self.online[map_key]
-	return self.maps[map_key]
+	if _is_bundled(map_key):
+		return skirmish[map_key]
+	if _is_special(map_key):
+		return special[map_key]
+	if _is_online(map_key):
+		return online[map_key]
+	return maps[map_key]
+
 
 func _is_bundled(map_name: String) -> bool:
-	return self.skirmish.has(map_name)
+	return skirmish.has(map_name)
+
 
 func _is_special(map_name: String) -> bool:
-	return self.special.has(map_name)
+	return special.has(map_name)
+
 
 func _is_online(map_name: String) -> bool:
-	return self.online.has(map_name)
+	return online.has(map_name)
+
 
 func _is_custom(map_name: String) -> bool:
-	if self.is_reserved_name(map_name):
+	if is_reserved_name(map_name):
 		return false
-	return self.maps.has(map_name)
+	return maps.has(map_name)
+
 
 func is_reserved_name(map_name: String) -> bool:
-	return self._is_bundled(map_name) or self._is_special(map_name) or self._is_online(map_name)
+	return _is_bundled(map_name) or _is_special(map_name) or _is_online(map_name)
