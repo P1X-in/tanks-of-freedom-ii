@@ -1,11 +1,11 @@
-extends "res://scenes/board/logic/events/base_event.gd"
+class_name AbilityUsedAILogicEvent
+extends BaseAILogicEvent
 
-var consumed = false
+var consumed: bool = false
 
-func _init(new_type):
+func _init(new_type: String) -> void:
 	super(new_type)
-	pass
 
-var ability
-var target
 
+var ability: UnitAbility
+var target: Vector2i

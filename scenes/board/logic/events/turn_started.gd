@@ -1,8 +1,9 @@
-extends "res://scenes/board/logic/events/base_event.gd"
+class_name TurnStartedAILogicEvent
+extends BaseAILogicEvent
 
-func _init(new_type):
+func _init(new_type: String) -> void:
 	super(new_type)
-	pass
 
-var turn_no
-var player_id
+
+var turn_no: int
+var player_id: int

@@ -1,3 +1,4 @@
+class_name GameBoard
 extends Node3D
 
 const RETALIATION_DELAY = 0.1

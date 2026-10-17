@@ -1,4 +1,5 @@
-extends "res://scenes/abilities/hero/active/active.gd"
+class_name TargetingAutomatonHeroAbility
+extends ActiveHeroUnitAbility
 
 
 func _execute(board, position):
@@ -17,4 +18,3 @@ func _execute(board, position):
 			elif unit.unit_class != "rocket_artillery":
 				unit.apply_modifier("attack", 1)
 				board.bless_a_tile(neighbour)
-

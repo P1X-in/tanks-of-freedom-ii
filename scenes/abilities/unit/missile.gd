@@ -16,7 +16,7 @@ func _execute(board, position):
 	board.smoke_a_tile(self.active_source_tile)
 	board.lob_projectile(self.active_source_tile, tile, self.TWEEN_TIME)
 	await self.get_tree().create_timer(self.TWEEN_TIME).timeout
-	
+
 	self.source.sfx_effect("hit")
 	if tile.unit.is_present():
 		if not tile.unit.tile.is_alive():

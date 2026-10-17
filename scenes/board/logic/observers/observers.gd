@@ -14,6 +14,6 @@ func _register_basic_observers():
 
 	for template in self.basic_observers:
 		observer = template.new(self.board)
-		
+
 		for event_type in observer.observed_event_type:
 			self.board.events.register_observer(event_type, observer, 'observe')

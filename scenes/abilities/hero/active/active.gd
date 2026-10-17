@@ -1,4 +1,5 @@
-extends "res://scenes/abilities/hero/hero.gd"
+class_name ActiveHeroUnitAbility
+extends HeroUnitAbility
 
 @export var named_icon = ""
 @export var marker_colour = "green"

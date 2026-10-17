@@ -1,4 +1,5 @@
-extends "res://scenes/tiles/units/unit.gd"
+class_name HeroUnit
+extends BaseUnit
 
 var disable_active_abilities = false
 

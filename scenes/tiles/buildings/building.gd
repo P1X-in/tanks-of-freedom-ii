@@ -1,5 +1,6 @@
-extends "res://scenes/tiles/tile.gd"
 class_name BaseBuilding
+extends GameMapTile
+
 
 @onready var audio = $"/root/SimpleAudioLibrary"
 

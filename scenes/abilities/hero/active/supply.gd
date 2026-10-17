@@ -1,4 +1,5 @@
-extends "res://scenes/abilities/hero/active/active.gd"
+class_name SupplyHeroAbility
+extends ActiveHeroUnitAbility
 
 const HEAL = 5
 
