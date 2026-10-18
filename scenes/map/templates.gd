@@ -1,3 +1,4 @@
+class_name TileTemplates
 
 const DUMMY_GROUND = "dummy_ground"
 

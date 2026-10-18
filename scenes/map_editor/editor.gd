@@ -1,3 +1,4 @@
+class_name MapEditor
 extends Node3D
 
 const AUTOSAVE_FILE = "__autosave__"
@@ -26,7 +27,7 @@ var actions_history = []
 var picker_context = null
 
 func _ready():
-	self.rotations.build_rotations(self.map.templates, self.map.builder)
+	self.rotations.build_rotations(self.map.templates)
 	self.select_tile(self.map.templates.GROUND_GRASS, self.map.builder.CLASS_GROUND)
 	self.map.loader.load_map_file(self.AUTOSAVE_FILE)
 	self.ui.load_minimap(self.AUTOSAVE_FILE)
@@ -72,7 +73,7 @@ func _input(event):
 			_input_picker(event)
 	else:
 		_input_menu(event)
-		
+
 
 func _input_tile_edit(event):
 	if event.is_action_pressed("ui_accept"):
@@ -331,7 +332,7 @@ func switch_to_next_type():
 
 
 func toggle_radial_menu(context_object=null):
-	if self.radial_abilities.is_object_without_abilities(self, context_object, true):
+	if self.radial_abilities.is_object_without_abilities(null, context_object, true):
 		return
 
 	if not self.ui.is_radial_open():

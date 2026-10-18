@@ -1,99 +1,110 @@
+class_name RadialFieldView
 extends Node2D
 
-@onready var background = $"background"
-@onready var white_outline = $"white"
-@onready var disabled = $"disabled"
-@onready var cd_label = $"disabled/cd"
+@onready var background: Sprite2D = $"background"
+@onready var white_outline: Sprite2D = $"white"
+@onready var disabled: Sprite2D = $"disabled"
+@onready var cd_label: Label = $"disabled/cd"
 
-var default_background
-var full_background
+var default_background: Color
+var full_background: Color
 
-var icon = null
-var label = ""
+var icon: Node2D = null
+var label: String = ""
 
-var focused = false
+var focused: bool = false
 
-var bound_object = null
-var bound_method = null
-var bound_args = []
-var ignore_disabled = false
+var bound_object: Object = null
+var bound_method: String = ""
+var bound_args: Array[Variant] = []
+var ignore_disabled: bool = false
 
-var radial
-var index
+var radial: RadialView
+var index: int
 
-func _ready():
-	self.default_background = self.background.get_modulate()
-	self.full_background = Color(1, 1, 1, 1)
 
-func bind_radial(_radial, _index):
-	self.radial = _radial
-	self.index = _index
+func _ready() -> void:
+	default_background = background.get_modulate()
+	full_background = Color(1, 1, 1, 1)
 
-func set_field(new_icon, new_label, new_bound_object=null, new_bound_method=null, new_bound_args=[]):
-	self.icon = new_icon
-	self.label = new_label
-	self.set_visible(true)
 
-	if self.icon != null:
-		$"icon_anchor".add_child(self.icon)
+func bind_radial(_radial: RadialView, _index: int) -> void:
+	radial = _radial
+	index = _index
 
-	self.bound_object = new_bound_object
-	self.bound_method = new_bound_method
-	self.bound_args = new_bound_args
 
-func set_disabled(cooldown=null):
-	self.disabled.show()
+func set_field(new_icon: Node2D, new_label: String, new_bound_object: Object = null, new_bound_method: String = "", new_bound_args: Array[Variant] = []) -> void:
+	icon = new_icon
+	label = new_label
+	set_visible(true)
 
-	if cooldown != null:
-		self.cd_label.set_text(str(cooldown))
+	if icon != null:
+		$"icon_anchor".add_child(icon)
+
+	bound_object = new_bound_object
+	bound_method = new_bound_method
+	bound_args = new_bound_args
+
+
+func set_disabled(cooldown: String = "") -> void:
+	disabled.show()
+
+	if cooldown != "":
+		cd_label.set_text(cooldown)
 	else:
-		self.cd_label.set_text("")
+		cd_label.set_text("")
 
-func clear_disabled():
-	self.disabled.hide()
 
-func clear():
-	if self.icon != null:
-		self.icon.queue_free()
+func clear_disabled() -> void:
+	disabled.hide()
 
-	self.icon = null
-	self.label = ""
-	self.set_visible(false)
-	self.disabled.hide()
 
-	self.bound_object = null
-	self.bound_method = null
-	self.bound_args = []
-	self.ignore_disabled = false
+func clear() -> void:
+	if icon != null:
+		icon.queue_free()
 
-func focus():
-	self.background.set_modulate(self.full_background)
-	self.white_outline.show()
-	self.focused = true
+	icon = null
+	label = ""
+	set_visible(false)
+	disabled.hide()
 
-func unfocus():
-	self.background.set_modulate(self.default_background)
-	self.white_outline.hide()
-	self.focused = false
+	bound_object = null
+	bound_method = ""
+	bound_args = []
+	ignore_disabled = false
 
-func is_assigned():
-	return self.label != ""
 
-func execute_bound_method():
-	if self.disabled.is_visible() and not self.ignore_disabled:
+func focus() -> void:
+	background.set_modulate(full_background)
+	white_outline.show()
+	focused = true
+
+
+func unfocus() -> void:
+	background.set_modulate(default_background)
+	white_outline.hide()
+	focused = false
+
+
+func is_assigned() -> bool:
+	return label != ""
+
+
+func execute_bound_method() -> void:
+	if disabled.is_visible() and not ignore_disabled:
 		return
 
-	if self.bound_object != null:
-		if self.bound_args.size() > 0:
-			self.bound_object.call_deferred(self.bound_method, self.bound_args)
+	if bound_object != null:
+		if bound_args.size() > 0:
+			bound_object.call_deferred(bound_method, bound_args)
 		else:
-			self.bound_object.call_deferred(self.bound_method)
+			bound_object.call_deferred(bound_method)
 
 
-func _on_mouse_click_mouse_entered():
-	self.radial.focus_field(self.index)
-	self.radial.mouse_mode = true
+func _on_mouse_click_mouse_entered() -> void:
+	radial.focus_field(index)
+	radial.mouse_mode = true
 
 
-func _on_mouse_click_mouse_exited():
-	self.radial.unfocus_field()
+func _on_mouse_click_mouse_exited() -> void:
+	radial.unfocus_field()

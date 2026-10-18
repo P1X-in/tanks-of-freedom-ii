@@ -973,7 +973,7 @@ func _spawn_temporary_projectile_instance_on_tile(tile):
 func _move_camera_to_hq():
 	var hq_position = self.map.model.get_player_bunker_position(self.state.get_current_side())
 
-	if hq_position != null:
+	if hq_position != Vector2i(-1, -1):
 		self.map.move_camera_to_position(hq_position)
 		return true
 

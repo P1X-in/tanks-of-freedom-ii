@@ -1,5 +1,5 @@
 class_name PassiveHeroAbility
-extends "res://scenes/abilities/hero/hero.gd"
+extends HeroUnitAbility
 
 func _init():
 	self.TYPE = "hero_passive"

@@ -1,7 +1,10 @@
-extends "res://scenes/tiles/units/unit.gd"
+class_name RocketArtilleryUnit
+extends BaseUnit
 
-func has_active_ability():
-	return self.active_abilities.size() > 0
 
-func can_attack(_unit):
+func has_active_ability() -> bool:
+	return active_abilities.size() > 0
+
+
+func can_attack(_unit: BaseUnit) -> bool:
 	return false

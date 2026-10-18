@@ -253,6 +253,7 @@ func rotate_unit_to_direction(direction: String) -> void:
 	set_rotation(Vector3(0, deg_to_rad(unit_rotation), 0))
 	current_rotation = unit_rotation
 
+
 func animate_path(path: Array[String]) -> void:
 	current_path = path
 	current_path_index = 0

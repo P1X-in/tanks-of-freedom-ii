@@ -1,1 +1,2 @@
-extends "res://scenes/tiles/buildings/building.gd"
+class_name HQBuilding
+extends BaseBuilding

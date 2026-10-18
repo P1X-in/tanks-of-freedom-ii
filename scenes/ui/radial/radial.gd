@@ -1,24 +1,25 @@
+class_name RadialView
 extends Node2D
 
 signal close_requested
 
-@onready var audio = $"/root/SimpleAudioLibrary"
-@onready var animations = $"animations"
-@onready var label_node = $"label"
-@onready var label_text = $"label/label"
+@onready var audio: AudioManager = $"/root/SimpleAudioLibrary"
+@onready var animations: AnimationPlayer = $"animations"
+@onready var label_node: Node2D = $"label"
+@onready var label_text: Label = $"label/label"
 
-@export var analog_axis_x = JOY_AXIS_LEFT_X
-@export var analog_axis_y = JOY_AXIS_LEFT_Y
-@export var device_id = 0
+@export var analog_axis_x: JoyAxis = JOY_AXIS_LEFT_X
+@export var analog_axis_y: JoyAxis = JOY_AXIS_LEFT_Y
+@export var device_id: int = 0
 
-var fields = []
-var focused_field = null
+var fields: Array[RadialFieldView] = []
+var focused_field: RadialFieldView = null
 
-var mouse_mode = false
-var opening = false
+var mouse_mode: bool = false
+var opening: bool = false
 
-func _ready():
-	self.fields = [
+func _ready() -> void:
+	fields = [
 		$"fields/field1",
 		$"fields/field2",
 		$"fields/field3",
@@ -28,116 +29,131 @@ func _ready():
 		$"fields/field7",
 		$"fields/field8",
 	]
-	self.set_process_input(false)
+	set_process_input(false)
 
-	var index = 0
-	while index < self.fields.size():
-		self.fields[index].bind_radial(self, index)
+	var index: int = 0
+	while index < fields.size():
+		fields[index].bind_radial(self, index)
 		index += 1
 
-func _input(event):
+
+func _input(event: InputEvent) -> void:
 	if not get_window().has_focus():
 		return
 
-	var axis_value = Vector2()
+	var axis_value: Vector2 = Vector2()
 
-	axis_value.x = Input.get_joy_axis(self.device_id, self.analog_axis_x)
-	axis_value.y = Input.get_joy_axis(self.device_id, self.analog_axis_y)
+	axis_value.x = Input.get_joy_axis(device_id, analog_axis_x)
+	axis_value.y = Input.get_joy_axis(device_id, analog_axis_y)
 
 	if axis_value.length() > 0.5:
-		self.mouse_mode = false
-		var angle = rad_to_deg(axis_value.angle()) + 112.5
+		mouse_mode = false
+		var angle: float = rad_to_deg(axis_value.angle()) + 112.5
 		if angle < 0.0:
 			angle += 360
 
 		angle = int(round(angle))
 
-		var option = (angle - (angle % 45)) / 45
+		@warning_ignore("integer_division")
+		var option: int = (int(angle) - (int(angle) % 45)) / 45
 
-		self.focus_field(option)
+		focus_field(option)
 
 		if event.is_action_pressed("ui_accept"):
-			self.execute_focused_field()
+			execute_focused_field()
 
 	else:
-		if not self.mouse_mode:
-			self.unfocus_field()
+		if not mouse_mode:
+			unfocus_field()
 
 	if event.is_action_released("mouse_click"):
-		if self.is_field_focused():
-			self.execute_focused_field()
+		if is_field_focused():
+			execute_focused_field()
 		else:
-			self.close_requested.emit()
+			close_requested.emit()
 
-func show_menu():
-	self.opening = true
-	self.animations.play("show")
-	self.set_process_input(true)
 
-func _show_menu_done():
-	self.opening = false
-	self.set_process_input(true)
-	
+func show_menu() -> void:
+	opening = true
+	animations.play("show")
+	set_process_input(true)
 
-func hide_menu():
-	self.animations.play("hide")
-	self.set_process_input(false)
-	self.unfocus_field()
 
-func set_field(icon, new_label, index, new_bound_object=null, new_bound_method=null, new_bound_args=[]):
-	self.fields[index].set_field(icon, new_label, new_bound_object, new_bound_method, new_bound_args)
+func _show_menu_done() -> void:
+	opening = false
+	set_process_input(true)
 
-func set_field_disabled(index, cooldown=null, ignore_disabled_state=false):
-	self.fields[index].set_disabled(cooldown)
-	self.fields[index].ignore_disabled = ignore_disabled_state
 
-func clear_field_disabled(index):
-	self.fields[index].clear_disabled()
+func hide_menu() -> void:
+	animations.play("hide")
+	set_process_input(false)
+	unfocus_field()
 
-func clear_fields():
-	for field in self.fields:
+
+func set_field(icon: Node2D, new_label: String, index: int, new_bound_object: Object = null, new_bound_method: String = "", new_bound_args: Array[Variant] = []) -> void:
+	fields[index].set_field(icon, new_label, new_bound_object, new_bound_method, new_bound_args)
+
+
+func set_field_disabled(index: int, cooldown: String = "", ignore_disabled_state: bool = false) -> void:
+	fields[index].set_disabled(cooldown)
+	fields[index].ignore_disabled = ignore_disabled_state
+
+
+func clear_field_disabled(index: int) -> void:
+	fields[index].clear_disabled()
+
+
+func clear_fields() -> void:
+	for field: RadialFieldView in fields:
 		field.clear()
 
-func clear_field(index):
-	self.fields[index].clear()
 
-func focus_field(index):
-	if index >= self.fields.size():
+func clear_field(index: int) -> void:
+	fields[index].clear()
+
+
+func focus_field(index: int) -> void:
+	if index >= fields.size():
 		return
-	if self.fields[index].focused:
-		return
-
-	self.unfocus_field()
-
-	if not self.fields[index].is_assigned():
+	if fields[index].focused:
 		return
 
-	self.fields[index].focus()
-	self.show_label(self.fields[index].label)
-	self.focused_field = self.fields[index]
+	unfocus_field()
 
-func unfocus_field():
-	if self.focused_field != null:
-		self.focused_field.unfocus()
-	self.hide_label()
-	self.focused_field = null
-
-func show_label(new_label):
-	self.label_node.show()
-	self.label_text.set_text(new_label)
-
-func hide_label():
-	self.label_node.hide()
-
-func is_field_focused():
-	return self.focused_field != null
-
-func execute_focused_field():
-	if not self.is_field_focused():
+	if not fields[index].is_assigned():
 		return
 
-	if not self.is_visible():
+	fields[index].focus()
+	show_label(fields[index].label)
+	focused_field = fields[index]
+
+
+func unfocus_field() -> void:
+	if focused_field != null:
+		focused_field.unfocus()
+	hide_label()
+	focused_field = null
+
+
+func show_label(new_label: String) -> void:
+	label_node.show()
+	label_text.set_text(new_label)
+
+
+func hide_label() -> void:
+	label_node.hide()
+
+
+func is_field_focused() -> bool:
+	return focused_field != null
+
+
+func execute_focused_field() -> void:
+	if not is_field_focused():
 		return
 
-	self.audio.play("menu_click")
-	self.focused_field.execute_bound_method()
+	if not is_visible():
+		return
+
+	audio.play("menu_click")
+	focused_field.execute_bound_method()

@@ -1,14 +1,17 @@
+class_name GameSettings
 extends Node
 
-const SETTINGS_FILE_PATH = "user://settings.json"
 
-signal changed(key, new_value)
+const SETTINGS_FILE_PATH: String = "user://settings.json"
 
-@onready var audio = $"/root/SimpleAudioLibrary"
-var filesystem = preload("res://scripts/services/filesystem.gd").new()
-var os_string = ""
 
-var settings = {
+signal changed(key: String, new_value: Variant)
+
+@onready var audio: AudioManager = $"/root/SimpleAudioLibrary"
+var filesystem: FilesystemManager = preload("res://scripts/services/filesystem.gd").new()
+var os_string: String = ""
+
+var settings: Dictionary[String, Variant] = {
 	"steamdeck_detection": false,
 	"is_steamdeck": false,
 	"fullscreen" : false,
@@ -50,82 +53,87 @@ var settings = {
 }
 
 
-func _ready():
-	self._detect_steam_deck()
-	self.load_settings_from_file()
+func _ready() -> void:
+	_detect_steam_deck()
+	load_settings_from_file()
 
-func save_settings_to_file():
-	self.filesystem.write_data_as_json_to_file(self.SETTINGS_FILE_PATH, self.settings)
+func save_settings_to_file() -> void:
+	filesystem.write_data_as_json_to_file(SETTINGS_FILE_PATH, settings)
 
-func load_settings_from_file():
-	var loaded_settings = self.filesystem.read_json_from_file(self.SETTINGS_FILE_PATH)
+func load_settings_from_file() -> void:
+	var loaded_settings: Dictionary = filesystem.read_json_from_file(SETTINGS_FILE_PATH)
 
-	for settings_key in loaded_settings:
-		self.settings[settings_key] = loaded_settings[settings_key]
-		self._apply_option(settings_key)
+	for settings_key: String in loaded_settings:
+		settings[settings_key] = loaded_settings[settings_key]
+		_apply_option(settings_key)
 
-func get_option(key):
-	if self.settings.has(key):
-		return self.settings[key]
+
+func get_option(key: String) -> Variant:
+	if settings.has(key):
+		return settings[key]
 	return null
 
-func set_option(key, value):
-	self.settings[key] = value
-	self.save_settings_to_file()
 
-	self._apply_option(key)
-	self.changed.emit(key, value)
+func set_option(key: String, value: Variant) -> void:
+	settings[key] = value
+	save_settings_to_file()
 
-func _apply_option(key):
+	_apply_option(key)
+	changed.emit(key, value)
+
+
+func _apply_option(key: String) -> void:
 	if key == "fullscreen":
-		get_window().mode = Window.MODE_EXCLUSIVE_FULLSCREEN if (self.settings[key]) else Window.MODE_WINDOWED
+		get_window().mode = Window.MODE_EXCLUSIVE_FULLSCREEN if (settings[key]) else Window.MODE_WINDOWED
 	elif key == "render_scale":
-		self.get_tree().root.scaling_3d_scale = float(self.settings[key]) / 100.0
+		get_tree().root.scaling_3d_scale = float(settings[key]) / 100.0
 	elif key == "sound":
-		self.audio.sounds_enabled = self.settings[key]
+		audio.sounds_enabled = settings[key]
 	elif key == "music":
-		self.audio.music_enabled = self.settings[key]
-		if self.settings[key]:
-			self.audio.restart_track()
+		audio.music_enabled = settings[key]
+		if settings[key]:
+			audio.restart_track()
 		else:
-			self.audio.stop()
+			audio.stop()
 	elif key == "vol_master":
-		self._set_bus_vol("Master", key)
+		_set_bus_vol("Master", key)
 	elif key == "vol_sfx":
-		self._set_bus_vol("SFX", key)
-		self.set_option("sound", self.settings[key] > 0)
+		_set_bus_vol("SFX", key)
+		set_option("sound", settings[key] > 0)
 	elif key == "vol_music":
-		self._set_bus_vol("Music", key)
-		self.set_option("music", self.settings[key] > 0)
+		_set_bus_vol("Music", key)
+		set_option("music", settings[key] > 0)
 	elif key == "msaa":
-		get_viewport().set_msaa_3d(self._get_msaa(self.settings[key]))
+		get_viewport().set_msaa_3d(_get_msaa(settings[key]))
 	elif key == "fxaa":
-		if self.settings[key]:
+		if settings[key]:
 			get_viewport().set_screen_space_aa(Viewport.ScreenSpaceAA.SCREEN_SPACE_AA_FXAA)
 		else:
 			get_viewport().set_screen_space_aa(Viewport.ScreenSpaceAA.SCREEN_SPACE_AA_DISABLED)
 	elif key == "vsync":
-		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if (self.settings[key]) else DisplayServer.VSYNC_DISABLED)
+		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if (settings[key]) else DisplayServer.VSYNC_DISABLED)
 	elif key == "fps":
-		Engine.set_max_fps(self.settings[key])
+		Engine.set_max_fps(settings[key])
 	elif key == "ips":
-		Engine.set_physics_ticks_per_second(self.settings[key])
-		Engine.set_max_physics_steps_per_frame(self.settings[key])
+		Engine.set_physics_ticks_per_second(settings[key])
+		Engine.set_max_physics_steps_per_frame(settings[key])
 	elif key == "locale":
-		TranslationServer.set_locale(self.settings[key])
+		TranslationServer.set_locale(settings[key])
 	elif key == "scale_ui":
-		if self.settings[key]:
+		if settings[key]:
 			get_window().set_content_scale_mode(Window.CONTENT_SCALE_MODE_CANVAS_ITEMS)
 			get_window().set_content_scale_aspect(Window.CONTENT_SCALE_ASPECT_KEEP_HEIGHT)
 		else:
 			get_window().set_content_scale_mode(Window.CONTENT_SCALE_MODE_DISABLED)
 			get_window().set_content_scale_aspect(Window.CONTENT_SCALE_ASPECT_KEEP)
 
-func _set_bus_vol(bus_name, key):
-	var decibels = self._get_decibels(self.settings[key])
+
+func _set_bus_vol(bus_name: String, key: String) -> void:
+	var decibels: int = _get_decibels(settings[key])
 	AudioServer.set_bus_volume_db(AudioServer.get_bus_index(bus_name), decibels)
 
-func _get_decibels(value):
+
+func _get_decibels(value: int) -> int:
 	if value == 10:
 		return 0
 	elif value == 9:
@@ -148,8 +156,10 @@ func _get_decibels(value):
 		return -54
 	elif value == 0:
 		return -80
+	return -80
 
-func _get_msaa(value):
+
+func _get_msaa(value: int) -> int:
 	if value == 0:
 		return 0
 	elif value == 2:
@@ -160,31 +170,35 @@ func _get_msaa(value):
 		return 3
 	#elif value == 16:
 	#	return 4
+	return 0
 
-func _detect_steam_deck():
-	if self.settings["steamdeck_detection"]:
+
+func _detect_steam_deck() -> void:
+	if settings["steamdeck_detection"]:
 		return
 
-	self.settings["steamdeck_detection"] = true
+	settings["steamdeck_detection"] = true
 
 	if _is_steam_deck():
-		self.settings["is_steamdeck"] = true
-		self._apply_steam_deck_settings()
+		settings["is_steamdeck"] = true
+		_apply_steam_deck_settings()
 
-func _is_steam_deck():
+
+func _is_steam_deck() -> bool:
 	return OS.get_distribution_name() == "SteamOS"
 
-func _apply_steam_deck_settings():
-	self.settings["fullscreen"] = true
-	self.settings["def_cam_st"] = "TOF"
-	self.settings["shadows"] = false
-	self.settings["decorations"] = true
-	self.settings["dec_shadows"] = false
-	self.settings["msaa"] = 0.0
-	self.settings["fxaa"] = false
-	self.settings["vsync"] = false
-	self.settings["fps"] = 60.0
-	self.settings["ips"] = 60.0
 
-	if not self.filesystem.file_exists(self.SETTINGS_FILE_PATH):
-		self.save_settings_to_file()
+func _apply_steam_deck_settings() -> void:
+	settings["fullscreen"] = true
+	settings["def_cam_st"] = "TOF"
+	settings["shadows"] = false
+	settings["decorations"] = true
+	settings["dec_shadows"] = false
+	settings["msaa"] = 0.0
+	settings["fxaa"] = false
+	settings["vsync"] = false
+	settings["fps"] = 60.0
+	settings["ips"] = 60.0
+
+	if not filesystem.file_exists(SETTINGS_FILE_PATH):
+		save_settings_to_file()

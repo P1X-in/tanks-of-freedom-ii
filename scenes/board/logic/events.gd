@@ -55,7 +55,7 @@ func emit_unit_attacked(attacker: BaseUnit, defender: BaseUnit) -> void:
 	emit_event(event)
 
 
-func emit_unit_destroyed(attacker: BaseUnit, defender_id: String, defender_type: String, defender_side: String) -> void:
+func emit_unit_destroyed(attacker: BaseUnit, defender_id: int, defender_type: String, defender_side: String) -> void:
 	var event: UnitDestroyedAILogicEvent = get_new_event(AILogicEventTypes.UNIT_DESTROYED)
 	event.unit_id = defender_id
 	event.unit_side = defender_side
@@ -64,7 +64,7 @@ func emit_unit_destroyed(attacker: BaseUnit, defender_id: String, defender_type:
 	emit_event(event)
 
 
-func emit_unit_spawned(source: BaseBuilding, unit: BaseUnit) -> void:
+func emit_unit_spawned(source: GameMapTile, unit: BaseUnit) -> void:
 	var event: UnitSpawnedAILogicEvent = get_new_event(AILogicEventTypes.UNIT_SPAWNED)
 	event.source = source
 	event.unit = unit

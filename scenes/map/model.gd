@@ -1,180 +1,194 @@
+class_name AbstractMapModel
 
-const SIZE = 40
+const SIZE: int = 40
 
-var tile_template = preload("res://scenes/map/tile.gd")
 
-var tiles = {}
-var scripts = {
+var tiles: Dictionary[String, AbstractMapTile] = {}
+var scripts: Dictionary[String, Dictionary] = {
 	"stories" : {},
 	"triggers" : {}
 }
-var metadata = {}
+var metadata: Dictionary[String, Variant] = {}
 
-func _init():
-	for x in range(self.SIZE):
-		for y in range(self.SIZE):
-			self.tiles[str(x) + "_" + str(y)] = self.tile_template.new(x, y)
-	self.connect_neightbours()
 
-func wipe_metadata():
-	self.metadata.clear()
+func _init() -> void:
+	for x: int in range(SIZE):
+		for y: int in range(SIZE):
+			tiles[str(x) + "_" + str(y)] = AbstractMapTile.new(x, y)
+	connect_neightbours()
 
-func wipe_scripts():
-	self.scripts["stories"].clear()
-	self.scripts["triggers"].clear()
 
-func get_tile(position: Vector2i):
-	var key = str(position.x) + "_" + str(position.y)
-	if self.tiles.has(key):
-		return self.tiles[key]
+func wipe_metadata() -> void:
+	metadata.clear()
+
+
+func wipe_scripts() -> void:
+	scripts["stories"].clear()
+	scripts["triggers"].clear()
+
+
+func get_tile(position: Vector2i) -> AbstractMapTile:
+	var key: String = str(position.x) + "_" + str(position.y)
+	if tiles.has(key):
+		return tiles[key]
 	return null
 
-func get_tile2(x, y):
+func get_tile2(x: int, y: int) -> AbstractMapTile:
 	# Dirty solution
-	return self.tiles[str(int(x)) + "_" + str(int(y))]
+	return tiles[str(int(x)) + "_" + str(int(y))]
 
-func get_dict():
-	var tiles_dict = {}
-	for i in self.tiles.keys():
-		if self.tiles[i].has_content():
-			tiles_dict[i] = self.tiles[i].get_dict()
+
+func get_dict() -> Dictionary[String, Variant]:
+	var tiles_dict: Dictionary[String, Variant] = {}
+	for i: String in tiles.keys():
+		if tiles[i].has_content():
+			tiles_dict[i] = tiles[i].get_dict()
 
 	return {
-		"metadata" : self.metadata,
+		"metadata" : metadata,
 		"tiles" : tiles_dict,
-		"scripts" : self.scripts
+		"scripts" : scripts
 	}
 
-func connect_neightbours():
-	var tile
 
-	for x in range(self.SIZE):
-		for y in range(self.SIZE):
+func connect_neightbours() -> void:
+	var tile: AbstractMapTile
 
-			tile = self.get_tile2(x, y)
+	for x: int in range(SIZE):
+		for y: int in range(SIZE):
+
+			tile = get_tile2(x, y)
 
 			if x > 0:
-				tile.add_neighbour(tile.WEST, self.get_tile2(x-1, y))
+				tile.add_neighbour(tile.WEST, get_tile2(x-1, y))
 
-			if x < self.SIZE - 1:
-				tile.add_neighbour(tile.EAST, self.get_tile2(x+1, y))
+			if x < SIZE - 1:
+				tile.add_neighbour(tile.EAST, get_tile2(x+1, y))
 
 			if y > 0:
-				tile.add_neighbour(tile.NORTH, self.get_tile2(x, y-1))
+				tile.add_neighbour(tile.NORTH, get_tile2(x, y-1))
 
-			if y < self.SIZE - 1:
-				tile.add_neighbour(tile.SOUTH, self.get_tile2(x, y+1))
+			if y < SIZE - 1:
+				tile.add_neighbour(tile.SOUTH, get_tile2(x, y+1))
 
 
-func get_player_units(side):
-	var units = []
-	for i in self.tiles.keys():
-		if self.tiles[i].has_friendly_unit(side):
-			units.append(self.tiles[i].unit.tile)
+func get_player_units(side: String) -> Array[BaseUnit]:
+	var units: Array[BaseUnit] = []
+	for i: String in tiles.keys():
+		if tiles[i].has_friendly_unit(side):
+			units.append(tiles[i].unit.tile)
 
 	return units
 
-func get_all_units_tiles():
-	var units_tiles = []
-	for i in self.tiles.keys():
-		if self.tiles[i].unit.is_present():
-			units_tiles.append(self.tiles[i])
+
+func get_all_units_tiles() -> Array[AbstractMapTile]:
+	var units_tiles: Array[AbstractMapTile] = []
+	for i: String in tiles.keys():
+		if tiles[i].unit.is_present():
+			units_tiles.append(tiles[i])
 
 	return units_tiles
 
 
-func get_player_buildings(side):
-	var buildings = []
-	for i in self.tiles.keys():
-		if self.tiles[i].has_friendly_building(side):
-			buildings.append(self.tiles[i].building.tile)
+func get_player_buildings(side: String) -> Array[BaseBuilding]:
+	var buildings: Array[BaseBuilding] = []
+	for i: String in tiles.keys():
+		if tiles[i].has_friendly_building(side):
+			buildings.append(tiles[i].building.tile)
 
 	return buildings
 
-func get_player_units_tiles(side):
-	var units = []
-	for i in self.tiles.keys():
-		if self.tiles[i].has_friendly_unit(side):
-			units.append(self.tiles[i])
+
+func get_player_units_tiles(side: String) -> Array[BaseUnit]:
+	var units: Array[BaseUnit] = []
+	for i: String in tiles.keys():
+		if tiles[i].has_friendly_unit(side):
+			units.append(tiles[i])
 
 	return units
 
-func get_player_buildings_tiles(side):
-	var buildings = []
-	for i in self.tiles.keys():
-		if self.tiles[i].has_friendly_building(side):
-			buildings.append(self.tiles[i])
+
+func get_player_buildings_tiles(side: String) -> Array[AbstractMapTile]:
+	var buildings: Array[AbstractMapTile] = []
+	for i: String in tiles.keys():
+		if tiles[i].has_friendly_building(side):
+			buildings.append(tiles[i])
 
 	return buildings
 
-func get_enemy_units_tiles(side, team=null):
-	var units = []
-	for i in self.tiles.keys():
-		if self.tiles[i].has_enemy_unit(side, team):
-			units.append(self.tiles[i])
+
+func get_enemy_units_tiles(side: String, team: int = 0) -> Array[AbstractMapTile]:
+	var units: Array[AbstractMapTile] = []
+	for i: String in tiles.keys():
+		if tiles[i].has_enemy_unit(side, team):
+			units.append(tiles[i])
 
 	return units
 
-func get_enemy_buildings_tiles(side, team=null):
-	var buildings = []
-	for i in self.tiles.keys():
-		if self.tiles[i].has_enemy_building(side, team):
-			buildings.append(self.tiles[i])
+
+func get_enemy_buildings_tiles(side: String, team: int = 0) -> Array[AbstractMapTile]:
+	var buildings: Array[AbstractMapTile] = []
+	for i: String in tiles.keys():
+		if tiles[i].has_enemy_building(side, team):
+			buildings.append(tiles[i])
 
 	return buildings
 
-func ingest_scripts(incoming_scripts):
+
+func ingest_scripts(incoming_scripts: Dictionary[String, Dictionary]) ->void :
 	if incoming_scripts == null or incoming_scripts.is_empty():
 		return
 
-	self.scripts = incoming_scripts
+	scripts = incoming_scripts
 
-func get_player_bunker_position(side):
-	for i in self.tiles.keys():
-		if self.tiles[i].has_friendly_hq(side):
-			return self.tiles[i].position
 
-	return null
+func get_player_bunker_position(side: String) -> Vector2i:
+	for i: String in tiles.keys():
+		if tiles[i].has_friendly_hq(side):
+			return tiles[i].position
 
-func get_player_bunkers(side):
-	var bunkers = []
+	return Vector2i(-1, -1)
 
-	for i in self.tiles.keys():
-		if self.tiles[i].has_friendly_hq(side):
-			bunkers.append(self.tiles[i])
+func get_player_bunkers(side: String) -> Array[HQBuilding]:
+	var bunkers: Array[HQBuilding] = []
+
+	for i: String in tiles.keys():
+		if tiles[i].has_friendly_hq(side):
+			bunkers.append(tiles[i])
 
 	return bunkers
 
-func get_player_hero_position(side):
-	for i in self.tiles.keys():
-		if self.tiles[i].has_friendly_hero(side):
-			return self.tiles[i].position
 
-	return null
+func get_player_hero_position(side: String) -> Vector2i:
+	for i: String in tiles.keys():
+		if tiles[i].has_friendly_hero(side):
+			return tiles[i].position
 
-func get_player_heroes(side):
-	var heroes = []
+	return Vector2i(-1, -1)
 
-	for i in self.tiles.keys():
-		if self.tiles[i].has_friendly_hero(side):
-			heroes.append(self.tiles[i].unit.tile)
+
+func get_player_heroes(side: String) -> Array[HeroUnit]:
+	var heroes: Array[HeroUnit] = []
+
+	for i: String in tiles.keys():
+		if tiles[i].has_friendly_hero(side):
+			heroes.append(tiles[i].unit.tile)
 
 	return heroes
 
-func get_unit_position(unit):
+
+func get_unit_position(unit: BaseUnit) -> Array[int]:
 	if unit == null:
-		return null
+		return []
 
-	for i in self.tiles.keys():
-		if self.tiles[i].unit.tile == unit:
-			return [self.tiles[i].position.x, self.tiles[i].position.y]
+	for i: String in tiles.keys():
+		if tiles[i].unit.tile == unit:
+			return [tiles[i].position.x, tiles[i].position.y]
 
-	return null
+	return []
 
-func wipe_all_units():
-	var units = []
-	for i in self.tiles.keys():
-		if self.tiles[i].unit.is_present():
-			self.tiles[i].unit.clear()
 
-	return units
+func wipe_all_units() -> void:
+	for i: String in tiles.keys():
+		if tiles[i].unit.is_present():
+			tiles[i].unit.clear()

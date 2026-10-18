@@ -1,62 +1,60 @@
+class_name TileSelectionRotations
 
-var rotations = {}
-var types = {}
-var players = {}
-var stored_state = {}
+var rotations: Dictionary[String, Dictionary] = {}
+var types: Dictionary[String, Dictionary] = {}
+var players: Dictionary[String, Dictionary] = {}
+var stored_state: Dictionary[String, String] = {}
 
-func build_rotations(templates, builder):
-	self.rotations[builder.CLASS_GROUND] = self.build_from_array(templates._ground_templates.keys())
 
-	self.rotations[builder.CLASS_FRAME] = self.build_from_array(templates._frame_templates.keys())
+func build_rotations(templates: TileTemplates) -> void:
+	rotations[MapBuilder.CLASS_GROUND] = build_from_array(templates._ground_templates.keys())
+	rotations[MapBuilder.CLASS_FRAME] = build_from_array(templates._frame_templates.keys())
+	rotations[MapBuilder.CLASS_DECORATION] = build_from_array(templates._decoration_templates.keys() + templates._special_templates.keys())
+	rotations[MapBuilder.CLASS_DAMAGE] = build_from_array(templates._damage_templates.keys())
+	rotations[MapBuilder.SUB_CLASS_CONSTRUCTION] = build_from_array(templates._city_templates.keys() + templates._city_decoration_templates.keys() + templates._wall_templates.keys() + templates._railway_templates.keys())
+	rotations[MapBuilder.CLASS_TERRAIN] = build_from_array(templates._nature_templates.keys())
+	rotations[MapBuilder.CLASS_BUILDING] = build_from_array(templates._building_templates.keys())
+	rotations[MapBuilder.CLASS_UNIT] = build_from_array(templates._unit_templates.keys())
+	rotations[MapBuilder.CLASS_HERO] = build_from_array(templates._hero_templates.keys())
 
-	self.rotations[builder.CLASS_DECORATION] = self.build_from_array(templates._decoration_templates.keys() + templates._special_templates.keys())
-
-	self.rotations[builder.CLASS_DAMAGE] = self.build_from_array(templates._damage_templates.keys())
-
-	self.rotations[builder.SUB_CLASS_CONSTRUCTION] = self.build_from_array(templates._city_templates.keys() + templates._city_decoration_templates.keys() + templates._wall_templates.keys() + templates._railway_templates.keys())
-
-	self.rotations[builder.CLASS_TERRAIN] = self.build_from_array(templates._nature_templates.keys())
-
-	self.rotations[builder.CLASS_BUILDING] = self.build_from_array(templates._building_templates.keys())
-
-	self.rotations[builder.CLASS_UNIT] = self.build_from_array(templates._unit_templates.keys())
-
-	self.rotations[builder.CLASS_HERO] = self.build_from_array(templates._hero_templates.keys())
-
-	self.types = self.build_from_array([
-		builder.CLASS_GROUND,
-		builder.CLASS_FRAME,
-		builder.CLASS_DECORATION,
-		builder.CLASS_DAMAGE,
-		builder.CLASS_TERRAIN,
-		builder.SUB_CLASS_CONSTRUCTION,
-		builder.CLASS_BUILDING,
-		builder.CLASS_UNIT,
-		builder.CLASS_HERO,
+	types = build_from_array([
+		MapBuilder.CLASS_GROUND,
+		MapBuilder.CLASS_FRAME,
+		MapBuilder.CLASS_DECORATION,
+		MapBuilder.CLASS_DAMAGE,
+		MapBuilder.CLASS_TERRAIN,
+		MapBuilder.SUB_CLASS_CONSTRUCTION,
+		MapBuilder.CLASS_BUILDING,
+		MapBuilder.CLASS_UNIT,
+		MapBuilder.CLASS_HERO,
 	])
 
-	self.players = self.build_from_array(templates.side_materials.keys())
+	players = build_from_array(templates.side_materials.keys())
 
 
-func get_map(name, type):
-	return self.rotations[type][name]
+func get_map(name: String, type: String) -> Dictionary[String, String]:
+	return rotations[type][name]
 
-func get_type_map(type):
-	return self.types[type]
 
-func get_player_map(player):
-	return self.players[player]
+func get_type_map(type: String) -> Dictionary:
+	return types[type]
 
-func get_first_tile(type):
-	if self.stored_state.has(type):
-		return self.stored_state[type]
 
-	return self.rotations[type].keys()[0]
+func get_player_map(player: String) -> Dictionary:
+	return players[player]
 
-func build_from_array(names):
-	var rotation_map = {}
 
-	for i in range(names.size()):
+func get_first_tile(type: String) -> String:
+	if stored_state.has(type):
+		return stored_state[type]
+
+	return rotations[type].keys()[0]
+
+
+func build_from_array(names: Array[String]) -> Dictionary[String, Dictionary]:
+	var rotation_map: Dictionary[String, Dictionary] = {}
+
+	for i: int in range(names.size()):
 		if i == 0:
 			rotation_map[names[i]] = {
 				"prev" : names[names.size()-1],
@@ -75,5 +73,5 @@ func build_from_array(names):
 
 	return rotation_map
 
-func store_state(type, tile):
-	self.stored_state[type] = tile
+func store_state(type: String, tile: String) -> void:
+	stored_state[type] = tile

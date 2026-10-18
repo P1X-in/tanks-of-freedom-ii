@@ -1,31 +1,37 @@
+class_name AbstractMapTileFragment
 
-var tile = null
+var tile: GameMapTile = null
 
-func set_tile(new_tile):
-	if self.tile != null:
-		self.clear()
 
-	self.tile = new_tile
+func set_tile(new_tile: GameMapTile) -> void:
+	if tile != null:
+		clear()
 
-func clear():
-	if self.tile == null:
+	tile = new_tile
+
+
+func clear() -> void:
+	if tile == null:
 		return
 
-	self.tile.queue_free()
-	self.tile = null
+	tile.queue_free()
+	tile = null
 
-func release():
-	if self.tile != null:
-		self.tile = null
 
-func is_present():
-	return self.tile != null
+func release() -> void:
+	if tile != null:
+		tile = null
 
-func get_dict():
-	if self.tile == null:
+
+func is_present() -> bool:
+	return tile != null
+
+
+func get_dict() -> Dictionary[String, Variant]:
+	if tile == null:
 		return {
 			"tile" : null,
 			"rotation" : 0,
 		}
 	else:
-		return self.tile.get_dict()
+		return tile.get_dict()

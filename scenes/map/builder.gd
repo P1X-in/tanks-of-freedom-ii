@@ -1,3 +1,4 @@
+class_name MapBuilder
 
 const CLASS_GROUND = "ground"
 const CLASS_FRAME = "frame"
@@ -242,16 +243,19 @@ func wipe_map():
 
 func fill_map_from_data(data):
 	var tiles_data = data["tiles"]
-	var scripts = {
+	var scripts: Dictionary[String, Dictionary] = {
 		"stories" : {},
 		"triggers" : {}
 	}
 
 	if data.has("scripts"):
-		scripts = data["scripts"]
+		for key: String in data["scripts"]:
+			scripts[key] = data["scripts"][key]
 
 	if data.has("metadata"):
-		self.map.model.metadata = data["metadata"]
+		map.model.metadata.clear()
+		for key: String in data["metadata"]:
+			map.model.metadata[key] = data["metadata"][key]
 
 	self.attach_mouse_layer()
 

@@ -1,9 +1,10 @@
 class_name InfiltrationHeroAbility
 extends ActiveHeroUnitAbility
 
-func _execute(board, position):
-	var source_tile = board.selected_tile
-	var destination_tile = board.map.model.get_tile(position)
+
+func _execute(board: GameBoard, position: Vector2i) -> void:
+	var source_tile: AbstractMapTile = board.selected_tile
+	var destination_tile: AbstractMapTile = board.map.model.get_tile(position)
 
 	destination_tile.unit.set_tile(source_tile.unit.tile)
 	source_tile.unit.release()
@@ -17,5 +18,6 @@ func _execute(board, position):
 
 	board.events.emit_unit_moved(destination_tile.unit.tile, source_tile, destination_tile)
 
-func is_tile_applicable(tile, _source_tile):
+
+func is_tile_applicable(tile: AbstractMapTile, _source_tile: AbstractMapTile) -> bool:
 	return tile.can_acommodate_unit()
