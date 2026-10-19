@@ -52,7 +52,7 @@ func compile_triggers() -> Dictionary[String, Dictionary]:
 	return triggers_panel.compile_triggers_data()
 
 
-func compile_stories() -> Dictionary[String, Dictionary]:
+func compile_stories() -> Dictionary[String, Array]:
 	return stories_panel.compile_stories_data()
 
 

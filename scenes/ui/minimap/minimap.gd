@@ -1,14 +1,15 @@
 class_name Minimap
 extends Control
 
-@onready var map_list_service = $"/root/MapManager"
-@onready var minimap = $"minimap"
+@onready var map_list_service: MapManager = $"/root/MapManager"
+@onready var minimap: TileMap = $"minimap"
 
-var grass_tiles = ["ground_grass"]
-var snow_tiles = ["ground_snow"]
-var sand_tiles = ["ground_sand", "frame_wheat"]
-var concrete_tiles = ["ground_concrete"]
-var river_tiles = [
+
+var grass_tiles: Array[String] = ["ground_grass"]
+var snow_tiles: Array[String] = ["ground_snow"]
+var sand_tiles: Array[String] = ["ground_sand", "frame_wheat"]
+var concrete_tiles: Array[String] = ["ground_concrete"]
+var river_tiles: Array[String] = [
 	"ground_river1",
 	"ground_river2",
 	"ground_snow_river1",
@@ -19,7 +20,7 @@ var river_tiles = [
 	"ground_swamp2",
 	"ground_swamp3",
 ]
-var road_tiles = [
+var road_tiles: Array[String] = [
 	"ground_road1",
 	"ground_road2",
 	"ground_road3",
@@ -50,7 +51,7 @@ var road_tiles = [
 	"ground_sand_road_transition3",
 	"ground_sand_road_transition4",
 ]
-var dirt_road_tiles = [
+var dirt_road_tiles: Array[String] = [
 	"ground_dirt_road1",
 	"ground_dirt_road2",
 	"ground_dirt_road3",
@@ -66,7 +67,7 @@ var dirt_road_tiles = [
 	"deco_rail_cross",
 	"deco_rail_end",
 ]
-var city_tiles = [
+var city_tiles: Array[String] = [
 	"city_building_big1",
 	"city_building_big2",
 	"city_building_big3",
@@ -169,13 +170,13 @@ var city_tiles = [
 	"futuristic_wall_gate",
 	"futuristic_wall_gate_closed",
 ]
-var mountain_tiles = [
+var mountain_tiles: Array[String] = [
 	"nature_big_rocks1",
 	"nature_big_rocks2",
 	"nature_big_rocks3",
 	"nature_big_rocks4",
 ]
-var forest_tiles = [
+var forest_tiles: Array[String] = [
 	"nature_trees1",
 	"nature_trees2",
 	"nature_trees3",
@@ -191,7 +192,7 @@ var forest_tiles = [
 	"nature_trees18",
 ]
 
-var forest_autumn_tiles = [
+var forest_autumn_tiles: Array[String] = [
 	"nature_trees7",
 	"nature_trees8",
 	"nature_trees9",
@@ -199,7 +200,7 @@ var forest_autumn_tiles = [
 	"nature_trees15",
 ]
 
-var cacti_tiles = [
+var cacti_tiles: Array[String] = [
 	"nature_sand_cacti1",
 	"nature_sand_cacti2",
 	"nature_sand_cacti3",
@@ -209,7 +210,7 @@ var cacti_tiles = [
 	"nature_sand_palms4",
 ]
 
-var dune_tiles = [
+var dune_tiles: Array[String] = [
 	"nature_sand_dunes1",
 	"nature_sand_dunes2",
 	"nature_sand_dunes3",
@@ -217,121 +218,126 @@ var dune_tiles = [
 ]
 
 
-const TILE_BUILDING = 0
-const TILE_CITY = 1
-const TILE_CONCRETE = 2
-const TILE_DIRT_ROAD = 3
-const TILE_FOREST = 4
-const TILE_GRASS = 5
-const TILE_MOUNTAIN = 6
-const TILE_RIVER = 7
-const TILE_ROAD = 8
-const TILE_WATER = 9
-const TILE_SNOW = 10
-const TILE_SAND = 11
-const TILE_AUTUMN = 12
-const TILE_DUNES = 13
-const TILE_CACTI = 14
+const TILE_BUILDING: int = 0
+const TILE_CITY: int = 1
+const TILE_CONCRETE: int = 2
+const TILE_DIRT_ROAD: int = 3
+const TILE_FOREST: int = 4
+const TILE_GRASS: int = 5
+const TILE_MOUNTAIN: int = 6
+const TILE_RIVER: int = 7
+const TILE_ROAD: int = 8
+const TILE_WATER: int = 9
+const TILE_SNOW: int = 10
+const TILE_SAND: int = 11
+const TILE_AUTUMN: int = 12
+const TILE_DUNES: int = 13
+const TILE_CACTI: int = 14
 
 
-var cache = {}
+var cache: Dictionary[String, Dictionary] = {}
 
-func fill_minimap(map_name):
-	var map_data = self.get_map_data(map_name)
 
-	var key
+func fill_minimap(map_name: String) -> void:
+	var map_data: Dictionary[String, Variant] = get_map_data(map_name)
 
-	for y in range(self.map_list_service.MAX_MAP_SIZE):
-		for x in range(self.map_list_service.MAX_MAP_SIZE):
+	var key: String
+
+	for y: int in range(map_list_service.MAX_MAP_SIZE):
+		for x: int in range(map_list_service.MAX_MAP_SIZE):
 			key = str(x) + "_" + str(y)
 			if map_data.has("tiles") and map_data["tiles"].has(key):
-				self.set_cell_from_data(x, y, map_data["tiles"][key])
+				set_cell_from_data(x, y, map_data["tiles"][key])
 			else:
-				self.set_cell_from_data(x, y, null)
+				set_cell_from_data(x, y, {})
 
 
-func get_map_data(map_name):
-	if self.cache.has(map_name):
-		return self.cache[map_name]
+func get_map_data(map_name: String) -> Dictionary[String, Variant]:
+	if cache.has(map_name):
+		return cache[map_name]
 
-	var map_data = self.map_list_service.get_map_data(map_name)
+	var map_data: Dictionary[String, Variant] = map_list_service.get_map_data(map_name)
 
-	self.cache[map_name] = map_data
+	cache[map_name] = map_data
 
 	return map_data
 
-func remove_from_cache(map_name):
-	if self.cache.has(map_name):
-		self.cache.erase(map_name)
 
-func set_cell_from_data(x, y, data):
-	if data == null:
-		self.set_cell(x, y, self.TILE_WATER)
+func remove_from_cache(map_name: String) -> void:
+	if cache.has(map_name):
+		cache.erase(map_name)
+
+
+func set_cell_from_data(x: int, y: int, data: Dictionary[String, Variant]) -> void:
+	if data == null or data.is_empty():
+		set_cell(x, y, TILE_WATER)
 		return
 
 	if data["building"]["tile"] != null:
-		self.set_cell(x, y, self.TILE_BUILDING)
+		set_cell(x, y, TILE_BUILDING)
 		return
 
-	if data["terrain"]["tile"] in self.city_tiles:
-		self.set_cell(x, y, self.TILE_CITY)
+	if data["terrain"]["tile"] in city_tiles:
+		set_cell(x, y, TILE_CITY)
 		return
 
-	if data["terrain"]["tile"] in self.mountain_tiles:
-		self.set_cell(x, y, self.TILE_MOUNTAIN)
+	if data["terrain"]["tile"] in mountain_tiles:
+		set_cell(x, y, TILE_MOUNTAIN)
 		return
 
-	if data["terrain"]["tile"] in self.forest_tiles:
-		self.set_cell(x, y, self.TILE_FOREST)
+	if data["terrain"]["tile"] in forest_tiles:
+		set_cell(x, y, TILE_FOREST)
 		return
 
-	if data["terrain"]["tile"] in self.forest_autumn_tiles:
-		self.set_cell(x, y, self.TILE_AUTUMN)
+	if data["terrain"]["tile"] in forest_autumn_tiles:
+		set_cell(x, y, TILE_AUTUMN)
 		return
 
-	if data["terrain"]["tile"] in self.dune_tiles:
-		self.set_cell(x, y, self.TILE_DUNES)
+	if data["terrain"]["tile"] in dune_tiles:
+		set_cell(x, y, TILE_DUNES)
 		return
 
-	if data["terrain"]["tile"] in self.cacti_tiles:
-		self.set_cell(x, y, self.TILE_CACTI)
+	if data["terrain"]["tile"] in cacti_tiles:
+		set_cell(x, y, TILE_CACTI)
 		return
 
-	if data["ground"]["tile"] in self.dirt_road_tiles || data["terrain"]["tile"] in self.dirt_road_tiles:
-		self.set_cell(x, y, self.TILE_DIRT_ROAD)
+	if data["ground"]["tile"] in dirt_road_tiles || data["terrain"]["tile"] in dirt_road_tiles:
+		set_cell(x, y, TILE_DIRT_ROAD)
 		return
 
-	if data["ground"]["tile"] in self.road_tiles || data["terrain"]["tile"] in self.road_tiles:
-		self.set_cell(x, y, self.TILE_ROAD)
+	if data["ground"]["tile"] in road_tiles || data["terrain"]["tile"] in road_tiles:
+		set_cell(x, y, TILE_ROAD)
 		return
 
-	if data["ground"]["tile"] in self.river_tiles:
-		self.set_cell(x, y, self.TILE_RIVER)
+	if data["ground"]["tile"] in river_tiles:
+		set_cell(x, y, TILE_RIVER)
 		return
 
-	if data["ground"]["tile"] in self.concrete_tiles:
-		self.set_cell(x, y, self.TILE_CONCRETE)
+	if data["ground"]["tile"] in concrete_tiles:
+		set_cell(x, y, TILE_CONCRETE)
 		return
 
-	if data["ground"]["tile"] in self.grass_tiles:
-		self.set_cell(x, y, self.TILE_GRASS)
+	if data["ground"]["tile"] in grass_tiles:
+		set_cell(x, y, TILE_GRASS)
 		return
 
-	if data["ground"]["tile"] in self.snow_tiles:
-		self.set_cell(x, y, self.TILE_SNOW)
+	if data["ground"]["tile"] in snow_tiles:
+		set_cell(x, y, TILE_SNOW)
 		return
 
-	if data["ground"]["tile"] in self.sand_tiles:
-		self.set_cell(x, y, self.TILE_SAND)
+	if data["ground"]["tile"] in sand_tiles:
+		set_cell(x, y, TILE_SAND)
 		return
 
 	#fallback for undefined tiles
-	self.set_cell(x, y, self.TILE_WATER)
+	set_cell(x, y, TILE_WATER)
 
-func set_cell(x, y, id):
-	self.minimap.set_cell(0, Vector2i(x, y), id, Vector2i(0, 0))
 
-func wipe():
-	for y in range(self.map_list_service.MAX_MAP_SIZE):
-		for x in range(self.map_list_service.MAX_MAP_SIZE):
-			self.set_cell_from_data(x, y, null)
+func set_cell(x: int, y: int, id: int) -> void:
+	minimap.set_cell(0, Vector2i(x, y), id, Vector2i(0, 0))
+
+
+func wipe() -> void:
+	for y: int in range(map_list_service.MAX_MAP_SIZE):
+		for x: int in range(map_list_service.MAX_MAP_SIZE):
+			set_cell_from_data(x, y, {})

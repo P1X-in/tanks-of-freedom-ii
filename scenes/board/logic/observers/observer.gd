@@ -1,4 +1,4 @@
-class_name BaseUILogicEventObserver
+class_name BaseAILogicEventObserver
 
 var board: GameBoard = null
 var suspended: int = false

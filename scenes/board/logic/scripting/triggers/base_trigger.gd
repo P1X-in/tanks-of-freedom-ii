@@ -1,43 +1,54 @@
+class_name BaseScriptingTrigger
 
-var board = null
-var outcome = null
-var suspended = false
-var observed_event_type = [null]
-var one_off = false
 
-func observe(event):
-	if self.suspended:
+var board: GameBoard = null
+var outcome: BaseStoryOutcome = null
+var suspended: bool = false
+var observed_event_type: Array[String] = []
+var one_off: bool = false
+
+
+func observe(event: BaseAILogicEvent) -> void:
+	if suspended:
 		return
 
-	self._observe(event)
+	_observe(event)
 
-func _observe(_event):
+func _observe(_event: BaseAILogicEvent) -> void:
 	return
 
-func execute_outcome(event):
-	self._execute_outcome(event)
-	if self.one_off:
-		self.deactivate()
 
-func _execute_outcome(event):
-	self.outcome.execute(self._get_outcome_metadata(event))
+func execute_outcome(event: BaseAILogicEvent) -> void:
+	_execute_outcome(event)
+	if one_off:
+		deactivate()
 
-func _get_outcome_metadata(_event):
+
+func _execute_outcome(event: BaseAILogicEvent) -> void:
+	outcome.execute(_get_outcome_metadata(event))
+
+
+func _get_outcome_metadata(_event: BaseAILogicEvent) -> Dictionary[String, Variant]:
 	return {}
 
-func ingest_details(_details):
+
+func ingest_details(_details: Dictionary[String, Variant]) -> void:
 	return
 
-func activate():
-	self.suspended = false
 
-func deactivate():
-	self.suspended = true
+func activate() -> void:
+	suspended = false
 
-func get_save_data():
+
+func deactivate() -> void:
+	suspended = true
+
+
+func get_save_data() -> Dictionary[String, Variant]:
 	return {
-		"suspended": self.suspended
+		"suspended": suspended
 	}
 
-func restore_from_state(state):
-	self.suspended = state["suspended"]
+
+func restore_from_state(state: Dictionary[String, Variant]) -> void:
+	suspended = state["suspended"]

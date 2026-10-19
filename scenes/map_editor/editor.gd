@@ -593,7 +593,8 @@ func _confirm_position_pick() -> void:
 	ui.hide_minimap()
 	ui.hide_position()
 
-func _cancel_position_pick():
+
+func _cancel_position_pick() -> void:
 	picker_context = {}
 
 	ui.show_story()

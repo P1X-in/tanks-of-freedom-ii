@@ -1,4 +1,6 @@
+class_name MouseLayerClass
 extends Node
+
 
 var initialized = false
 var mouse_layer = Node3D.new()

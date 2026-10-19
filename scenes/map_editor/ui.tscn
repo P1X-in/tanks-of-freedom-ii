@@ -252,7 +252,6 @@ theme_override_constants/margin_bottom = 20
 
 [node name="wrapper" type="Node2D" parent="tile" unique_id=1112487769]
 position = Vector2(100, 100)
-scale = Vector2(0.020009816, 0.020009816)
 
 [node name="tile_view_prev" parent="tile/wrapper" unique_id=324020742 instance=ExtResource("2")]
 position = Vector2(-100, -30)
