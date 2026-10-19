@@ -1,3 +1,4 @@
+class_name StoryElementPicker
 extends Control
 
 var _page_size
@@ -29,7 +30,7 @@ func _clear_page():
 func _slice_page(names_list, page_no):
 	var paging = _normalize_page_no(names_list.size(), page_no)
 	page_no = paging[0]
-	
+
 	return names_list.slice(page_no * self._page_size, (page_no + 1) * self._page_size)
 
 func _fill_page(list_slice):
@@ -66,7 +67,7 @@ func _normalize_page_no(list_size, page_no, index_search = -1):
 
 	page_no = max(page_no, 0)
 	page_no = min(page_no, all_pages - 1)
-	
+
 	return [page_no, page_no == all_pages - 1]
 
 func load_list(names_list, context):

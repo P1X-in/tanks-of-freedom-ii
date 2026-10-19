@@ -33,14 +33,20 @@ func build_rotations(templates: TileTemplates) -> void:
 
 
 func get_map(name: String, type: String) -> Dictionary[String, String]:
-	return rotations[type][name]
+	return {
+		"prev" : rotations[type][name]["prev"],
+		"next" : rotations[type][name]["next"],
+	}
 
 
-func get_type_map(type: String) -> Dictionary:
-	return types[type]
+func get_type_map(type: String) -> Dictionary[String, String]:
+	return {
+		"prev" : types[type]["prev"],
+		"next" : types[type]["next"],
+	}
 
 
-func get_player_map(player: String) -> Dictionary:
+func get_player_map(player: String) -> Dictionary[String, String]:
 	return players[player]
 
 
@@ -51,7 +57,7 @@ func get_first_tile(type: String) -> String:
 	return rotations[type].keys()[0]
 
 
-func build_from_array(names: Array[String]) -> Dictionary[String, Dictionary]:
+func build_from_array(names: Array) -> Dictionary[String, Dictionary]:
 	var rotation_map: Dictionary[String, Dictionary] = {}
 
 	for i: int in range(names.size()):

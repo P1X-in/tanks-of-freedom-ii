@@ -1,3 +1,4 @@
+class_name Minimap
 extends Control
 
 @onready var map_list_service = $"/root/MapManager"
@@ -8,8 +9,8 @@ var snow_tiles = ["ground_snow"]
 var sand_tiles = ["ground_sand", "frame_wheat"]
 var concrete_tiles = ["ground_concrete"]
 var river_tiles = [
-	"ground_river1", 
-	"ground_river2", 
+	"ground_river1",
+	"ground_river2",
 	"ground_snow_river1",
 	"ground_snow_river2",
 	"ground_sand_river1",
@@ -237,7 +238,7 @@ var cache = {}
 
 func fill_minimap(map_name):
 	var map_data = self.get_map_data(map_name)
-	
+
 	var key
 
 	for y in range(self.map_list_service.MAX_MAP_SIZE):

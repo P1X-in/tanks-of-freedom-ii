@@ -1,3 +1,4 @@
+class_name StoriesPanel
 extends Control
 
 @onready var listing_panel = $Listing
@@ -36,7 +37,7 @@ func ingest_stories_data(data):
 	self.stories_data = data
 	_on_stories_page_load_request(0)
 	_switch_to_panel(self.listing_panel)
-	
+
 
 func compile_stories_data():
 	return self.stories_data

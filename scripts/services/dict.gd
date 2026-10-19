@@ -1,0 +1,44 @@
+class_name DictUtil
+extends Node
+
+
+func map_bool(dict: Dictionary) -> Dictionary[String, bool]:
+	var output: Dictionary[String, bool] = {}
+	for key: String in dict:
+		output[key] = dict[key]
+	return output
+
+
+func map_variant(dict: Dictionary) -> Dictionary[String, Variant]:
+	var output: Dictionary[String, Variant] = {}
+	for key: String in dict:
+		output[key] = dict[key]
+	return output
+
+
+func map_string(dict: Dictionary) -> Dictionary[String, String]:
+	var output: Dictionary[String, String] = {}
+	for key: String in dict:
+		output[key] = dict[key]
+	return output
+
+
+func map_dict(dict: Dictionary) -> Dictionary[String, Dictionary]:
+	var output: Dictionary[String, Dictionary] = {}
+	for key: String in dict:
+		output[key] = dict[key]
+	return output
+
+
+func map_array(dict: Dictionary) -> Dictionary[String, Array]:
+	var output: Dictionary[String, Array] = {}
+	for key: String in dict:
+		output[key] = dict[key]
+	return output
+
+
+func arr_int(arr: Array) -> Array[int]:
+	var output: Array[int]
+	for val: int in arr:
+		output.append(val)
+	return output

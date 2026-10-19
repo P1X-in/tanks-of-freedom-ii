@@ -1,73 +1,75 @@
 class_name MapEditor
 extends Node3D
 
-const AUTOSAVE_FILE = "__autosave__"
+const AUTOSAVE_FILE: String = "__autosave__"
 
-@onready var map = $"map"
-@onready var ui = $"ui"
-@onready var map_list_service = $"/root/MapManager"
-@onready var online_service = $"/root/Online"
 
-@onready var audio = $"/root/SimpleAudioLibrary"
-@onready var switcher = $"/root/SceneSwitcher"
+@onready var map: GameMap = $"map"
+@onready var ui: MapEditorUI = $"ui"
+@onready var map_list_service: GlobalMapManager = $"/root/MapManager"
+@onready var online_service: OnlineService = $"/root/Online"
 
-var rotations = preload("res://scenes/map_editor/rotations.gd").new()
-var radial_abilities = preload("res://scenes/board/logic/radial_abilities.gd").new()
+@onready var audio: AudioManager = $"/root/SimpleAudioLibrary"
+@onready var switcher: SceneManager = $"/root/SceneSwitcher"
 
-var tile_rotation = 0
-var selected_tile = "ground_grass"
-var selected_class = "ground"
-var mouse_click_position = null
 
-var current_map_name = ""
+var rotations: TileSelectionRotations = preload("res://scenes/map_editor/rotations.gd").new()
+var radial_abilities: AbilitiesRadial = preload("res://scenes/board/logic/radial_abilities.gd").new()
 
-const HISTORY_MAX_SIZE = 50
-var actions_history = []
+var tile_rotation: int = 0
+var selected_tile: String = "ground_grass"
+var selected_class: String = "ground"
+var mouse_click_position: Vector2 = Vector2(-1, -1)
 
-var picker_context = null
+var current_map_name: String = ""
 
-func _ready():
-	self.rotations.build_rotations(self.map.templates)
-	self.select_tile(self.map.templates.GROUND_GRASS, self.map.builder.CLASS_GROUND)
-	self.map.loader.load_map_file(self.AUTOSAVE_FILE)
-	self.ui.load_minimap(self.AUTOSAVE_FILE)
+const HISTORY_MAX_SIZE: int = 50
+var actions_history: Array[Dictionary] = []
+
+var picker_context: Dictionary[String, Variant] = {}
+
+func _ready() -> void:
+	rotations.build_rotations(map.templates)
+	select_tile(map.templates.GROUND_GRASS, map.builder.CLASS_GROUND)
+	map.loader.load_map_file(AUTOSAVE_FILE)
+	ui.load_minimap(AUTOSAVE_FILE)
 	_load_map_settings()
-	self.setup_radial_menu()
-	self.ui.story.editor = self
-	self.map.builder.editor = self
-	self.map.tiles_frames_anchor.show()
+	setup_radial_menu()
+	ui.story.editor = self
+	map.builder.editor = self
+	map.tiles_frames_anchor.show()
 
-	self.ui.radial.close_requested.connect(self.toggle_radial_menu)
+	ui.radial.close_requested.connect(toggle_radial_menu)
 
-	self.ui.edge_pan_left.mouse_entered.connect(self.map.camera._on_edge_pan.bind([1, null]))
-	self.ui.edge_pan_left.mouse_exited.connect(self.map.camera._on_edge_pan.bind([0, null]))
+	ui.edge_pan_left.mouse_entered.connect(map.camera._on_edge_pan.bind([1, null]))
+	ui.edge_pan_left.mouse_exited.connect(map.camera._on_edge_pan.bind([0, null]))
 
-	self.ui.edge_pan_right.mouse_entered.connect(self.map.camera._on_edge_pan.bind([-1, null]))
-	self.ui.edge_pan_right.mouse_exited.connect(self.map.camera._on_edge_pan.bind([0, null]))
+	ui.edge_pan_right.mouse_entered.connect(map.camera._on_edge_pan.bind([-1, null]))
+	ui.edge_pan_right.mouse_exited.connect(map.camera._on_edge_pan.bind([0, null]))
 
-	self.ui.edge_pan_top.mouse_entered.connect(self.map.camera._on_edge_pan.bind([null, 1]))
-	self.ui.edge_pan_top.mouse_exited.connect(self.map.camera._on_edge_pan.bind([null, 0]))
+	ui.edge_pan_top.mouse_entered.connect(map.camera._on_edge_pan.bind([null, 1]))
+	ui.edge_pan_top.mouse_exited.connect(map.camera._on_edge_pan.bind([null, 0]))
 
-	self.ui.edge_pan_bottom.mouse_entered.connect(self.map.camera._on_edge_pan.bind([null, -1]))
-	self.ui.edge_pan_bottom.mouse_exited.connect(self.map.camera._on_edge_pan.bind([null, 0]))
+	ui.edge_pan_bottom.mouse_entered.connect(map.camera._on_edge_pan.bind([null, -1]))
+	ui.edge_pan_bottom.mouse_exited.connect(map.camera._on_edge_pan.bind([null, 0]))
 
-	self.ui.story.picker_requested.connect(self._on_picker_requested)
-
-
-func _physics_process(_delta):
-	self.update_ui_position()
+	ui.story.picker_requested.connect(_on_picker_requested)
 
 
-func update_ui_position():
-	self.ui.update_position(self.map.tile_box_position.x, self.map.tile_box_position.y)
+func _physics_process(_delta: float) -> void:
+	update_ui_position()
 
 
-func _input(event):
+func update_ui_position() -> void:
+	ui.update_position(map.tile_box_position.x, map.tile_box_position.y)
+
+
+func _input(event: InputEvent) -> void:
 	if not get_window().has_focus():
 		return
 
-	if not self.ui.is_panel_open():
-		if self.picker_context == null:
+	if not ui.is_panel_open():
+		if picker_context.is_empty():
 			_input_tile_edit(event)
 		else:
 			_input_picker(event)
@@ -75,167 +77,170 @@ func _input(event):
 		_input_menu(event)
 
 
-func _input_tile_edit(event):
+func _input_tile_edit(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_accept"):
-		self.place_tile()
-		self.audio.play("menu_click")
+		place_tile()
+		audio.play("menu_click")
 
 	if event.is_action_pressed("mouse_click"):
-		self.mouse_click_position = event.position
+		mouse_click_position = event.position
 	if event.is_action_released("mouse_click"):
-		if self.mouse_click_position != null and event.position.distance_squared_to(self.mouse_click_position) < self.map.camera.MOUSE_MOVE_THRESHOLD:
-			self.audio.play("menu_click")
-			self.place_tile()
-		self.mouse_click_position = null
+		if mouse_click_position != Vector2(-1, -1) and event.position.distance_squared_to(mouse_click_position) < map.camera.MOUSE_MOVE_THRESHOLD:
+			audio.play("menu_click")
+			place_tile()
+		mouse_click_position = Vector2(-1, -1)
 
 	if event.is_action_pressed("editor_clear"):
-		self.clear_tile()
-		self.audio.play("menu_click")
+		clear_tile()
+		audio.play("menu_click")
 
 	if event.is_action_pressed("editor_next_alternative"):
-		self.next_alternative()
-		self.audio.play("menu_click")
+		next_alternative()
+		audio.play("menu_click")
 
 	if event.is_action_pressed("ui_left"):
-		self.switch_to_prev_tile()
-		self.audio.play("menu_click")
+		switch_to_prev_tile()
+		audio.play("menu_click")
 
 	if event.is_action_pressed("ui_right"):
-		self.switch_to_next_tile()
-		self.audio.play("menu_click")
+		switch_to_next_tile()
+		audio.play("menu_click")
 
 	if event.is_action_pressed("ui_up"):
-		self.switch_to_next_type()
-		self.audio.play("menu_click")
+		switch_to_next_type()
+		audio.play("menu_click")
 
 	if event.is_action_pressed("ui_down"):
-		self.switch_to_prev_type()
-		self.audio.play("menu_click")
+		switch_to_prev_type()
+		audio.play("menu_click")
 
 	if event.is_action_pressed("rotate_cw"):
-		self.rotate_cw()
-		self.refresh_tile()
-		self.audio.play("menu_click")
+		rotate_cw()
+		refresh_tile()
+		audio.play("menu_click")
 
 	if event.is_action_pressed("rotate_ccw"):
-		self.rotate_ccw()
-		self.refresh_tile()
-		self.audio.play("menu_click")
+		rotate_ccw()
+		refresh_tile()
+		audio.play("menu_click")
 
 	if event.is_action_pressed("editor_menu"):
-		self.toggle_radial_menu()
-		self.audio.play("menu_click")
+		toggle_radial_menu()
+		audio.play("menu_click")
 
 	if event.is_action_pressed("ui_cancel"):
 		if event is InputEventMouseButton:
-			self.mouse_click_position = event.position
+			mouse_click_position = event.position
 	if event.is_action_released("ui_cancel"):
-		if (self.mouse_click_position != null and event.position.distance_squared_to(self.mouse_click_position) < self.map.camera.MOUSE_MOVE_THRESHOLD) or not event is InputEventMouseButton:
-			self.audio.play("menu_click")
-			self.undo_action()
-		self.mouse_click_position = null
+		if (mouse_click_position != Vector2(-1, -1) and event.position.distance_squared_to(mouse_click_position) < map.camera.MOUSE_MOVE_THRESHOLD) or not event is InputEventMouseButton:
+			audio.play("menu_click")
+			undo_action()
+		mouse_click_position = Vector2(-1, -1)
 
 	if event.is_action_pressed("editor_ban_menu"):
-		self._open_ability_ban_menu()
-		self.audio.play("menu_click")
+		_open_ability_ban_menu()
+		audio.play("menu_click")
 
 	if event.is_action_pressed("editor_ai_pause"):
-		self.toggle_unit_ai_pause()
-		self.audio.play("menu_click")
+		toggle_unit_ai_pause()
+		audio.play("menu_click")
 
-func _input_picker(event):
+func _input_picker(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_accept"):
-		self._confirm_position_pick()
-		self.audio.play("menu_click")
+		_confirm_position_pick()
+		audio.play("menu_click")
 
 	if event.is_action_pressed("mouse_click"):
-		self.mouse_click_position = event.position
+		mouse_click_position = event.position
 	if event.is_action_released("mouse_click"):
-		if self.mouse_click_position != null and event.position.distance_squared_to(self.mouse_click_position) < self.map.camera.MOUSE_MOVE_THRESHOLD:
-			self.audio.play("menu_click")
-			self._confirm_position_pick()
-		self.mouse_click_position = null
+		if mouse_click_position != Vector2(-1, -1) and event.position.distance_squared_to(mouse_click_position) < map.camera.MOUSE_MOVE_THRESHOLD:
+			audio.play("menu_click")
+			_confirm_position_pick()
+		mouse_click_position = Vector2(-1, -1)
 
 	if event.is_action_pressed("ui_cancel"):
 		if event is InputEventMouseButton:
-			self.mouse_click_position = event.position
+			mouse_click_position = event.position
 	if event.is_action_released("ui_cancel"):
-		if (self.mouse_click_position != null and event.position.distance_squared_to(self.mouse_click_position) < self.map.camera.MOUSE_MOVE_THRESHOLD) or not event is InputEventMouseButton:
-			self.audio.play("menu_click")
+		if (mouse_click_position != Vector2(-1, -1) and event.position.distance_squared_to(mouse_click_position) < map.camera.MOUSE_MOVE_THRESHOLD) or not event is InputEventMouseButton:
+			audio.play("menu_click")
 			_cancel_position_pick()
-		self.mouse_click_position = null
+		mouse_click_position = Vector2(-1, -1)
 
 	if event.is_action_pressed("editor_menu"):
 		_cancel_position_pick()
-		self.audio.play("menu_click")
+		audio.play("menu_click")
 
-func _input_menu(event):
-	if self.ui.radial.is_visible() and not self.ui.is_popup_open():
+func _input_menu(event: InputEvent) -> void:
+	if ui.radial.is_visible() and not ui.is_popup_open():
 		if event.is_action_pressed("ui_cancel"):
-			self.toggle_radial_menu()
-			self.audio.play("menu_click")
+			toggle_radial_menu()
+			audio.play("menu_click")
 
 		if event.is_action_pressed("editor_menu"):
-			self.toggle_radial_menu()
-			self.audio.play("menu_click")
+			toggle_radial_menu()
+			audio.play("menu_click")
 
-	if self.ui.story.is_visible():
+	if ui.story.is_visible():
 		if event.is_action_pressed("ui_cancel"):
-			self.ui.story._on_back_button_pressed()
-			self.audio.play("menu_click")
+			ui.story._on_back_button_pressed()
+			audio.play("menu_click")
 
 		if event.is_action_pressed("editor_menu"):
-			self.ui.story._on_back_button_pressed()
-			self.audio.play("menu_click")
+			ui.story._on_back_button_pressed()
+			audio.play("menu_click")
 
-func autosave():
+
+func autosave() -> void:
 	_apply_map_settings()
-	self.map.loader.save_map_file(self.AUTOSAVE_FILE)
-	self.ui.load_minimap(self.AUTOSAVE_FILE)
+	map.loader.save_map_file(AUTOSAVE_FILE)
+	ui.load_minimap(AUTOSAVE_FILE)
 
 
-func place_tile():
-	var tile = self.map.model.get_tile(self.map.tile_box_position)
+func place_tile() -> void:
+	var tile: AbstractMapTile = map.model.get_tile(map.tile_box_position)
 	if tile == null:
 		return
 
-	self.write_action_history({
+	write_action_history({
 		"type" : "add",
-		"class" : self.selected_class,
-		"position" : self.map.tile_box_position,
-		"tile" : self.selected_tile,
-		"rotation" : self.tile_rotation,
+		"class" : selected_class,
+		"position" : map.tile_box_position,
+		"tile" : selected_tile,
+		"rotation" : tile_rotation,
 	})
-	self._place_tile(self.selected_class, self.map.tile_box_position, self.selected_tile, self.tile_rotation)
-	self.autosave()
-
-func _place_tile(tile_class, tile_position, tile_type, _tile_rotation):
-	if tile_class == self.map.builder.CLASS_GROUND:
-		self.map.builder.place_ground(tile_position, tile_type, _tile_rotation)
-	if tile_class == self.map.builder.CLASS_FRAME:
-		self.map.builder.place_frame(tile_position, tile_type, _tile_rotation)
-	if tile_class == self.map.builder.CLASS_DECORATION:
-		self.map.builder.place_decoration(tile_position, tile_type, _tile_rotation)
-	if tile_class == self.map.builder.CLASS_DAMAGE:
-		self.map.builder.place_damage(tile_position, tile_type, _tile_rotation)
-	if tile_class == self.map.builder.CLASS_TERRAIN:
-		self.map.builder.place_terrain(tile_position, tile_type, _tile_rotation)
-	if tile_class == self.map.builder.SUB_CLASS_CONSTRUCTION:
-		self.map.builder.place_terrain(tile_position, tile_type, _tile_rotation)
-	if tile_class == self.map.builder.CLASS_BUILDING:
-		self.map.builder.place_building(tile_position, tile_type, _tile_rotation)
-	if tile_class == self.map.builder.CLASS_UNIT or tile_class == self.map.builder.CLASS_HERO:
-		self.map.builder.place_unit(tile_position, tile_type, _tile_rotation)
+	_place_tile(selected_class, map.tile_box_position, selected_tile, tile_rotation)
+	autosave()
 
 
-func clear_tile():
-	self.map.builder.clear_tile_layer(self.map.tile_box_position)
-	self.autosave()
+func _place_tile(tile_class: String, tile_position: Vector2i, tile_type: String, _tile_rotation: int) -> void:
+	if tile_class == map.builder.CLASS_GROUND:
+		map.builder.place_ground(tile_position, tile_type, _tile_rotation)
+	if tile_class == map.builder.CLASS_FRAME:
+		map.builder.place_frame(tile_position, tile_type, _tile_rotation)
+	if tile_class == map.builder.CLASS_DECORATION:
+		map.builder.place_decoration(tile_position, tile_type, _tile_rotation)
+	if tile_class == map.builder.CLASS_DAMAGE:
+		map.builder.place_damage(tile_position, tile_type, _tile_rotation)
+	if tile_class == map.builder.CLASS_TERRAIN:
+		map.builder.place_terrain(tile_position, tile_type, _tile_rotation)
+	if tile_class == map.builder.SUB_CLASS_CONSTRUCTION:
+		map.builder.place_terrain(tile_position, tile_type, _tile_rotation)
+	if tile_class == map.builder.CLASS_BUILDING:
+		map.builder.place_building(tile_position, tile_type, _tile_rotation)
+	if tile_class == map.builder.CLASS_UNIT or tile_class == map.builder.CLASS_HERO:
+		map.builder.place_unit(tile_position, tile_type, _tile_rotation)
 
-func undo_action():
-	if self.actions_history.size() > 0:
-		var recent_action = self.actions_history.pop_back()
-		var tile = self.map.model.get_tile(recent_action["position"])
+
+func clear_tile() -> void:
+	map.builder.clear_tile_layer(map.tile_box_position)
+	autosave()
+
+
+func undo_action() -> void:
+	if actions_history.size() > 0:
+		var recent_action: Dictionary[String, Variant] = actions_history.pop_back()
+		var tile: AbstractMapTile = map.model.get_tile(recent_action["position"])
 
 		if recent_action["type"] == "add":
 			match recent_action["class"]:
@@ -259,275 +264,299 @@ func undo_action():
 					tile.unit.clear()
 		elif recent_action["type"] == "remove":
 			if recent_action["double"]:
-				self.undo_action()
-			self._place_tile(recent_action["class"], recent_action["position"], recent_action["tile"], recent_action["rotation"])
+				undo_action()
+			_place_tile(recent_action["class"], recent_action["position"], recent_action["tile"], recent_action["rotation"])
 			match recent_action["class"]:
 				"building":
-					self.map.builder.set_building_side(recent_action["position"], recent_action["side"])
+					map.builder.set_building_side(recent_action["position"], recent_action["side"])
 					tile.building.tile.restore_abilities_status(recent_action["modifiers"])
 				"unit":
-					self.map.builder.set_unit_side(recent_action["position"], recent_action["side"])
+					map.builder.set_unit_side(recent_action["position"], recent_action["side"])
 				"hero":
-					self.map.builder.set_unit_side(recent_action["position"], recent_action["side"])
+					map.builder.set_unit_side(recent_action["position"], recent_action["side"])
 		elif recent_action["type"] == "side":
 			match recent_action["class"]:
 				"building":
-					self.map.builder.set_building_side(recent_action["position"], recent_action["old_side"])
+					map.builder.set_building_side(recent_action["position"], recent_action["old_side"])
 				"unit":
-					self.map.builder.set_unit_side(recent_action["position"], recent_action["old_side"])
-		self.autosave()
-
-func refresh_tile():
-	self.select_tile(self.selected_tile, self.selected_class)
-
-func select_tile(tile_name, type):
-	self.selected_tile = tile_name
-	self.selected_class = type
-
-	var rotation_map = self.rotations.get_map(tile_name, type)
-	var type_map = self.rotations.get_type_map(self.selected_class)
-	var first_tile
-
-	self.rotations.store_state(type, tile_name)
-
-	self.ui.set_tile_prev(self.map.templates.get_template(rotation_map["prev"]), self.tile_rotation)
-	self.ui.set_tile_current(self.map.templates.get_template(tile_name), self.tile_rotation)
-	self.ui.set_tile_next(self.map.templates.get_template(rotation_map["next"]), self.tile_rotation)
-
-	first_tile = self.rotations.get_first_tile(type_map["prev"])
-	self.ui.set_type_prev(self.map.templates.get_template(first_tile), self.tile_rotation)
-	first_tile = self.rotations.get_first_tile(type_map["next"])
-	self.ui.set_type_next(self.map.templates.get_template(first_tile), self.tile_rotation)
+					map.builder.set_unit_side(recent_action["position"], recent_action["old_side"])
+		autosave()
 
 
-func switch_to_prev_tile():
-	var rotation_map = self.rotations.get_map(self.selected_tile, self.selected_class)
-	self.select_tile(rotation_map["prev"], self.selected_class)
-
-func switch_to_next_tile():
-	var rotation_map = self.rotations.get_map(self.selected_tile, self.selected_class)
-	self.select_tile(rotation_map["next"], self.selected_class)
+func refresh_tile() -> void:
+	select_tile(selected_tile, selected_class)
 
 
-func rotate_ccw():
-	self.tile_rotation += 90
-	if self.tile_rotation >= 360:
-		self.tile_rotation = 0
+func select_tile(tile_name: String, type: String) -> void:
+	selected_tile = tile_name
+	selected_class = type
 
-func rotate_cw():
-	self.tile_rotation -= 90
-	if self.tile_rotation < 0:
-		self.tile_rotation = 270
+	var rotation_map: Dictionary[String, String] = rotations.get_map(tile_name, type)
+	var type_map: Dictionary[String, String] = rotations.get_type_map(selected_class)
+	var first_tile: String
 
+	rotations.store_state(type, tile_name)
 
-func switch_to_prev_type():
-	var type_map = self.rotations.get_type_map(self.selected_class)
-	var first_tile = self.rotations.get_first_tile(type_map["prev"])
-	self.select_tile(first_tile, type_map["prev"])
+	ui.set_tile_prev(map.templates.get_template(rotation_map["prev"]), tile_rotation)
+	ui.set_tile_current(map.templates.get_template(tile_name), tile_rotation)
+	ui.set_tile_next(map.templates.get_template(rotation_map["next"]), tile_rotation)
 
-func switch_to_next_type():
-	var type_map = self.rotations.get_type_map(self.selected_class)
-	var first_tile = self.rotations.get_first_tile(type_map["next"])
-	self.select_tile(first_tile, type_map["next"])
+	first_tile = rotations.get_first_tile(type_map["prev"])
+	ui.set_type_prev(map.templates.get_template(first_tile), tile_rotation)
+	first_tile = rotations.get_first_tile(type_map["next"])
+	ui.set_type_next(map.templates.get_template(first_tile), tile_rotation)
 
 
-func toggle_radial_menu(context_object=null):
-	if self.radial_abilities.is_object_without_abilities(null, context_object, true):
+func switch_to_prev_tile() -> void:
+	var rotation_map: Dictionary[String, String] = rotations.get_map(selected_tile, selected_class)
+	select_tile(rotation_map["prev"], selected_class)
+
+
+func switch_to_next_tile() -> void:
+	var rotation_map: Dictionary[String, String] = rotations.get_map(selected_tile, selected_class)
+	select_tile(rotation_map["next"], selected_class)
+
+
+func rotate_ccw() -> void:
+	tile_rotation += 90
+	if tile_rotation >= 360:
+		tile_rotation = 0
+
+
+func rotate_cw() -> void:
+	tile_rotation -= 90
+	if tile_rotation < 0:
+		tile_rotation = 270
+
+
+func switch_to_prev_type() -> void:
+	var type_map: Dictionary[String, String] = rotations.get_type_map(selected_class)
+	var first_tile: String = rotations.get_first_tile(type_map["prev"])
+	select_tile(first_tile, type_map["prev"])
+
+
+func switch_to_next_type() -> void:
+	var type_map: Dictionary[String, String] = rotations.get_type_map(selected_class)
+	var first_tile: String = rotations.get_first_tile(type_map["next"])
+	select_tile(first_tile, type_map["next"])
+
+
+func toggle_radial_menu(context_object: Object = null) -> void:
+	if radial_abilities.is_object_without_abilities(null, context_object, true):
 		return
 
-	if not self.ui.is_radial_open():
-		self.setup_radial_menu(context_object)
+	if not ui.is_radial_open():
+		setup_radial_menu(context_object)
 	else:
-		self.map.camera.force_stick_reset()
+		map.camera.force_stick_reset()
 
-	self.ui.toggle_radial()
-	self.map.camera.paused = not self.map.camera.paused
-	self.map.tile_box.set_visible(not self.map.tile_box.is_visible())
+	ui.toggle_radial()
+	map.camera.paused = not map.camera.paused
+	map.tile_box.set_visible(not map.tile_box.is_visible())
 
-func setup_radial_menu(context_object=null):
-	self.ui.radial.clear_fields()
+
+func setup_radial_menu(context_object: Object = null) -> void:
+	ui.radial.clear_fields()
 	if context_object == null:
-		self.ui.radial.set_field(self.ui.icons.trash.instantiate(), "TR_WIPE_EDITOR", 0, self, "wipe_editor")
-		if self.current_map_name != "" and not self.map_list_service.is_reserved_name(current_map_name):
-			self.ui.radial.set_field(self.ui.icons.quicksave.instantiate(), "TR_QUICKSAVE", 1, self, "quicksave")
-		self.ui.radial.set_field(self.ui.icons.disk.instantiate(), "TR_SAVE_LOAD_MAP", 2, self, "open_picker")
-		self.ui.radial.set_field(self.ui.icons.tof.instantiate(), "TR_TOF1_IMPORT", 3, self, "open_tof_import")
-		self.ui.radial.set_field(self.ui.icons.quit.instantiate(), "TR_MAIN_MENU", 4, self.switcher, "main_menu")
-		self.ui.radial.set_field(self.ui.icons.cog.instantiate(), "TR_MAP_SETTINGS", 5, self, "open_story")
-		self.ui.radial.set_field(self.ui.icons.cross.instantiate(), "TR_CLOSE", 6, self, "toggle_radial_menu")
+		ui.radial.set_field(ui.icons.trash.instantiate(), "TR_WIPE_EDITOR", 0, self, "wipe_editor")
+		if current_map_name != "" and not map_list_service.is_reserved_name(current_map_name):
+			ui.radial.set_field(ui.icons.quicksave.instantiate(), "TR_QUICKSAVE", 1, self, "quicksave")
+		ui.radial.set_field(ui.icons.disk.instantiate(), "TR_SAVE_LOAD_MAP", 2, self, "open_picker")
+		ui.radial.set_field(ui.icons.tof.instantiate(), "TR_TOF1_IMPORT", 3, self, "open_tof_import")
+		ui.radial.set_field(ui.icons.quit.instantiate(), "TR_MAIN_MENU", 4, switcher, "main_menu")
+		ui.radial.set_field(ui.icons.cog.instantiate(), "TR_MAP_SETTINGS", 5, self, "open_story")
+		ui.radial.set_field(ui.icons.cross.instantiate(), "TR_CLOSE", 6, self, "toggle_radial_menu")
 	else:
-		self.radial_abilities.fill_radial_with_ability_bans(self, self.ui.radial, context_object)
+		radial_abilities.fill_radial_with_ability_bans(self, ui.radial, context_object)
 
-func handle_picker_output(args):
-	var map_name = args[0]
-	var context = args[1]
+
+func handle_picker_output(args: Array[String]) -> void:
+	var map_name: String = args[0]
+	var context: String = args[1]
 
 	if context == "save":
 		_apply_map_settings()
-		self.map.loader.save_map_file(map_name)
-		self.map_list_service.add_map_to_list(map_name)
-		self.ui.picker.minimap.remove_from_cache(map_name)
+		map.loader.save_map_file(map_name)
+		map_list_service.add_map_to_list(map_name)
+		ui.picker.minimap.remove_from_cache(map_name)
 	elif context == "load":
-		self.map.loader.load_map_file(map_name)
-		self.ui.load_minimap(map_name)
-		self.actions_history = []
+		map.loader.load_map_file(map_name)
+		ui.load_minimap(map_name)
+		actions_history = []
 		_load_map_settings()
 
-	self.close_picker()
-	self.set_map_name(map_name)
-	if self.map.model.metadata.has("name"):
-		self.set_map_name(self.map.model.metadata["name"])
+	close_picker()
+	set_map_name(map_name)
+	if map.model.metadata.has("name"):
+		set_map_name(map.model.metadata["name"])
 
 
-func quicksave():
-	if self.current_map_name != "":
+func quicksave() -> void:
+	if current_map_name != "":
 		_apply_map_settings()
-		self.map.loader.save_map_file(self.current_map_name)
-	self.toggle_radial_menu()
+		map.loader.save_map_file(current_map_name)
+	toggle_radial_menu()
 
-func _load_map_settings():
-	self.ui.story.ingest_map_data(self.map.model.metadata, self.map.model.scripts["triggers"], self.map.model.scripts["stories"])
 
-func _apply_map_settings():
-	self.map.model.metadata = self.ui.story.fill_metadata(self.map.model.metadata)
-	self.map.model.scripts["triggers"] = self.ui.story.compile_triggers()
-	self.map.model.scripts["stories"] = self.ui.story.compile_stories()
+func _load_map_settings() -> void:
+	ui.story.ingest_map_data(map.model.metadata, Dict.map_dict(map.model.scripts["triggers"]), Dict.map_array(map.model.scripts["stories"]))
 
-func set_map_name(map_name):
-	self.current_map_name = map_name
-	self.ui.set_map_name(map_name)
 
-func open_picker():
-	self.ui.hide_radial()
-	self.ui.show_picker()
+func _apply_map_settings() -> void:
+	map.model.metadata = ui.story.fill_metadata(map.model.metadata)
+	map.model.scripts["triggers"] = ui.story.compile_triggers()
+	map.model.scripts["stories"] = ui.story.compile_stories()
 
-	self.ui.picker.bind_cancel(self, "close_picker")
-	self.ui.picker.bind_success(self, "handle_picker_output")
-	self.ui.picker.set_name_mode()
-	self.ui.set_map_name(self.current_map_name, true)
 
-func close_picker():
-	self.ui.hide_picker()
-	self.map.camera.paused = false
-	self.map.tile_box.set_visible(true)
-	self.ui.show_tiles()
-	self.ui.show_position()
+func set_map_name(map_name: String) -> void:
+	current_map_name = map_name
+	ui.set_map_name(map_name)
 
-func open_tof_import():
-	self.ui.hide_radial()
-	self.ui.picker.set_browse_v1_mode()
-	self.ui.show_picker()
 
-	self.ui.picker.bind_cancel(self, "close_tof_import")
-	self.ui.picker.bind_success(self, "handle_tof_import")
+func open_picker() -> void:
+	ui.hide_radial()
+	ui.show_picker()
 
-func close_tof_import():
-	self.ui.hide_picker()
-	self.ui.picker.unlock_tab_bar()
-	self.ui.picker.list_mode = self.ui.picker.map_list_service.LIST_STOCK
-	self.ui.picker.current_page = 0
-	self.map.camera.paused = false
-	self.map.tile_box.set_visible(true)
-	self.online_service.set_api_version(2)
-	self.ui.show_tiles()
-	self.ui.show_position()
+	ui.picker.bind_cancel(self, "close_picker")
+	ui.picker.bind_success(self, "handle_picker_output")
+	ui.picker.set_name_mode()
+	ui.set_map_name(current_map_name, true)
 
-func handle_tof_import(args):
-	var code = args[0]
-	self.close_tof_import()
-	var result = await self.online_service.maps.download_map(code, 1)
+
+func close_picker() -> void:
+	ui.hide_picker()
+	map.camera.paused = false
+	map.tile_box.set_visible(true)
+	ui.show_tiles()
+	ui.show_position()
+
+func open_tof_import() -> void:
+	ui.hide_radial()
+	ui.picker.set_browse_v1_mode()
+	ui.show_picker()
+
+	ui.picker.bind_cancel(self, "close_tof_import")
+	ui.picker.bind_success(self, "handle_tof_import")
+
+func close_tof_import() -> void:
+	ui.hide_picker()
+	ui.picker.unlock_tab_bar()
+	ui.picker.list_mode = ui.picker.map_list_service.LIST_STOCK
+	ui.picker.current_page = 0
+	map.camera.paused = false
+	map.tile_box.set_visible(true)
+	online_service.set_api_version(2)
+	ui.show_tiles()
+	ui.show_position()
+
+func handle_tof_import(args: Array[String]) -> void:
+	var code: String = args[0]
+	close_tof_import()
+	var result: Dictionary[String, Variant] = await online_service.maps.download_map(code, 1)
 	if result['status'] == 'ok':
-		self.ui.set_map_name(result["data"]["data"]["name"])
-		self.map.loader.load_from_v1_data(result["data"])
-	self.autosave()
+		ui.set_map_name(result["data"]["data"]["name"])
+		map.loader.load_from_v1_data(result["data"])
+	autosave()
 
-func open_story():
-	self.ui.hide_radial()
-	self.ui.show_story()
 
-func close_story():
-	self.ui.hide_story()
-	self.map.camera.paused = false
-	self.map.tile_box.set_visible(true)
-	self.ui.show_tiles()
-	self.ui.show_position()
+func open_story() -> void:
+	ui.hide_radial()
+	ui.show_story()
 
-func wipe_editor():
-	self.toggle_radial_menu()
-	self.set_map_name("")
-	self.map.builder.wipe_map()
-	self.ui.wipe_minimap()
-	self.map.model.wipe_metadata()
-	self.map.model.wipe_scripts()
-	self.actions_history = []
 
-func next_alternative():
-	var tile = self.map.model.get_tile(self.map.tile_box_position)
-	var old_side
+func close_story() -> void:
+	ui.hide_story()
+	map.camera.paused = false
+	map.tile_box.set_visible(true)
+	ui.show_tiles()
+	ui.show_position()
+
+
+func wipe_editor() -> void:
+	toggle_radial_menu()
+	set_map_name("")
+	map.builder.wipe_map()
+	ui.wipe_minimap()
+	map.model.wipe_metadata()
+	map.model.wipe_scripts()
+	actions_history = []
+
+
+func next_alternative() -> void:
+	var tile: AbstractMapTile = map.model.get_tile(map.tile_box_position)
+	var old_side: String
 
 	if tile.building.is_present():
 		old_side = tile.building.tile.side
-		self.next_building_side(tile.building.tile)
-		self.write_action_history({
+		next_building_side(tile.building.tile)
+		write_action_history({
 			"type" : "side",
 			"class" : "building",
-			"position" : self.map.tile_box_position,
+			"position" : map.tile_box_position,
 			"old_side" : old_side,
 			"new_side" : tile.building.tile.side,
 		})
 
 	if tile.unit.is_present():
 		old_side = tile.unit.tile.side
-		self.next_unit_side(tile.unit.tile)
-		self.write_action_history({
+		next_unit_side(tile.unit.tile)
+		write_action_history({
 			"type" : "side",
 			"class" : "unit",
-			"position" : self.map.tile_box_position,
+			"position" : map.tile_box_position,
 			"old_side" : old_side,
 			"new_side" : tile.unit.tile.side,
 		})
 
 	if tile.terrain.is_present() and tile.terrain.tile.is_damageable():
-		self.next_damage_stage(tile)
+		next_damage_stage(tile)
 	elif tile.terrain.is_present() and tile.terrain.tile.is_restoreable():
-		self.restore_damage_stage(tile)
+		restore_damage_stage(tile)
 
-	self.autosave()
+	autosave()
 
-func next_building_side(building_object):
-	var side_map = self.rotations.get_player_map(building_object.side)
-	self.map.builder.set_building_side(self.map.tile_box_position, side_map["next"])
 
-func next_unit_side(unit_object):
-	var side_map = self.rotations.get_player_map(unit_object.side)
+func next_building_side(building_object: BaseBuilding) -> void:
+	var side_map: Dictionary[String, String] = rotations.get_player_map(building_object.side)
+	map.builder.set_building_side(map.tile_box_position, side_map["next"])
+
+
+func next_unit_side(unit_object: BaseUnit) -> void:
+	var side_map: Dictionary[String, String] = rotations.get_player_map(unit_object.side)
 
 	#if side_map["next"] == "neutral":
-	#    side_map = self.rotations.get_player_map(side_map["next"])
+	#    side_map = rotations.get_player_map(side_map["next"])
 
-	self.map.builder.set_unit_side(self.map.tile_box_position, side_map["next"])
+	map.builder.set_unit_side(map.tile_box_position, side_map["next"])
 
-func next_damage_stage(tile):
-	self.replace_terrain(tile, tile.terrain.tile.next_damage_stage_template)
 
-func restore_damage_stage(tile):
-	self.replace_terrain(tile, tile.terrain.tile.base_stage_template)
+func next_damage_stage(tile: AbstractMapTile) -> void:
+	replace_terrain(tile, tile.terrain.tile.next_damage_stage_template)
 
-func replace_terrain(tile, template_name):
-	var t_rotation = tile.terrain.tile.get_rotation_degrees()
+
+func restore_damage_stage(tile: AbstractMapTile) -> void:
+	replace_terrain(tile, tile.terrain.tile.base_stage_template)
+
+
+func replace_terrain(tile: AbstractMapTile, template_name: String)-> void:
+	var t_rotation: Vector3 = tile.terrain.tile.get_rotation_degrees()
 
 	tile.terrain.clear()
-	self.map.builder.place_terrain(tile.position, template_name, t_rotation.y)
+	map.builder.place_terrain(tile.position, template_name, int(t_rotation.y))
 
-func notify_about_removal(action_details):
-	self.write_action_history(action_details)
 
-func _open_ability_ban_menu():
-	var tile = self.map.model.get_tile(self.map.tile_box_position)
+func notify_about_removal(action_details: Dictionary[String, Variant]) -> void:
+	write_action_history(action_details)
+
+
+func _open_ability_ban_menu() -> void:
+	var tile: AbstractMapTile = map.model.get_tile(map.tile_box_position)
 	if tile.building.is_present():
-		self.toggle_radial_menu(tile.building.tile)
+		toggle_radial_menu(tile.building.tile)
 
-func toggle_unit_ai_pause():
-	var tile = self.map.model.get_tile(self.map.tile_box_position)
+
+func toggle_unit_ai_pause() -> void:
+	var tile: AbstractMapTile = map.model.get_tile(map.tile_box_position)
 	if tile.unit.is_present():
 		tile.unit.tile.ai_paused = not tile.unit.tile.ai_paused
 
@@ -536,37 +565,39 @@ func toggle_unit_ai_pause():
 		else:
 			tile.unit.tile.restore_highlight()
 
-func write_action_history(action_details):
-	self.actions_history.append(action_details)
+
+func write_action_history(action_details: Dictionary[String, Variant]) -> void:
+	actions_history.append(action_details)
 
 
-func _on_picker_requested(context):
-	self.picker_context = context
+func _on_picker_requested(context: Dictionary[String, Variant]) -> void:
+	picker_context = context
 
 	if context.has("position") and context["position"] is Array:
-		self.map.snap_camera_to_position(Vector2(context["position"][0], context["position"][1]))
+		map.snap_camera_to_position(Vector2(context["position"][0], context["position"][1]))
 
-	self.ui.hide_story()
-	self.map.camera.paused = false
-	self.map.tile_box.set_visible(true)
-	self.ui.show_minimap()
-	self.ui.show_position()
+	ui.hide_story()
+	map.camera.paused = false
+	map.tile_box.set_visible(true)
+	ui.show_minimap()
+	ui.show_position()
 
-func _confirm_position_pick():
-	self.ui.story._handle_picker_response(self.map.tile_box_position, self.picker_context)
-	self.picker_context = null
 
-	self.ui.show_story()
-	self.map.camera.paused = true
-	self.map.tile_box.set_visible(false)
-	self.ui.hide_minimap()
-	self.ui.hide_position()
+func _confirm_position_pick() -> void:
+	ui.story._handle_picker_response(map.tile_box_position, picker_context)
+	picker_context = {}
+
+	ui.show_story()
+	map.camera.paused = true
+	map.tile_box.set_visible(false)
+	ui.hide_minimap()
+	ui.hide_position()
 
 func _cancel_position_pick():
-	self.picker_context = null
+	picker_context = {}
 
-	self.ui.show_story()
-	self.map.camera.paused = true
-	self.map.tile_box.set_visible(false)
-	self.ui.hide_minimap()
-	self.ui.hide_position()
+	ui.show_story()
+	map.camera.paused = true
+	map.tile_box.set_visible(false)
+	ui.hide_minimap()
+	ui.hide_position()

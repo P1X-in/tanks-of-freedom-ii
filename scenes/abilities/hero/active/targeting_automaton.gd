@@ -2,14 +2,14 @@ class_name TargetingAutomatonHeroAbility
 extends ActiveHeroUnitAbility
 
 
-func _execute(board, position):
-	var source_tile = board.selected_tile
-	var unit
+func _execute(board: GameBoard, position: Vector2i) -> void:
+	var source_tile: AbstractMapTile = board.selected_tile
+	var unit: BaseUnit
 
 	if source_tile == null:
 		source_tile = board.map.model.get_tile(position)
 
-	for neighbour in source_tile.neighbours.values():
+	for neighbour: AbstractMapTile in source_tile.neighbours.values():
 		if neighbour.has_friendly_unit(self.source.side):
 			unit = neighbour.unit.tile
 			if unit.unit_class in ["tank", "mobile_infantry"]:

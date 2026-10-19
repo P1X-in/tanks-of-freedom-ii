@@ -1,4 +1,6 @@
-extends "res://scenes/abilities/hero/passive/passive.gd"
+class_name IntimidateAbility
+extends PassiveHeroAbility
 
-func can_intimidate_crew():
-    return true
+
+func can_intimidate_crew() -> bool:
+	return true

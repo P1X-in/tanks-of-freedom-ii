@@ -1,3 +1,4 @@
+class_name SceneManager
 extends Node
 
 @onready var mouse_layer = $"/root/MouseLayer"

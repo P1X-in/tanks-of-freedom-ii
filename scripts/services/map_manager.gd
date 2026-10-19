@@ -167,17 +167,17 @@ func map_exists(map_name: String) -> bool:
 	return filesystem.file_exists(filepath)
 
 
-func get_map_data(map_name: String) -> Dictionary:
+func get_map_data(map_name: String) -> Dictionary[String, Variant]:
 	var filepath: String = get_map_path(map_name)
 	return filesystem.read_json_from_file(filepath)
 
 
-func save_map_to_file(filename: String, content: Dictionary) -> void:
+func save_map_to_file(filename: String, content: Dictionary[String, Variant]) -> void:
 	var filepath: String = _get_user_map_path(filename)
 	filesystem.write_data_as_json_to_file(filepath, content)
 
 
-func save_online_to_file(code: String, content: Dictionary) -> void:
+func save_online_to_file(code: String, content: Dictionary[String, Variant]) -> void:
 	var filepath: String = _get_online_map_path(code)
 	filesystem.write_data_as_json_to_file(filepath, content)
 
@@ -201,7 +201,7 @@ func _get_online_map_path(map_code: String) -> String:
 	return MAP_PATH + map_code + ONLINE_MAP_EXTENSION
 
 
-func get_map_details(map_key: String) -> Dictionary:
+func get_map_details(map_key: String) -> Dictionary[String, Variant]:
 	if _is_bundled(map_key):
 		return skirmish[map_key]
 	if _is_special(map_key):

@@ -1,3 +1,4 @@
+class_name MapPicker
 extends Node2D
 
 const MODE_NAME = "name"

@@ -1,3 +1,4 @@
+class_name OnlineService
 extends Node
 
 var THUMBNAIL_LOCATION: String = "api.tof.p1x.in"

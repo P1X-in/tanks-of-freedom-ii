@@ -20,7 +20,7 @@ func dir_exists(dirpath: String) -> bool:
 	return self._dir_exists_os(dirpath) or self._dir_exists_project(dirpath)
 
 
-func read_json_from_file(filepath: String) -> Dictionary:
+func read_json_from_file(filepath: String) -> Dictionary[String, Variant]:
 	if not FileAccess.file_exists(filepath):
 		return {}
 
@@ -32,7 +32,10 @@ func read_json_from_file(filepath: String) -> Dictionary:
 	var json_content: Dictionary = test_json_conv.get_data()
 
 	if json_content != null:
-		return json_content
+		var output: Dictionary[String, Variant] = {}
+		for key: String in json_content:
+			output[key] = json_content[key]
+		return output
 
 	return {}
 

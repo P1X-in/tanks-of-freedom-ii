@@ -1,3 +1,4 @@
+class_name TriggerListElement
 extends Control
 
 signal edit_requested(trigger_name)

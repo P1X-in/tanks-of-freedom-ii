@@ -1,3 +1,5 @@
+class_name LegacyMapImporter
+
 const TERRAIN_PLAIN = 0
 const TERRAIN_FOREST = 1
 const TERRAIN_MOUNTAINS = 2
