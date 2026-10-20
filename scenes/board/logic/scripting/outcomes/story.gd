@@ -1,18 +1,22 @@
-extends "res://scenes/board/logic/scripting/outcomes/base_outcome.gd"
+class_name StoryOutcome
+extends BaseStoryOutcome
 
-var steps = []
 
-func _execute(metadata):
-	self.board.map.camera.script_operated = true
-	for step in steps:
-		while self.board.ui.is_panel_open():
-			await self.board.get_tree().create_timer(0.1).timeout
+var steps: Array[BaseStoryOutcome] = []
+
+
+func _execute(metadata: Dictionary[String, Variant]) -> void:
+	board.map.camera.script_operated = true
+	for step: BaseStoryOutcome in steps:
+		while board.ui.is_panel_open():
+			await board.get_tree().create_timer(0.1).timeout
 		step.execute(metadata)
 
 		if step.delay > 0:
-			await self.board.get_tree().create_timer(step.delay).timeout
+			await board.get_tree().create_timer(step.delay).timeout
 
-	self.board.map.camera.script_operated = false
+	board.map.camera.script_operated = false
 
-func add_step(step):
-	self.steps.append(step)
+
+func add_step(step: BaseStoryOutcome) -> void:
+	steps.append(step)

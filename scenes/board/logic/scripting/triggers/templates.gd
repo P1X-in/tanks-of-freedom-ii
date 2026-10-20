@@ -1,5 +1,7 @@
+class_name TriggerTempaltes
 
-var templates = {
+
+var templates: Dictionary[String, Resource] = {
 	'building_lost' : preload("res://scenes/board/logic/scripting/triggers/building_lost.gd"),
 	'turn' : preload("res://scenes/board/logic/scripting/triggers/turn.gd"),
 	'move' : preload("res://scenes/board/logic/scripting/triggers/move.gd"),
@@ -12,5 +14,6 @@ var templates = {
 	'ability' : preload("res://scenes/board/logic/scripting/triggers/ability.gd"),
 }
 
-func get_trigger(name):
+
+func get_trigger(name: String) -> BaseScriptingTrigger:
 	return self.templates[name].new()
