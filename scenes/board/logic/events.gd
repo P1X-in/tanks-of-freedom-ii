@@ -22,7 +22,7 @@ func get_new_event(type: String) -> BaseAILogicEvent:
 	return new_event
 
 
-func register_observer(event_type: String, observer_object: BaseAILogicEventObserver, observer_method: String) -> void:
+func register_observer(event_type: String, observer_object: Object, observer_method: String) -> void:
 	if not observers.has(event_type):
 		observers[event_type] = []
 
@@ -34,7 +34,7 @@ func register_observer(event_type: String, observer_object: BaseAILogicEventObse
 
 func emit_event(event_object: BaseAILogicEvent) -> void:
 	if observers.has(event_object.type):
-		for observer: BaseAILogicEventObserver in observers[event_object.type]:
+		for observer: Object in observers[event_object.type]:
 			if observer['observer_object'].suspended:
 				continue
 			observer['observer_object'].call(observer['observer_method'], event_object)

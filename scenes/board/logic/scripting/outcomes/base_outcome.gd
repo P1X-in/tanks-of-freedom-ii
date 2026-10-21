@@ -2,7 +2,7 @@ class_name BaseStoryOutcome
 
 
 var board: GameBoard
-var delay: int = 0
+var delay: float = 0
 
 
 func execute(metadata: Dictionary[String, Variant] = {}) -> void:

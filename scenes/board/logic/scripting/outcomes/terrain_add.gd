@@ -1,50 +1,54 @@
+class_name TerrainAddOutcome
 extends BaseStoryOutcome
 
-var where
-var template_name = null
-var type
-var side
-var smoke = false
-var rotation = 0
 
-func _execute(_metadata):
-	var tile = self.board.map.model.get_tile(self.where)
+var where: Vector2i
+var template_name: String = ""
+var type: String
+var side: String
+var smoke: bool = false
+var rotation: int = 0
 
-	if self.type == "decoration":
+
+func _execute(_metadata: Dictionary[String, Variant]) -> void:
+	var tile: AbstractMapTile = board.map.model.get_tile(where)
+
+	if type == "decoration":
 		tile.decoration.clear()
-		self.board.map.builder.place_decoration(self.where, self.template_name, self.rotation)
-	if self.type == "damage":
+		board.map.builder.place_decoration(where, template_name, rotation)
+	if type == "damage":
 		tile.damage.clear()
-		self.board.map.builder.place_damage(self.where, self.template_name, self.rotation)
-	elif self.type == "frame":
+		board.map.builder.place_damage(where, template_name, rotation)
+	elif type == "frame":
 		tile.frame.clear()
-		self.board.map.builder.place_frame(self.where, self.template_name, self.rotation)
-	elif self.type == "terrain":
+		board.map.builder.place_frame(where, template_name, rotation)
+	elif type == "terrain":
 		tile.terrain.clear()
-		self.board.map.builder.place_terrain(self.where, self.template_name, self.rotation)
-	elif self.type == "ground":
+		board.map.builder.place_terrain(where, template_name, rotation)
+	elif type == "ground":
 		tile.ground.clear()
-		self.board.map.builder.place_ground(self.where, self.template_name, self.rotation)
-	elif self.type == "building":
+		board.map.builder.place_ground(where, template_name, rotation)
+	elif type == "building":
 		tile.building.clear()
-		self.board.map.builder.place_building(self.where, self.template_name, self.rotation, self.side)
-		tile.building.tile.team = self.board.state.get_player_team(self.side)
+		board.map.builder.place_building(where, template_name, rotation, side)
+		tile.building.tile.team = board.state.get_player_team(side)
 
 	tile.apply_invisibility()
 
-	if self.smoke:
-		self.board.smoke_a_tile(tile)
+	if smoke:
+		board.smoke_a_tile(tile)
 	tile.is_state_modified = true
 
-	self.board.audio.play("menu_click")
+	board.audio.play("menu_click")
 
-func _ingest_details(details):
-	self.where = Vector2i(details['where'][0], details['where'][1])
-	self.template_name = details['template']
-	self.type = details['type']
+
+func _ingest_details(details: Dictionary[String, Variant]) -> void:
+	where = Vector2i(details['where'][0], details['where'][1])
+	template_name = details['template']
+	type = details['type']
 	if details.has('rotation'):
-		self.rotation = details['rotation']
+		rotation = details['rotation']
 	if details.has('side'):
-		self.side = details['side']
+		side = details['side']
 	if details.has('smoke'):
-		self.smoke = details['smoke']
+		smoke = details['smoke']

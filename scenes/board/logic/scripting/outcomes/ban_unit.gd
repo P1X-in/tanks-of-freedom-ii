@@ -1,17 +1,21 @@
+class_name BanOutcome
 extends BaseStoryOutcome
 
-var ability_id
-var where
-var ban
 
-func _execute(_metadata):
-    var tile = self.board.map.model.get_tile2(self.where[0], self.where[1])
+var ability_id: int
+var where: Array[int]
+var ban: bool
 
-    for ability in tile.building.tile.abilities:
-        if ability.index == self.ability_id:
-            ability.disabled = self.ban
 
-func _ingest_details(details):
-    self.ability_id = details['ability_id']
-    self.where = details['where']
-    self.ban = details['ban']
+func _execute(_metadata: Dictionary[String, Variant]) -> void:
+	var tile: AbstractMapTile = board.map.model.get_tile2(where[0], where[1])
+
+	for ability: UnitAbility in tile.building.tile.abilities:
+		if ability.index == ability_id:
+			ability.disabled = ban
+
+
+func _ingest_details(details: Dictionary[String, Variant]) -> void:
+	ability_id = details['ability_id']
+	where = details['where']
+	ban = details['ban']

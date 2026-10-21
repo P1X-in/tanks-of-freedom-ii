@@ -113,8 +113,8 @@ func move_camera_to_position(destination):
 
 	self.camera.move_camera_to_position(Vector2(destination) * self.TILE_SIZE + Vector2(0.5, 0.5) * self.TILE_SIZE)
 
-func move_camera_to_position_if_far_away(destination, tolerance=5, zoom=null):
-	if zoom != null:
+func move_camera_to_position_if_far_away(destination, tolerance=5, zoom=-1.0):
+	if zoom != -1.0:
 		self.camera.set_camera_zoom(zoom)
 
 	if destination == null:
@@ -123,7 +123,7 @@ func move_camera_to_position_if_far_away(destination, tolerance=5, zoom=null):
 	self.camera.snap_tile_box_to_camera = true
 	self.update_tile_box_position_from_camera()
 	var adj_tol = tolerance * self.camera.get_zoom_fraction()
-	if self.tile_box_position.distance_squared_to(destination) > (adj_tol * adj_tol) or zoom != null:
+	if self.tile_box_position.distance_squared_to(destination) > (adj_tol * adj_tol) or zoom != -1.0:
 		self.move_camera_to_position(destination)
 
 	return true

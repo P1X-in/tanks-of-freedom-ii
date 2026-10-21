@@ -1,31 +1,35 @@
+class_name EliminatePlayerOutcome
 extends BaseStoryOutcome
 
-var winner = null
-var side = null
-var force_kill = false
 
-func _execute(metadata):
-    if side != null:
-        self.board.state.eliminate_player(self.side)
-        return
+var winner: String = ""
+var side: String = ""
+var force_kill: bool = false
 
-    var bunkers = self.board.map.model.get_player_bunkers(metadata['old_side'])
 
-    if bunkers.size() > 0 and not self.force_kill:
-        return
+func _execute(metadata: Dictionary[String, Variant]) -> void:
+	if side != "":
+		board.state.eliminate_player(side)
+		return
 
-    self.board.state.eliminate_player(metadata['old_side'])
+	var bunkers: Array[HQBuilding] = board.map.model.get_player_bunkers(metadata['old_side'])
 
-    if self.board.state.count_alive_players() == 1 or self.board.state.count_alive_teams() == 1:
-        if self.winner == null:
-            self.winner = metadata['new_side']
+	if bunkers.size() > 0 and not force_kill:
+		return
 
-        self.board.end_game(self.winner)
+	board.state.eliminate_player(metadata['old_side'])
 
-func _ingest_details(details):
-    if details.has('winner'):
-        self.winner = details['winner']
-    if details.has('side'):
-        self.side = details['side']
-    if details.has('force'):
-        self.force_kill = details['force']
+	if board.state.count_alive_players() == 1 or board.state.count_alive_teams() == 1:
+		if winner == null:
+			winner = metadata['new_side']
+
+		board.end_game(winner)
+
+
+func _ingest_details(details: Dictionary[String, Variant]) -> void:
+	if details.has('winner'):
+		winner = details['winner']
+	if details.has('side'):
+		side = details['side']
+	if details.has('force'):
+		force_kill = details['force']

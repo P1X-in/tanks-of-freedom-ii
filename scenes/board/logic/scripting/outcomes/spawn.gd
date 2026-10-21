@@ -1,39 +1,43 @@
+class_name SpawnOutcome
 extends BaseStoryOutcome
 
-var where
-var template_name = null
-var side
-var rotation = 0
-var hp = 0
-var sound = true
-var promote = false
 
-func _execute(_metadata):
-	var tile = self.board.map.model.get_tile(self.where)
+var where: Vector2i
+var template_name: String = ""
+var side: String
+var rotation: int = 0
+var hp: int = 0
+var sound: bool = true
+var promote: bool = false
+
+
+func _execute(_metadata: Dictionary[String, Variant]) -> void:
+	var tile: AbstractMapTile = board.map.model.get_tile(where)
 	tile.unit.clear()
 
-	var new_unit = self.board.map.builder.force_place_unit(self.where, self.template_name, self.rotation, self.side)
-	new_unit.team = self.board.state.get_player_team(self.side)
+	var new_unit: BaseUnit = board.map.builder.force_place_unit(where, template_name, rotation, side)
+	new_unit.team = board.state.get_player_team(side)
 	new_unit.replenish_moves()
 
-	if self.hp > 0:
-		new_unit.set_hp(self.hp)
+	if hp > 0:
+		new_unit.set_hp(hp)
 
-	if self.sound:
+	if sound:
 		new_unit.sfx_effect("spawn")
 
-	if self.promote:
+	if promote:
 		new_unit.level_up()
 
-func _ingest_details(details):
-	self.where = Vector2i(details['where'][0], details['where'][1])
-	self.template_name = details['template']
-	self.side = details['side']
+
+func _ingest_details(details: Dictionary[String, Variant]) -> void:
+	where = Vector2i(details['where'][0], details['where'][1])
+	template_name = details['template']
+	side = details['side']
 	if details.has('rotation'):
-		self.rotation = details['rotation']
+		rotation = details['rotation']
 	if details.has('hp'):
-		self.hp = details['hp']
+		hp = details['hp']
 	if details.has('sound'):
-		self.sound = details['sound']
+		sound = details['sound']
 	if details.has('promote'):
-		self.promote = details['promote']
+		promote = details['promote']

@@ -1,17 +1,21 @@
+class_name HeroAbilityOutcome
 extends BaseStoryOutcome
 
-var side
-var suspended
 
-func _execute(_metadata):
-    var heroes = self.board.state.get_heroes_for_side(self.side)
+var side: String
+var suspended: bool
 
-    for hero in heroes:
-        if self.suspended:
-            hero.disable_abilities()
-        else:
-            hero.enable_abilities()
 
-func _ingest_details(details):
-    self.side = details['side']
-    self.suspended = details['suspended']
+func _execute(_metadata: Dictionary[String, Variant]) -> void:
+	var heroes: Array[HeroUnit] = board.state.get_heroes_for_side(side)
+
+	for hero: HeroUnit in heroes:
+		if suspended:
+			hero.disable_abilities()
+		else:
+			hero.enable_abilities()
+
+
+func _ingest_details(details: Dictionary[String, Variant]) -> void:
+	side = details['side']
+	suspended = details['suspended']

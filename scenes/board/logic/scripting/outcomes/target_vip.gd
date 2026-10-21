@@ -1,11 +1,15 @@
+class_name TargetVipOutcome
 extends BaseStoryOutcome
 
-var trigger_id
-var vip
 
-func _execute(_metadata):
-    self.board.scripting.triggers[self.trigger_id].set_vip(self.vip[0], self.vip[1]) 
+var trigger_id: String
+var vip: Array[int]
 
-func _ingest_details(details):
-    self.trigger_id = details['trigger_id']
-    self.vip = details['vip']
+
+func _execute(_metadata: Dictionary[String, Variant]) -> void:
+	board.scripting.triggers[trigger_id].set_vip(vip[0], vip[1])
+
+
+func _ingest_details(details: Dictionary[String, Variant]) -> void:
+	trigger_id = details['trigger_id']
+	vip = details['vip']
