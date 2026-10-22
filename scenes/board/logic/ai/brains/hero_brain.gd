@@ -1,4 +1,6 @@
-extends "res://scenes/board/logic/ai/brains/abstract_unit_brain.gd"
+class_name HeroBrain
+extends AbstractAIUnitBrain
 
-func _init():
-    self.counter_death_penalty = 100
+
+func _init() -> void:
+    counter_death_penalty = 100

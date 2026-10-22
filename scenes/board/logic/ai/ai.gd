@@ -1,80 +1,83 @@
-
-var board
-var collector
-
-var _ai_paused = false
-var _ai_abort = false
-
-const FAILSAFE = 4
-var _failsafe_counter = 0
-var _last_action_signature = null
-
-var _reserved_ap = 0
+class_name AIManager
 
 
-func _init(board_object):
-	self.board = board_object
-	self.collector = preload("res://scenes/board/logic/ai/collector.gd").new(board_object)
+var board: GameBoard
+var collector: AIActionsCollector
+
+var _ai_paused: bool = false
+var _ai_abort: bool = false
+
+const FAILSAFE: int = 4
+var _failsafe_counter: int = 0
+var _last_action_signature: String = ""
+
+var _reserved_ap: int = 0
 
 
-func run():
-	self._failsafe_counter = 0
-	self._reserved_ap = 0
-	self.call_deferred("_ai_tick")
+func _init(board_object: GameBoard) -> void:
+	board = board_object
+	collector = AIActionsCollector.new(board_object)
 
 
-func reserve_ap(amount):
-	self._reserved_ap += amount
+func run() -> void:
+	_failsafe_counter = 0
+	_reserved_ap = 0
+	call_deferred("_ai_tick")
 
 
-func _finish_run():
-	self.board.end_turn()
+func reserve_ap(amount: int) -> void:
+	_reserved_ap += amount
 
 
-func _ai_tick():
-	if self._ai_abort:
+func _finish_run() -> void:
+	board.end_turn()
+
+
+func _ai_tick() -> void:
+	if _ai_abort:
 		return
 
-	while self._ai_paused or self.board.map.camera.camera_in_transit or self.board.map.camera.script_operated:
-		var timer = self.board.get_tree().create_timer(0.1)
+	while _ai_paused or board.map.camera.camera_in_transit or board.map.camera.script_operated:
+		var timer: SceneTreeTimer = board.get_tree().create_timer(0.1)
 		timer.connect("timeout", Callable(self, "_ai_tick"))
 		return
 
-	if self._ai_abort:
+	if _ai_abort:
 		return
 
-	var selected_action = await self.collector.select_best_action()
+	var selected_action: AbstractAIAction = await collector.select_best_action()
 
-	await self.board.get_tree().create_timer(0.1).timeout
+	await board.get_tree().create_timer(0.1).timeout
 
-	if selected_action != null and self._failsafe_counter < self.FAILSAFE:
-		if selected_action.target != null and self.board.map.move_camera_to_position_if_far_away(selected_action.target.position):
-			await self.board.get_tree().create_timer(1).timeout
-			if self._ai_abort:
+	if selected_action != null and _failsafe_counter < FAILSAFE:
+		if selected_action.target != null and board.map.move_camera_to_position_if_far_away(selected_action.target.position):
+			await board.get_tree().create_timer(1).timeout
+			if _ai_abort:
 				return
-			if self._ai_paused:
-				self.call_deferred("_ai_tick")
+			if _ai_paused:
+				call_deferred("_ai_tick")
 				return
 
-		if self._failsafe_counter > 0:
-			self.board.map.camera.camera_in_transit = false
-		await selected_action.perform(self.board)
+		if _failsafe_counter > 0:
+			board.map.camera.camera_in_transit = false
+		@warning_ignore("redundant_await")
+		await selected_action.perform(board)
 
-		if str(selected_action) == self._last_action_signature:
-			self._failsafe_counter += 1
+		if str(selected_action) == _last_action_signature:
+			_failsafe_counter += 1
 		else:
-			self._failsafe_counter = 0
-		self._last_action_signature = str(selected_action)
+			_failsafe_counter = 0
+		_last_action_signature = str(selected_action)
 
-		self.call_deferred("_ai_tick")
+		call_deferred("_ai_tick")
 	else:
-		if self._failsafe_counter >= self.FAILSAFE:
+		if _failsafe_counter >= FAILSAFE:
 			print("AI failsafe")
 			print(selected_action)
 
-		if not self._ai_abort:
-			self.call_deferred("_finish_run")
+		if not _ai_abort:
+			call_deferred("_finish_run")
 
 
-func abort():
-	self._ai_abort = true
+func abort() -> void:
+	_ai_abort = true

@@ -1,28 +1,33 @@
-extends "res://scenes/board/logic/ai/actions/abstract_action.gd"
+class_name AttackAction
+extends AbstractAIAction
 
-var unit
-var interaction
-var path_length
 
-func _init(unit_tile, interaction_tile, target_tile, path_length_val):
-    self.unit = unit_tile
-    self.interaction = interaction_tile
-    self.target = target_tile
-    self.path_length = path_length_val
+var unit: AbstractMapTile
+var interaction: AbstractMapTile
+var path_length: int
 
-func perform(board):
-    board.select_tile(self.unit.position)
-    if self.interaction != null:
-        board.select_tile(self.interaction.position)
-        board.unselect_tile()
-        await board.get_tree().create_timer(self.path_length * 0.1).timeout
-        board.select_tile(self.interaction.position)
-    board.select_tile(self.target.position)
-    board.unselect_tile()
-    await board.get_tree().create_timer(0.5).timeout
 
-func _to_string():
-    var message = str(self.unit.position) + " attacks " + str(self.target.position)
-    if self.interaction != null:
-        message += " from " + str(self.interaction.position)
-    return message
+func _init(unit_tile: AbstractMapTile, interaction_tile: AbstractMapTile, target_tile: AbstractMapTile, path_length_val: int) -> void:
+	unit = unit_tile
+	interaction = interaction_tile
+	target = target_tile
+	path_length = path_length_val
+
+
+func perform(board: GameBoard) -> void:
+	board.select_tile(unit.position)
+	if interaction != null:
+		board.select_tile(interaction.position)
+		board.unselect_tile()
+		await board.get_tree().create_timer(path_length * 0.1).timeout
+		board.select_tile(interaction.position)
+	board.select_tile(target.position)
+	board.unselect_tile()
+	await board.get_tree().create_timer(0.5).timeout
+
+
+func _to_string() -> String:
+	var message: String = str(unit.position) + " attacks " + str(target.position)
+	if interaction != null:
+		message += " from " + str(interaction.position)
+	return message
