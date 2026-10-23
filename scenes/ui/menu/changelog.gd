@@ -1,3 +1,4 @@
+class_name ChangelogView
 extends Control
 
 @onready var audio = $"/root/SimpleAudioLibrary"

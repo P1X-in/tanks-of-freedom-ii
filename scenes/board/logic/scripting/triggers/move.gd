@@ -34,7 +34,7 @@ func _observe(event: BaseAILogicEvent) -> void:
 
 func execute_outcome(event: BaseAILogicEvent) -> void:
 	super.execute_outcome(event)
-	board.set_last_unit_move(null)
+	board.set_last_unit_move({})
 
 
 func _get_outcome_metadata(event: BaseAILogicEvent) -> Dictionary[String, Variant]:

@@ -211,6 +211,7 @@ text = "Heavy Weapon"
 vertical_alignment = 1
 
 [node name="description" type="Label" parent="background/abilities/ab1" unique_id=1267460717]
+custom_minimum_size = Vector2(270, 70)
 offset_left = 110.0
 offset_top = -20.0
 offset_right = 380.0
@@ -237,6 +238,7 @@ text = "Heavy Weapon"
 vertical_alignment = 1
 
 [node name="description" type="Label" parent="background/abilities/ab2" unique_id=1508192321]
+custom_minimum_size = Vector2(270, 70)
 offset_left = 110.0
 offset_top = -20.0
 offset_right = 380.0
@@ -263,6 +265,7 @@ text = "Heavy Weapon"
 vertical_alignment = 1
 
 [node name="description" type="Label" parent="background/abilities/ab3" unique_id=679997049]
+custom_minimum_size = Vector2(270, 70)
 offset_left = 110.0
 offset_top = -20.0
 offset_right = 380.0
@@ -283,6 +286,7 @@ text = "Heavy Weapon"
 vertical_alignment = 1
 
 [node name="description" type="Label" parent="background/passive" unique_id=485926479]
+custom_minimum_size = Vector2(350, 100)
 offset_top = 30.0
 offset_right = 350.0
 offset_bottom = 130.0

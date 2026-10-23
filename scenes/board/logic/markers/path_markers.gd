@@ -1,3 +1,4 @@
+class_name PathMarkers
 extends Node3D
 
 @export var map: NodePath;

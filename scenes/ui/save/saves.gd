@@ -1,3 +1,4 @@
+class_name SavesView
 extends Node2D
 
 const PAGE_SIZE = 10

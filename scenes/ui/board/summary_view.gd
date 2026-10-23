@@ -1,3 +1,4 @@
+class_name SummaryView
 extends Node2D
 
 var board

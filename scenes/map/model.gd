@@ -99,8 +99,8 @@ func get_player_buildings(side: String) -> Array[BaseBuilding]:
 	return buildings
 
 
-func get_player_units_tiles(side: String) -> Array[BaseUnit]:
-	var units: Array[BaseUnit] = []
+func get_player_units_tiles(side: String) -> Array[AbstractMapTile]:
+	var units: Array[AbstractMapTile] = []
 	for i: String in tiles.keys():
 		if tiles[i].has_friendly_unit(side):
 			units.append(tiles[i])

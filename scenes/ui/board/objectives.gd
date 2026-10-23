@@ -1,3 +1,4 @@
+class_name ObjectivesView
 extends Control
 
 @onready var wrapper = $"objective_wrapper"

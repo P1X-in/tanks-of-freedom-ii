@@ -1,3 +1,4 @@
+class_name SkirmishMenu
 extends Control
 
 @onready var map_list_service = $"/root/MapManager"

@@ -1,3 +1,4 @@
+class_name CinematicBars
 extends Control
 
 @onready var animations = $"animations"

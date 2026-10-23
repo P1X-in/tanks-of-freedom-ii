@@ -1,3 +1,4 @@
+class_name AbilityMarkers
 extends Node3D
 
 @export var map: NodePath
@@ -21,7 +22,7 @@ var explored_tiles_distance = {}
 
 func _ready():
 	self.map_obj = self.get_node(self.map)
-	
+
 func reset():
 	self.tiles_in_range.clear()
 	self.destroy_markers()
@@ -44,7 +45,7 @@ func show_ability_markers_for_tile(ability, tile):
 		self.show_production_markers_for_tile(tile)
 	if ability.TYPE == "hero_active" or ability.TYPE == "active":
 		self.show_hero_markers_for_tile(tile, ability)
-	
+
 func show_production_markers_for_tile(tile):
 	var neighbour
 	for direction in tile.neighbours.keys():

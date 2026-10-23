@@ -1,3 +1,4 @@
+class_name StoryDialogView
 extends Node2D
 
 @onready var audio = $"/root/SimpleAudioLibrary"
@@ -22,7 +23,7 @@ func set_actor(actor_details):
 	self.left_actor_portrait.clear()
 	self.right_actor.hide()
 	self.right_actor_portrait.clear()
-	
+
 	if actor_details['side'] == 'left':
 		self.left_actor.show()
 		self.left_actor_name.set_text(actor_details['name'])

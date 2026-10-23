@@ -1,4 +1,5 @@
-extends "res://scenes/ui/menu/base_menu_panel.gd"
+class_name MultiplayerLobbyMenu
+extends BaseMenuPanel
 
 @onready var multiplayer_srv = $"/root/Multiplayer"
 @onready var online = $"/root/Online"

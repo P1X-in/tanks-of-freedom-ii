@@ -1,8 +1,5 @@
-extends Control
-
-
-signal help_requested(tip: String)
-signal clear_help_requested()
+class_name SettingOptionRotating
+extends BaseSetting
 
 
 @onready var audio = $"/root/SimpleAudioLibrary"
@@ -63,4 +60,3 @@ func _show_help():
 
 func _clear_help():
 	clear_help_requested.emit()
-

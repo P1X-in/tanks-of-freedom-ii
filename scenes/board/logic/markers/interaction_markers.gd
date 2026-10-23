@@ -1,3 +1,4 @@
+class_name InteractionMarkers
 extends Node3D
 
 @export var map: NodePath

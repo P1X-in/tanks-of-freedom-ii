@@ -1,3 +1,4 @@
+class_name MainMenuOptions
 extends Control
 
 @onready var campaign_button = $"campaign_button"

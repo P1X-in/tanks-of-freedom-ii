@@ -1,3 +1,4 @@
+class_name HoverMenu
 extends Control
 
 const FADE_OUT_TIME = 3.0
@@ -94,7 +95,7 @@ func _on_mouse_click_mouse_entered(button):
 	elif button == "skills":
 		$"skills_button/button_anchor/white".show()
 
-		
+
 func _on_mouse_click_mouse_exited(button):
 	if self.board == null:
 		return

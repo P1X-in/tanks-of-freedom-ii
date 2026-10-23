@@ -1,3 +1,4 @@
+class_name StartTurnView
 extends Node2D
 
 @onready var animations = $"animations"

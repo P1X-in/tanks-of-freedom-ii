@@ -1,3 +1,4 @@
+class_name MovementMarkers
 extends Node3D
 
 @export var map: NodePath

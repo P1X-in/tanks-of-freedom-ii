@@ -376,6 +376,7 @@ axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 
 [node name="text" type="Label" parent="help" unique_id=22954503]
+custom_minimum_size = Vector2(180, 650)
 layout_mode = 0
 offset_left = 10.0
 offset_top = 20.0

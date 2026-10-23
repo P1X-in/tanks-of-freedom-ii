@@ -1,4 +1,5 @@
-extends "res://scenes/ui/menu/base_menu_panel.gd"
+class_name OnlineMenu
+extends BaseMenuPanel
 
 @onready var online = $"/root/Online"
 @onready var settings = $"/root/Settings"

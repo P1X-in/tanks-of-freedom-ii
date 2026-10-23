@@ -1,4 +1,5 @@
-extends "res://scenes/ui/menu/base_menu_panel.gd"
+class_name MultiplayerMenu
+extends BaseMenuPanel
 
 @onready var main_panel = $"widgets/main"
 @onready var address_panel = $"widgets/address"
@@ -135,4 +136,3 @@ func _on_server_found():
 		else:
 			self.server_panels[index].join_button.hide()
 		self.server_panels[index].show()
-

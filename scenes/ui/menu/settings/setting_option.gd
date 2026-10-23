@@ -1,8 +1,5 @@
-extends Control
-
-
-signal help_requested(tip: String)
-signal clear_help_requested()
+class_name SettingOption
+extends BaseSetting
 
 
 @onready var audio = $"/root/SimpleAudioLibrary"

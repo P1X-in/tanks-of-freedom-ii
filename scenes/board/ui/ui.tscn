@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bt0tap08gwreq" path="res://scenes/board/ui/ui.gd" id="1"]
 [ext_resource type="PackedScene" uid="uid://5bep6mdci41m" path="res://scenes/ui/radial/radial.tscn" id="2"]
 [ext_resource type="PackedScene" uid="uid://giqrbrkatdg4" path="res://scenes/ui/board/coin_view.tscn" id="3"]
-[ext_resource type="Theme" path="res://assets/gui/ui_theme.tres" id="4"]
+[ext_resource type="Theme" uid="uid://l708qip4c2ou" path="res://assets/gui/ui_theme.tres" id="4"]
 [ext_resource type="PackedScene" uid="uid://k2hh8e6861ja" path="res://scenes/map_editor/tile_view.tscn" id="5"]
 [ext_resource type="FontFile" uid="uid://dkpcsi5rudp7j" path="res://assets/fonts/ttf/courier.ttf" id="5_m22p8"]
 [ext_resource type="PackedScene" uid="uid://dt37ijplfqjd5" path="res://scenes/ui/board/summary_view.tscn" id="6"]
@@ -139,6 +139,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="label" type="Label" parent="tile_highlight/abilities/ab1" unique_id=1268806568]
+custom_minimum_size = Vector2(150, 50)
 offset_left = -25.0
 offset_top = 10.0
 offset_right = 125.0
@@ -181,6 +182,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="label" type="Label" parent="tile_highlight/abilities/ab2" unique_id=1696938123]
+custom_minimum_size = Vector2(150, 50)
 offset_left = -25.0
 offset_top = 10.0
 offset_right = 125.0
@@ -223,6 +225,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="label" type="Label" parent="tile_highlight/abilities/ab3" unique_id=214549076]
+custom_minimum_size = Vector2(150, 50)
 offset_left = -25.0
 offset_top = 10.0
 offset_right = 125.0

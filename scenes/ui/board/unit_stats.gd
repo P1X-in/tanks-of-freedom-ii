@@ -1,146 +1,154 @@
+class_name UnitStatsView
 extends Node2D
 
-@onready var level1 = $"background/level1"
-@onready var level2 = $"background/level2"
-@onready var level3 = $"background/level3"
-@onready var tile_highlight = $"background/tile_view"
 
-@onready var unit_name = $"background/unit_name"
-@onready var hp_value = $"background/hp_label/hp_value"
-@onready var armour_value = $"background/armour_label/armour_value"
-@onready var ap_value = $"background/ap_label/ap_value"
-@onready var attack_value = $"background/attack_label/attack_value"
-@onready var level_value = $"background/level_label/level_value"
-@onready var kills_value = $"background/kills_label/kills_value"
+@onready var level1: Node2D = $"background/level1"
+@onready var level2: Node2D = $"background/level2"
+@onready var level3: Node2D = $"background/level3"
+@onready var tile_highlight: TileView = $"background/tile_view"
 
-@onready var ab1 = $"background/abilities/ab1"
-@onready var ab1_anchor = $"background/abilities/ab1/anchor"
-@onready var ab1_name = $"background/abilities/ab1/label"
-@onready var ab1_desc = $"background/abilities/ab1/description"
-@onready var ab2 = $"background/abilities/ab2"
-@onready var ab2_anchor = $"background/abilities/ab2/anchor"
-@onready var ab2_name = $"background/abilities/ab2/label"
-@onready var ab2_desc = $"background/abilities/ab2/description"
-@onready var ab3 = $"background/abilities/ab3"
-@onready var ab3_anchor = $"background/abilities/ab3/anchor"
-@onready var ab3_name = $"background/abilities/ab3/label"
-@onready var ab3_desc = $"background/abilities/ab3/description"
+@onready var unit_name: Label = $"background/unit_name"
+@onready var hp_value: Label = $"background/hp_label/hp_value"
+@onready var armour_value: Label = $"background/armour_label/armour_value"
+@onready var ap_value: Label = $"background/ap_label/ap_value"
+@onready var attack_value: Label = $"background/attack_label/attack_value"
+@onready var level_value: Label = $"background/level_label/level_value"
+@onready var kills_value: Label = $"background/kills_label/kills_value"
 
-@onready var passive_panel = $"background/passive"
-@onready var passive_name = $"background/passive/label"
-@onready var passive_desc = $"background/passive/description"
+@onready var ab1: Node2D = $"background/abilities/ab1"
+@onready var ab1_anchor: Node2D = $"background/abilities/ab1/anchor"
+@onready var ab1_name: Label = $"background/abilities/ab1/label"
+@onready var ab1_desc: Label = $"background/abilities/ab1/description"
+@onready var ab2: Node2D = $"background/abilities/ab2"
+@onready var ab2_anchor: Node2D = $"background/abilities/ab2/anchor"
+@onready var ab2_name: Label = $"background/abilities/ab2/label"
+@onready var ab2_desc: Label = $"background/abilities/ab2/description"
+@onready var ab3: Node2D = $"background/abilities/ab3"
+@onready var ab3_anchor: Node2D = $"background/abilities/ab3/anchor"
+@onready var ab3_name: Label = $"background/abilities/ab3/label"
+@onready var ab3_desc: Label = $"background/abilities/ab3/description"
 
-@onready var back_button = $"back_button"
+@onready var passive_panel: Node2D = $"background/passive"
+@onready var passive_name: Label = $"background/passive/label"
+@onready var passive_desc: Label = $"background/passive/description"
 
-@onready var audio = $"/root/SimpleAudioLibrary"
+@onready var back_button: TextureButton = $"back_button"
 
-var board = null
+@onready var audio: AudioManager = $"/root/SimpleAudioLibrary"
 
-var icons = [null, null, null]
+var board: GameBoard = null
 
-func show_panel():
-	self.show()
-	self.call_deferred("_back_grab_focus")
-
-func reset_view():
-	self.level1.hide()
-	self.level2.hide()
-	self.level3.hide()
-	self.ab1.hide()
-	self.ab2.hide()
-	self.ab3.hide()
-	self.passive_panel.hide()
-	self.tile_highlight.clear()
-
-	if self.icons[0] != null:
-		self.icons[0].queue_free()
-	if self.icons[1] != null:
-		self.icons[1].queue_free()
-	if self.icons[2] != null:
-		self.icons[2].queue_free()
-	self.icons = [null, null, null]
+var icons: Array[Node2D] = [null, null, null]
 
 
-func bind_unit(unit, tile_preview, board_object):
-	self.reset_view()
+func show_panel() -> void:
+	show()
+	call_deferred("_back_grab_focus")
 
-	var stats = unit.get_stats_with_modifiers()
 
-	self.tile_highlight.set_tile(tile_preview, 0)
-	self.unit_name.set_text(unit.unit_name)
-	self.hp_value.set_text(str(stats['hp']) + "/" + str(stats['max_hp']))
-	self.armour_value.set_text(str(stats['armor']))
-	self.ap_value.set_text(str(unit.move) + "/" + str(stats['max_move']))
-	self.attack_value.set_text(str(stats['attack']))
-	self.level_value.set_text(str(unit.level))
-	self.kills_value.set_text(str(unit.kills))
+func reset_view() -> void:
+	level1.hide()
+	level2.hide()
+	level3.hide()
+	ab1.hide()
+	ab2.hide()
+	ab3.hide()
+	passive_panel.hide()
+	tile_highlight.clear()
+
+	if icons[0] != null:
+		icons[0].queue_free()
+	if icons[1] != null:
+		icons[1].queue_free()
+	if icons[2] != null:
+		icons[2].queue_free()
+	icons = [null, null, null]
+
+
+func bind_unit(unit: BaseUnit, tile_preview: GameMapTile, board_object: GameBoard) -> void:
+	reset_view()
+
+	var stats: Dictionary[String, Variant] = unit.get_stats_with_modifiers()
+
+	tile_highlight.set_tile(tile_preview, 0)
+	unit_name.set_text(unit.unit_name)
+	hp_value.set_text(str(stats['hp']) + "/" + str(stats['max_hp']))
+	armour_value.set_text(str(stats['armor']))
+	ap_value.set_text(str(unit.move) + "/" + str(stats['max_move']))
+	attack_value.set_text(str(stats['attack']))
+	level_value.set_text(str(unit.level))
+	kills_value.set_text(str(unit.kills))
 
 	match unit.level:
 		1:
-			self.level1.show()
+			level1.show()
 		2:
-			self.level2.show()
+			level2.show()
 		3:
-			self.level3.show()
-	self.show_active_abilities(unit, board_object)
-	self.show_passive_ability(unit)
+			level3.show()
+	show_active_abilities(unit, board_object)
+	show_passive_ability(unit)
 
-	if self.board != null:
-		if self.board.map.model.metadata.has("allow_level_up") and not self.board.map.model.metadata["allow_level_up"]:
-			self.level_value.set_text("-")
+	if board != null:
+		if board.map.model.metadata.has("allow_level_up") and not board.map.model.metadata["allow_level_up"]:
+			level_value.set_text("-")
 
-func show_active_abilities(unit, board_object):
+
+func show_active_abilities(unit: BaseUnit, board_object: GameBoard) -> void:
 	if not unit.has_active_ability():
 		return
 
-	var index = 0
+	var index: int = 0
 
-	for ability in unit.active_abilities:
+	for ability: UnitAbility in unit.active_abilities:
 		if ability.is_visible(board_object):
 			if index > 2:
 				return
-			self.bind_ability(index, ability, board_object)
+			bind_ability(index, ability, board_object)
 			index += 1
 
-func bind_ability(index, ability, board_object):
-	var boxes = [
-		self.ab1,
-		self.ab2,
-		self.ab3
+
+func bind_ability(index: int, ability: UnitAbility, board_object: GameBoard) -> void:
+	var boxes: Array[Node2D] = [
+		ab1,
+		ab2,
+		ab3
 	]
-	var anchors = [
-		self.ab1_anchor,
-		self.ab2_anchor,
-		self.ab3_anchor,
+	var anchors: Array[Node2D] = [
+		ab1_anchor,
+		ab2_anchor,
+		ab3_anchor,
 	]
-	var labels = [
-		self.ab1_name,
-		self.ab2_name,
-		self.ab3_name,
+	var labels: Array[Label] = [
+		ab1_name,
+		ab2_name,
+		ab3_name,
 	]
-	var descs = [
-		self.ab1_desc,
-		self.ab2_desc,
-		self.ab3_desc,
+	var descs: Array[Label] = [
+		ab1_desc,
+		ab2_desc,
+		ab3_desc,
 	]
 
 	boxes[index].show()
-	var icon = board_object.ui.icons.get_named_icon(ability.named_icon)
+	var icon: Node2D = board_object.ui.icons.get_named_icon(ability.named_icon)
 	if icon != null:
 		anchors[index].add_child(icon)
-	self.icons[index] = icon
+	icons[index] = icon
 	labels[index].set_text(tr(ability.label))
 	descs[index].set_text(ability.description)
 
-func show_passive_ability(unit):
+
+func show_passive_ability(unit: BaseUnit) -> void:
 	if unit.passive_ability != null:
-		self.passive_name.set_text(unit.passive_ability.label)
-		self.passive_desc.set_text(unit.passive_ability.description)
-		self.passive_panel.show()
+		passive_name.set_text(unit.passive_ability.label)
+		passive_desc.set_text(unit.passive_ability.description)
+		passive_panel.show()
 
-func _back_grab_focus():
-	self.back_button.grab_focus()
+func _back_grab_focus() -> void:
+	back_button.grab_focus()
 
-func _on_back_button_pressed():
-	if self.board != null:
-		self.board.close_context_panel()
+
+func _on_back_button_pressed() -> void:
+	if board != null:
+		board.close_context_panel()

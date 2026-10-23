@@ -1,3 +1,4 @@
+class_name EndTurnView
 extends Node2D
 
 @onready var progress = $"background/progress"

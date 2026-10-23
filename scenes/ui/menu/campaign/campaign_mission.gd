@@ -1,4 +1,5 @@
-extends "res://scenes/ui/menu/base_menu_panel.gd"
+class_name CampaignMissionMenu
+extends BaseMenuPanel
 
 @onready var campaign = $"/root/Campaign"
 @onready var switcher = $"/root/SceneSwitcher"

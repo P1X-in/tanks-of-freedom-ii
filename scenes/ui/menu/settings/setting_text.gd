@@ -1,8 +1,6 @@
-extends Control
+class_name SettingText
+extends BaseSetting
 
-
-signal help_requested(tip: String)
-signal clear_help_requested()
 
 @onready var audio = $"/root/SimpleAudioLibrary"
 @onready var settings = $"/root/Settings"
@@ -44,4 +42,3 @@ func _show_help():
 
 func _clear_help():
 	clear_help_requested.emit()
-

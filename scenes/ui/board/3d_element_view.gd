@@ -1,3 +1,4 @@
+class_name Element3DView
 extends Node2D
 
 @onready var animations = $"animations"
@@ -12,7 +13,7 @@ func _ready():
 	self.refresh()
 
 func refresh():
-	
+
 	var texture = $"SubViewport".get_texture()
 	$"screen".texture = texture
 

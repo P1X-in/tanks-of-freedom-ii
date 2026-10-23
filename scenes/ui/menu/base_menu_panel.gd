@@ -1,3 +1,4 @@
+class_name BaseMenuPanel
 extends Control
 
 @onready var audio = $"/root/SimpleAudioLibrary"
@@ -26,4 +27,3 @@ func show_panel():
 func hide_panel():
 	self.animations.play("hide")
 	self.set_process_input(false)
-
