@@ -247,7 +247,7 @@ func fill_minimap(map_name: String) -> void:
 		for x: int in range(map_list_service.MAX_MAP_SIZE):
 			key = str(x) + "_" + str(y)
 			if map_data.has("tiles") and map_data["tiles"].has(key):
-				set_cell_from_data(x, y, map_data["tiles"][key])
+				set_cell_from_data(x, y, Dict.map_variant(map_data["tiles"][key]))
 			else:
 				set_cell_from_data(x, y, {})
 
@@ -277,57 +277,59 @@ func set_cell_from_data(x: int, y: int, data: Dictionary[String, Variant]) -> vo
 		set_cell(x, y, TILE_BUILDING)
 		return
 
-	if data["terrain"]["tile"] in city_tiles:
-		set_cell(x, y, TILE_CITY)
-		return
+	if data["terrain"]["tile"] != null:
+		if data["terrain"]["tile"] in city_tiles:
+			set_cell(x, y, TILE_CITY)
+			return
 
-	if data["terrain"]["tile"] in mountain_tiles:
-		set_cell(x, y, TILE_MOUNTAIN)
-		return
+		if data["terrain"]["tile"] in mountain_tiles:
+			set_cell(x, y, TILE_MOUNTAIN)
+			return
 
-	if data["terrain"]["tile"] in forest_tiles:
-		set_cell(x, y, TILE_FOREST)
-		return
+		if data["terrain"]["tile"] in forest_tiles:
+			set_cell(x, y, TILE_FOREST)
+			return
 
-	if data["terrain"]["tile"] in forest_autumn_tiles:
-		set_cell(x, y, TILE_AUTUMN)
-		return
+		if data["terrain"]["tile"] in forest_autumn_tiles:
+			set_cell(x, y, TILE_AUTUMN)
+			return
 
-	if data["terrain"]["tile"] in dune_tiles:
-		set_cell(x, y, TILE_DUNES)
-		return
+		if data["terrain"]["tile"] in dune_tiles:
+			set_cell(x, y, TILE_DUNES)
+			return
 
-	if data["terrain"]["tile"] in cacti_tiles:
-		set_cell(x, y, TILE_CACTI)
-		return
+		if data["terrain"]["tile"] in cacti_tiles:
+			set_cell(x, y, TILE_CACTI)
+			return
 
-	if data["ground"]["tile"] in dirt_road_tiles || data["terrain"]["tile"] in dirt_road_tiles:
-		set_cell(x, y, TILE_DIRT_ROAD)
-		return
+	if data["ground"]["tile"] != null:
+		if data["ground"]["tile"] in dirt_road_tiles || (data["terrain"]["tile"] != null and data["terrain"]["tile"] in dirt_road_tiles):
+			set_cell(x, y, TILE_DIRT_ROAD)
+			return
 
-	if data["ground"]["tile"] in road_tiles || data["terrain"]["tile"] in road_tiles:
-		set_cell(x, y, TILE_ROAD)
-		return
+		if data["ground"]["tile"] in road_tiles || (data["terrain"]["tile"] != null and data["terrain"]["tile"] in road_tiles):
+			set_cell(x, y, TILE_ROAD)
+			return
 
-	if data["ground"]["tile"] in river_tiles:
-		set_cell(x, y, TILE_RIVER)
-		return
+		if data["ground"]["tile"] in river_tiles:
+			set_cell(x, y, TILE_RIVER)
+			return
 
-	if data["ground"]["tile"] in concrete_tiles:
-		set_cell(x, y, TILE_CONCRETE)
-		return
+		if data["ground"]["tile"] in concrete_tiles:
+			set_cell(x, y, TILE_CONCRETE)
+			return
 
-	if data["ground"]["tile"] in grass_tiles:
-		set_cell(x, y, TILE_GRASS)
-		return
+		if data["ground"]["tile"] in grass_tiles:
+			set_cell(x, y, TILE_GRASS)
+			return
 
-	if data["ground"]["tile"] in snow_tiles:
-		set_cell(x, y, TILE_SNOW)
-		return
+		if data["ground"]["tile"] in snow_tiles:
+			set_cell(x, y, TILE_SNOW)
+			return
 
-	if data["ground"]["tile"] in sand_tiles:
-		set_cell(x, y, TILE_SAND)
-		return
+		if data["ground"]["tile"] in sand_tiles:
+			set_cell(x, y, TILE_SAND)
+			return
 
 	#fallback for undefined tiles
 	set_cell(x, y, TILE_WATER)

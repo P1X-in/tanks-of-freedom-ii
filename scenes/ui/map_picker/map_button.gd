@@ -1,70 +1,74 @@
+class_name MapButton
 extends TextureButton
 
-@onready var label = $"label"
-@onready var downloads_label = $"downloads"
 
-var map_name
-var online_id
-var downloads
+@onready var label: Label = $"label"
+@onready var downloads_label: Label = $"downloads"
 
-var bound_object = null
-var bound_method = null
+var map_name: String
+var online_id: String
+var downloads: int
 
-var focus_object = null
-var focus_method = null
+var bound_object: Object = null
+var bound_method: String = ""
+
+var focus_object: Object = null
+var focus_method: String = ""
 
 
 func _ready() -> void:
-	var _error = self.connect("pressed", Callable(self, "_on_button_pressed"))
-	self.label.set_message_translation(false)
-	self.label.notification(NOTIFICATION_TRANSLATION_CHANGED)
+	var _error: Error = connect("pressed", _on_button_pressed)
+	label.set_message_translation(false)
+	label.notification(NOTIFICATION_TRANSLATION_CHANGED)
 
 
-func fill_data(fill_name, map_online_id, downloads_amount=null):
-	self.map_name = fill_name
-	self.online_id = map_online_id
-	self.downloads = downloads_amount
+func fill_data(fill_name: String, map_online_id: String, downloads_amount: int = -1) -> void:
+	map_name = fill_name
+	online_id = map_online_id
+	downloads = downloads_amount
 
-	self.refresh_label()
+	refresh_label()
 
 
-func refresh_label():
-	var new_text = self.map_name
+func refresh_label() -> void:
+	var new_text: String = map_name
 
-	if self.online_id != null:
-		new_text = self.online_id + " - " + new_text
+	if online_id != null and online_id != "":
+		new_text = online_id + " - " + new_text
 
-	self.label.set_text(new_text)
-	if self.downloads != null:
-		self.downloads_label.show()
-		self.downloads_label.set_text(str(self.downloads))
+	label.set_text(new_text)
+	if downloads != null and downloads != -1:
+		downloads_label.show()
+		downloads_label.set_text(str(downloads))
 	else:
-		self.downloads_label.hide()
+		downloads_label.hide()
 
 
-func bind_method(new_object, new_method):
-	self.bound_object = new_object
-	self.bound_method = new_method
+func bind_method(new_object: Object, new_method: String) -> void:
+	bound_object = new_object
+	bound_method = new_method
 
 
-func bind_focus(new_object, new_method):
-	self.focus_object = new_object
-	self.focus_method = new_method
+func bind_focus(new_object: Object, new_method: String) -> void:
+	focus_object = new_object
+	focus_method = new_method
 
 
-func _get_map_id():
-	if self.online_id == null:
-		return self.map_name
-	return self.online_id
-
-func _on_button_pressed():
-	if self.bound_object != null:
-		self.bound_object.call_deferred(self.bound_method, self._get_map_id())
+func _get_map_id() -> String:
+	if online_id == null or online_id == "":
+		return map_name
+	return online_id
 
 
-func _on_focus_entered():
-	if self.focus_object != null:
-		self.focus_object.call_deferred(self.focus_method, self._get_map_id())
+func _on_button_pressed() -> void:
+	if bound_object != null:
+		bound_object.call_deferred(bound_method, _get_map_id())
 
-func _on_mouse_entered():
-	self._on_focus_entered()
+
+func _on_focus_entered() -> void:
+	if focus_object != null:
+		focus_object.call_deferred(focus_method, _get_map_id())
+
+
+func _on_mouse_entered() -> void:
+	_on_focus_entered()

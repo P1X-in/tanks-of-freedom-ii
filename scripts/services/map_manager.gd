@@ -30,7 +30,7 @@ func _ready() -> void:
 func add_map_to_list(map_name: String) -> void:
 	maps[map_name] = {
 		"name" : map_name,
-		"online_id" : null,
+		"online_id" : "",
 		"verified" : false
 	}
 	save_list_to_file()
@@ -202,13 +202,20 @@ func _get_online_map_path(map_code: String) -> String:
 
 
 func get_map_details(map_key: String) -> Dictionary[String, Variant]:
+	var details: Dictionary[String, Variant]
 	if _is_bundled(map_key):
-		return skirmish[map_key]
-	if _is_special(map_key):
-		return special[map_key]
-	if _is_online(map_key):
-		return online[map_key]
-	return maps[map_key]
+		details = Dict.map_variant(skirmish[map_key])
+	elif _is_special(map_key):
+		details = Dict.map_variant(special[map_key])
+	elif _is_online(map_key):
+		details = Dict.map_variant(online[map_key])
+	else:
+		details = Dict.map_variant(maps[map_key])
+
+	if not details.has("online_id") or details["online_id"] == null:
+		details["online_id"] = ""
+
+	return details
 
 
 func _is_bundled(map_name: String) -> bool:

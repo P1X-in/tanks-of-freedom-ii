@@ -87,6 +87,7 @@ func _on_back_button_pressed() -> void:
 
 
 func _on_picker_requested(context: Dictionary[String, Variant]) -> void:
+	var elements: Array[String] = []
 	if context["type"] == "position":
 		picker_requested.emit(context)
 	else:
@@ -105,8 +106,11 @@ func _on_picker_requested(context: Dictionary[String, Variant]) -> void:
 				context
 			)
 		if context["type"] == "portrait":
+			elements = editor.map.templates._unit_templates.keys()
+			elements += editor.map.templates._hero_templates.keys()
+			elements += editor.map.templates._building_templates.keys()
 			picker_panel.load_list(
-				editor.map.templates._unit_templates.keys() + editor.map.templates._hero_templates.keys() + editor.map.templates._building_templates.keys(),
+				elements,
 				context
 			)
 		if context["type"] == "sound":
@@ -136,8 +140,13 @@ func _on_picker_requested(context: Dictionary[String, Variant]) -> void:
 					context
 				)
 			if context["tile_type"] == "terrain":
+				elements = editor.map.templates._city_templates.keys()
+				elements += editor.map.templates._city_decoration_templates.keys()
+				elements += editor.map.templates._wall_templates.keys()
+				elements += editor.map.templates._railway_templates.keys()
+				elements += editor.map.templates._nature_templates.keys()
 				picker_panel.load_list(
-					editor.map.templates._city_templates.keys() + editor.map.templates._city_decoration_templates.keys() + editor.map.templates._wall_templates.keys() + editor.map.templates._railway_templates.keys() + editor.map.templates._nature_templates.keys(),
+					elements,
 					context
 				)
 			if context["tile_type"] == "ground":
@@ -151,8 +160,7 @@ func _on_picker_requested(context: Dictionary[String, Variant]) -> void:
 					context
 				)
 			if context["tile_type"] not in ["decoration","damage","frame","terrain","ground","building"]:
-				var elements: Array[String] = []
-				elements += editor.map.templates._ground_templates.keys()
+				elements = editor.map.templates._ground_templates.keys()
 				elements += editor.map.templates._damage_templates.keys()
 				elements += editor.map.templates._frame_templates.keys()
 				elements += editor.map.templates._decoration_templates.keys()
