@@ -1,13 +1,14 @@
 class_name HeroUnitAbility
 extends UnitAbility
 
-func _init():
-	self.TYPE = "hero"
+
+func _init() -> void:
+	TYPE = "hero"
 
 
-func get_cooldown():
-	var modified_cooldown = self.cooldown
-	if self.source != null and self.source.level == 3:
+func get_cooldown() -> int:
+	var modified_cooldown: int = cooldown
+	if source != null and source.level == 3:
 		modified_cooldown = max(modified_cooldown - 1, 1)
 
 	return modified_cooldown

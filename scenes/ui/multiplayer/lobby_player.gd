@@ -1,226 +1,248 @@
+class_name MultiplayerPlayer
 extends Control
 
-signal player_joined(index)
-signal player_left(index)
-signal state_changed(index)
-signal swap_happened(index)
 
-const AP_STEP = 50
-const AP_MAX = 150
+signal player_joined(index: int)
+signal player_left(index: int)
+signal state_changed(index: int)
+signal swap_happened(index: int)
 
-@onready var player = $"player"
 
-@onready var icon_anchor = $"icon"
+const AP_STEP: int = 50
+const AP_MAX: int = 150
 
-@onready var join_button = $"join"
-@onready var join_button_label = $"join/label"
-@onready var ap_button = $"starting_ap"
-@onready var ap_button_label = $"starting_ap/label"
-@onready var ap_button_label2 = $"starting_ap_label"
-@onready var team_button = $"team"
-@onready var team_button_label = $"team/label"
-@onready var team_button_label2 = $"team_label"
-@onready var swap_button = $"swap"
 
-var type = "human"
-var side
-var ap
+@onready var player: Label = $"player"
 
-var player_peer_id
+@onready var icon_anchor: Control = $"icon"
 
-@export var team = 1
-var original_team
-@export var index = 0
+@onready var join_button: TextureButton = $"join"
+@onready var join_button_label: Label = $"join/label"
+@onready var ap_button: TextureButton = $"starting_ap"
+@onready var ap_button_label: Label = $"starting_ap/label"
+@onready var ap_button_label2: Label = $"starting_ap_label"
+@onready var team_button: TextureButton = $"team"
+@onready var team_button_label: Label = $"team/label"
+@onready var team_button_label2: Label = $"team_label"
+@onready var swap_button: TextureButton = $"swap"
+
+var type: String = "human"
+var side: String
+var ap: int
+
+var player_peer_id: int
+
+@export var team: int = 1
+var original_team: int
+@export var index: int = 0
 @export var swap_target: NodePath
-var swap_target_node: Node
-var attached_icon
-var locked_out = false
-var ai_mode = false
+var swap_target_node: MultiplayerPlayer
+var attached_icon: Node2D
+var locked_out: bool = false
+var ai_mode: bool = false
 
-@onready var audio = $"/root/SimpleAudioLibrary"
-@onready var multiplayer_srv = $"/root/Multiplayer"
-var icons = preload("res://scenes/ui/icons/icons.gd").new()
+@onready var audio: AudioManager = $"/root/SimpleAudioLibrary"
+@onready var multiplayer_srv: MultiplayerManager = $"/root/Multiplayer"
+var icons: IconsFactory = IconsFactory.new()
 
-func _ready():
-	self.swap_target_node = self.get_node(self.swap_target)
-	self.original_team = self.team
 
-func fill_panel(player_side):
-	self._reset_labels()
+func _ready() -> void:
+	swap_target_node = get_node(swap_target)
+	original_team = team
 
-	self.side = player_side
-	self._set_icon(self.icons.get_named_icon(side + "_gem"))
+
+func fill_panel(player_side: String) -> void:
+	_reset_labels()
+
+	side = player_side
+	_set_icon(icons.get_named_icon(side + "_gem"))
 
 	if not multiplayer.is_server():
-		self.ap_button.hide()
-		self.ap_button_label2.show()
-		self.team_button.hide()
-		self.team_button_label2.show()
-		self.swap_button.hide()
+		ap_button.hide()
+		ap_button_label2.show()
+		team_button.hide()
+		team_button_label2.show()
+		swap_button.hide()
 
-func _reset_labels():
-	if self.attached_icon != null:
-		self.attached_icon.queue_free()
-		self.attached_icon = null
 
-	self.ap = self.AP_STEP
-	self.side = null
-	self.team = self.original_team
-	self.type = "human"
-	self.player_peer_id = null
-	self.locked_out = false
-	self.ai_mode = false
+func _reset_labels() -> void:
+	if attached_icon != null:
+		attached_icon.queue_free()
+		attached_icon = null
 
-	self._update_join_label()
-	self._update_ap_label()
-	self._update_team_label()
+	ap = AP_STEP
+	side = ""
+	team = original_team
+	type = "human"
+	player_peer_id = -1
+	locked_out = false
+	ai_mode = false
 
-	self.ap_button.show()
-	self.ap_button_label2.hide()
-	self.team_button.show()
-	self.team_button_label2.hide()
-	self.swap_button.show()
+	_update_join_label()
+	_update_ap_label()
+	_update_team_label()
 
-	if self.index == 0:
-		self.swap_button.hide()
+	ap_button.show()
+	ap_button_label2.hide()
+	team_button.show()
+	team_button_label2.hide()
+	swap_button.show()
 
-func _set_icon(new_icon):
-	if self.attached_icon != null:
-		self.attached_icon.queue_free()
-		self.attached_icon = null
+	if index == 0:
+		swap_button.hide()
+
+
+func _set_icon(new_icon: Node2D) -> void:
+	if attached_icon != null:
+		attached_icon.queue_free()
+		attached_icon = null
 
 	if new_icon != null:
-		self.icon_anchor.add_child(new_icon)
-		self.attached_icon = new_icon
+		icon_anchor.add_child(new_icon)
+		attached_icon = new_icon
 
-func _update_join_label():
-	self.join_button.show()
-	if self.player_peer_id == null:
-		if self.ai_mode:
-			if self.type == "human":
-				self.join_button_label.set_text(tr("TR_HUMAN"))
+
+func _update_join_label() -> void:
+	join_button.show()
+	if player_peer_id == null:
+		if ai_mode:
+			if type == "human":
+				join_button_label.set_text(tr("TR_HUMAN"))
 			else:
-				self.join_button_label.set_text(tr("TR_AI"))
+				join_button_label.set_text(tr("TR_AI"))
 		else:
-			self.join_button_label.set_text(tr("TR_JOIN"))
+			join_button_label.set_text(tr("TR_JOIN"))
 	else:
-		self.join_button_label.set_text(tr("TR_LEAVE"))
-		if self.player_peer_id != multiplayer.get_unique_id():
-			self.join_button.hide()
-	if self.locked_out or (self.type == "ai" and not self.multiplayer.is_server()):
-		self.join_button.hide()
+		join_button_label.set_text(tr("TR_LEAVE"))
+		if player_peer_id != multiplayer.get_unique_id():
+			join_button.hide()
+	if locked_out or (type == "ai" and not multiplayer.is_server()):
+		join_button.hide()
 
-	if self.player_peer_id == null:
-		if self.type == "human":
-			self.player.set_text(tr("TR_UNASSIGNED"))
+	if player_peer_id == null:
+		if type == "human":
+			player.set_text(tr("TR_UNASSIGNED"))
 		else:
-			self.player.set_text(tr("TR_AI"))
+			player.set_text(tr("TR_AI"))
 	else:
-		if self.multiplayer_srv.players.has(self.player_peer_id):
-			self.player.set_text(self.multiplayer_srv.players[self.player_peer_id]["name"])
+		if multiplayer_srv.players.has(player_peer_id):
+			player.set_text(multiplayer_srv.players[player_peer_id]["name"])
 
-func lock_side():
-	self.locked_out = true
+
+func lock_side() -> void:
+	locked_out = true
 	_update_join_label()
 
-func unlock_side():
-	self.locked_out = false
-	self.ai_mode = false
+
+func unlock_side() -> void:
+	locked_out = false
+	ai_mode = false
 	_update_join_label()
 
-func switch_to_ai():
-	self.ai_mode = true
+
+func switch_to_ai() -> void:
+	ai_mode = true
 	_update_join_label()
 
-func _update_ap_label():
-	self.ap_button_label.set_text(str(self.ap) + " AP")
-	self.ap_button_label2.set_text(str(self.ap) + " AP")
 
-func _update_team_label():
-	self.team_button_label.set_text(tr("TR_TEAM") + " " + str(self.team))
-	self.team_button_label2.set_text(tr("TR_TEAM") + " " + str(self.team))
-
-func _on_starting_ap_pressed():
-	self.audio.play("menu_click")
-	self.ap += self.AP_STEP
-	if self.ap > self.AP_MAX:
-		self.ap = 0
-	self._update_ap_label()
-	state_changed.emit(self.index)
+func _update_ap_label() -> void:
+	ap_button_label.set_text(str(ap) + " AP")
+	ap_button_label2.set_text(str(ap) + " AP")
 
 
-func _on_swap_pressed():
-	self.audio.play("menu_click")
+func _update_team_label() -> void:
+	team_button_label.set_text(tr("TR_TEAM") + " " + str(team))
+	team_button_label2.set_text(tr("TR_TEAM") + " " + str(team))
+
+
+func _on_starting_ap_pressed() -> void:
+	audio.play("menu_click")
+	ap += AP_STEP
+	if ap > AP_MAX:
+		ap = 0
+	_update_ap_label()
+	state_changed.emit(index)
+
+
+func _on_swap_pressed() -> void:
+	audio.play("menu_click")
 	_perform_panel_swap()
-	swap_happened.emit(self.index)
-
-func _perform_panel_swap():
-	var own_type = self.type
-	var own_side = self.side
-	var own_ap = self.ap
-	var own_team = self.team
-	var own_peer_id = self.player_peer_id
-	var own_lock = self.locked_out
-	var own_ai = self.ai_mode
-
-	self.fill_panel(self.swap_target_node.side)
-	self.type = self.swap_target_node.type
-	self.ap = self.swap_target_node.ap
-	self.team = self.swap_target_node.team
-	self.player_peer_id = self.swap_target_node.player_peer_id
-	self.locked_out = self.swap_target_node.locked_out
-	self.ai_mode = self.swap_target_node.ai_mode
-	self._update_join_label()
-	self._update_ap_label()
-	self._update_team_label()
-
-	self.swap_target_node.fill_panel(own_side)
-	self.swap_target_node.type = own_type
-	self.swap_target_node.ap = own_ap
-	self.swap_target_node.team = own_team
-	self.swap_target_node.player_peer_id = own_peer_id
-	self.swap_target_node.locked_out = own_lock
-	self.swap_target_node.ai_mode = own_ai
-	self.swap_target_node._update_join_label()
-	self.swap_target_node._update_ap_label()
-	self.swap_target_node._update_team_label()
-
-func _on_team_pressed():
-	self.team += 1
-	if self.team > 4:
-		self.team = 1
-	self._update_team_label()
-	state_changed.emit(self.index)
+	swap_happened.emit(index)
 
 
-func _on_join_pressed():
-	if self.player_peer_id == null:
-		if self.ai_mode:
-			if self.type == "human":
+func _perform_panel_swap() -> void:
+	var own_type: String = type
+	var own_side: String = side
+	var own_ap: int = ap
+	var own_team: int = team
+	var own_peer_id: int = player_peer_id
+	var own_lock: bool = locked_out
+	var own_ai: bool = ai_mode
+
+	fill_panel(swap_target_node.side)
+	type = swap_target_node.type
+	ap = swap_target_node.ap
+	team = swap_target_node.team
+	player_peer_id = swap_target_node.player_peer_id
+	locked_out = swap_target_node.locked_out
+	ai_mode = swap_target_node.ai_mode
+	_update_join_label()
+	_update_ap_label()
+	_update_team_label()
+
+	swap_target_node.fill_panel(own_side)
+	swap_target_node.type = own_type
+	swap_target_node.ap = own_ap
+	swap_target_node.team = own_team
+	swap_target_node.player_peer_id = own_peer_id
+	swap_target_node.locked_out = own_lock
+	swap_target_node.ai_mode = own_ai
+	swap_target_node._update_join_label()
+	swap_target_node._update_ap_label()
+	swap_target_node._update_team_label()
+
+
+func _on_team_pressed() -> void:
+	team += 1
+	if team > 4:
+		team = 1
+	_update_team_label()
+	state_changed.emit(index)
+
+
+
+func _on_join_pressed() -> void:
+	if player_peer_id == -1:
+		if ai_mode:
+			if type == "human":
 				_set_type("ai")
 			else:
 				_set_type("human")
-			state_changed.emit(self.index)
+			state_changed.emit(index)
 		else:
 			_set_peer_id(multiplayer.get_unique_id())
-			player_joined.emit(self.index)
+			player_joined.emit(index)
 	else:
-		_set_peer_id(null)
-		player_left.emit(self.index)
+		_set_peer_id(-1)
+		player_left.emit(index)
 
-func _set_peer_id(peer_id):
-	self.type = "human"
-	self.player_peer_id = peer_id
+
+func _set_peer_id(peer_id: int) -> void:
+	type = "human"
+	player_peer_id = peer_id
 	_update_join_label()
 
-func _set_ap(new_ap):
-	self.ap = new_ap
+
+func _set_ap(new_ap: int) -> void:
+	ap = new_ap
 	_update_ap_label()
 
-func _set_team(new_team):
-	self.team = new_team
+
+func _set_team(new_team: int) -> void:
+	team = new_team
 	_update_team_label()
 
-func _set_type(new_type):
-	self.type = new_type
+
+func _set_type(new_type: String) -> void:
+	type = new_type
 	_update_join_label()

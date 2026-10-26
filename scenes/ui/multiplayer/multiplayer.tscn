@@ -190,6 +190,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="message" type="Label" parent="widgets/address" index="7" unique_id=1425624759]
+custom_minimum_size = Vector2(960, 50)
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.1
@@ -205,6 +206,7 @@ vertical_alignment = 1
 autowrap_mode = 3
 
 [node name="searching" type="Label" parent="widgets/address" index="8" unique_id=200572241]
+custom_minimum_size = Vector2(960, 50)
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.1

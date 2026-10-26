@@ -2,8 +2,8 @@ class_name SettingOptionRotating
 extends BaseSetting
 
 
-@onready var audio = $"/root/SimpleAudioLibrary"
-@onready var settings = $"/root/Settings"
+@onready var audio: AudioManager = $"/root/SimpleAudioLibrary"
+@onready var settings: GameSettings = $"/root/Settings"
 
 @onready var label = $"label"
 @onready var button = $"toggle"
@@ -15,7 +15,7 @@ extends BaseSetting
 @export var help_tip = ""
 @export var available_values = ["first", "second"]
 
-func _ready():
+func _ready() -> void:
 	self.label.set_text(self.option_name)
 	self._read_setting()
 	self.button.set_disabled(self.unavailable)

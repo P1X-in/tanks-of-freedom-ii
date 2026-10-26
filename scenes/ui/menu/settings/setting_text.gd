@@ -2,8 +2,8 @@ class_name SettingText
 extends BaseSetting
 
 
-@onready var audio = $"/root/SimpleAudioLibrary"
-@onready var settings = $"/root/Settings"
+@onready var audio: AudioManager = $"/root/SimpleAudioLibrary"
+@onready var settings: GameSettings = $"/root/Settings"
 
 @onready var label = $"label"
 @onready var text_input = $"text"
@@ -15,7 +15,7 @@ extends BaseSetting
 @export var placeholder = ""
 @export var is_int = true
 
-func _ready():
+func _ready() -> void:
 	self.label.set_text(self.option_name)
 	self._read_setting()
 	self.text_input.set_editable(not self.unavailable)

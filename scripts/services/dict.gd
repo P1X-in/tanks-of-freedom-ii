@@ -42,3 +42,10 @@ func arr_int(arr: Array) -> Array[int]:
 	for val: int in arr:
 		output.append(val)
 	return output
+
+
+func arr_dict(arr: Array) -> Array[Dictionary]:
+	var output: Array[Dictionary]
+	for val: Dictionary in arr:
+		output.append(val)
+	return output

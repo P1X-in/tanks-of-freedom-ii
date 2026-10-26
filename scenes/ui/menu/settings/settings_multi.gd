@@ -2,8 +2,8 @@ class_name MultiplayerSettingsCategoryPanel
 extends SettingsCategoryPanel
 
 
-@onready var audio = $"/root/SimpleAudioLibrary"
-@onready var settings = $"/root/Settings"
+@onready var audio: AudioManager = $"/root/SimpleAudioLibrary"
+@onready var settings: GameSettings = $"/root/Settings"
 
 
 var defaults: Dictionary = {

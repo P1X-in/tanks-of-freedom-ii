@@ -1,6 +1,6 @@
 extends "res://scenes/board/board.gd"
 
-@onready var relay = $"/root/Relay"
+@onready var relay: OnlineRelay = $"/root/Relay"
 
 @onready var ui_multiplayer = $"ui_multiplayer"
 
@@ -11,7 +11,7 @@ var match_ended = false
 var _last_camera_state = null
 
 
-func _ready():
+func _ready() -> void:
 	super._ready()
 	self.relay.player_connected.connect(_on_player_connected)
 	self.relay.player_disconnected.connect(_on_player_disconnected)

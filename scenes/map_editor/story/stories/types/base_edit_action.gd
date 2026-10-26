@@ -4,14 +4,14 @@ class_name BaseStepActionEditor
 var step_no
 var step_data
 
-@onready var audio = $"/root/SimpleAudioLibrary"
+@onready var audio: AudioManager = $"/root/SimpleAudioLibrary"
 
 signal step_data_updated(step_no, step_data)
 signal step_move_requested(step_no, new_step_no)
 signal step_removal_requested(step_no)
 signal picker_requested(context)
 
-func show_panel():
+func show_panel() -> void:
 	self.show()
 
 func fill_step_data(new_step_no, new_step_data):

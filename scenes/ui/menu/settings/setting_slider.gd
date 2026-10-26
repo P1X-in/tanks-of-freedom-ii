@@ -2,8 +2,8 @@ class_name SettingSlider
 extends BaseSetting
 
 
-@onready var audio = $"/root/SimpleAudioLibrary"
-@onready var settings = $"/root/Settings"
+@onready var audio: AudioManager = $"/root/SimpleAudioLibrary"
+@onready var settings: GameSettings = $"/root/Settings"
 
 @onready var label = $"label"
 @onready var slider_value = $"slider_value"
@@ -20,7 +20,7 @@ extends BaseSetting
 var prepared = false
 
 
-func _ready():
+func _ready() -> void:
 	$slider.step = step
 	$slider.max_value = max_value - min_value
 	self.label.set_text(self.option_name)

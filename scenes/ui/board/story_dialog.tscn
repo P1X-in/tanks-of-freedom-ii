@@ -30,6 +30,7 @@ axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 
 [node name="text" type="Label" parent="background" unique_id=1004139592]
+custom_minimum_size = Vector2(750, 200)
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0

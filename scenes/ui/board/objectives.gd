@@ -1,48 +1,57 @@
 class_name ObjectivesView
 extends Control
 
-@onready var wrapper = $"objective_wrapper"
-@onready var animations = $"animations"
-@onready var background = $"objective_wrapper/background"
 
-@onready var objectives = [
+@onready var wrapper: Control = $"objective_wrapper"
+@onready var animations: AnimationPlayer = $"animations"
+@onready var background: NinePatchRect = $"objective_wrapper/background"
+
+
+@onready var objectives: Array[Label] = [
 	$"objective_wrapper/obj1",
 	$"objective_wrapper/obj2",
 	$"objective_wrapper/obj3",
 	$"objective_wrapper/obj4"
 ]
-var raw_text = [null, null, null, null]
+var raw_text: Array[String] = ["", "", "", ""]
 
 
-func clear():
-	for slot in self.objectives:
-		self._clear_slot(slot)
+func clear() -> void:
+	for slot: Label in objectives:
+		_clear_slot(slot)
 
-func set_objective_slot(slot, text):
-	self.raw_text[slot] = text
-	self.objectives[slot].set_text(text)
-	self.objectives[slot].show()
 
-func clear_objective_slot(slot):
-	self._clear_slot(self.objectives[slot])
+func set_objective_slot(slot: int, text: String) -> void:
+	raw_text[slot] = text
+	objectives[slot].set_text(text)
+	objectives[slot].show()
 
-func _clear_slot(slot):
+
+func clear_objective_slot(slot: int) -> void:
+	_clear_slot(objectives[slot])
+
+
+func _clear_slot(slot: Label) -> void:
 	slot.set_text("")
 	slot.hide()
 
-func restore_from_state(state):
-	for i in range(self.objectives.size()):
-		if state[i] != null:
-			self.set_objective_slot(i, state[i])
 
-func flash():
-	if not self.animations.is_playing():
-		self.animations.play("flash")
+func restore_from_state(state: Array[String]) -> void:
+	for i: int in range(objectives.size()):
+		if state[i] != null and state[i] != "":
+			set_objective_slot(i, state[i])
 
-func fade_in():
-	if not self.background.is_visible():
-		self.animations.play("show")
 
-func fade_out():
-	if self.background.is_visible():
-		self.animations.play("hide")
+func flash() -> void:
+	if not animations.is_playing():
+		animations.play("flash")
+
+
+func fade_in() -> void:
+	if not background.is_visible():
+		animations.play("show")
+
+
+func fade_out() -> void:
+	if background.is_visible():
+		animations.play("hide")

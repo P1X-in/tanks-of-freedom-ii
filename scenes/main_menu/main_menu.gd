@@ -259,7 +259,7 @@ func close_download_picker() -> void:
 	ui.picker.unlock_tab_bar()
 	ui.picker.list_mode = ui.picker.map_list_service.LIST_STOCK
 	ui.picker.current_page = 0
-	ui.online.selected_download_map = null
+	ui.online.selected_download_map = ""
 	ui.show_online()
 
 

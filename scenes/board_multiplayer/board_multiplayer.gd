@@ -1,6 +1,6 @@
 extends "res://scenes/board/board.gd"
 
-@onready var multiplayer_srv = $"/root/Multiplayer"
+@onready var multiplayer_srv: MultiplayerManager = $"/root/Multiplayer"
 
 @onready var ui_multiplayer = $"ui_multiplayer"
 
@@ -9,7 +9,7 @@ var lock_multicall = 0
 var match_ended = false
 
 
-func _ready():
+func _ready() -> void:
 	super._ready()
 	self.multiplayer_srv.player_connected.connect(_on_player_connected)
 	self.multiplayer_srv.player_disconnected.connect(_on_player_disconnected)

@@ -146,6 +146,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="description" type="Label" parent="widgets/register" index="1" unique_id=80772177]
+custom_minimum_size = Vector2(960, 200)
 layout_mode = 0
 anchor_left = 0.1
 anchor_top = 0.5

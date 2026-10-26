@@ -14,7 +14,7 @@ var focus_object = null
 var focus_method = null
 
 
-func _ready():
+func _ready() -> void:
 	var _error = self.connect("pressed", Callable(self, "_on_button_pressed"))
 	self.label.set_message_translation(false)
 	self.label.notification(NOTIFICATION_TRANSLATION_CHANGED)

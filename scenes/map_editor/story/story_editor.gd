@@ -151,8 +151,20 @@ func _on_picker_requested(context: Dictionary[String, Variant]) -> void:
 					context
 				)
 			if context["tile_type"] not in ["decoration","damage","frame","terrain","ground","building"]:
+				var elements: Array[String] = []
+				elements += editor.map.templates._ground_templates.keys()
+				elements += editor.map.templates._damage_templates.keys()
+				elements += editor.map.templates._frame_templates.keys()
+				elements += editor.map.templates._decoration_templates.keys()
+				elements += editor.map.templates._railway_templates.keys()
+				elements += editor.map.templates._city_decoration_templates.keys()
+				elements += editor.map.templates._city_templates.keys()
+				elements += editor.map.templates._damaged_city_templates.keys()
+				elements += editor.map.templates._wall_templates.keys()
+				elements += editor.map.templates._nature_templates.keys()
+				elements += editor.map.templates._special_templates.keys()
 				picker_panel.load_list(
-					editor.map.templates._ground_templates.keys() + editor.map.templates._damage_templates.keys() + editor.map.templates._frame_templates.keys() + editor.map.templates._decoration_templates.keys() + editor.map.templates._railway_templates.keys() + editor.map.templates._city_decoration_templates.keys() + editor.map.templates._city_templates.keys() + editor.map.templates._damaged_city_templates.keys() + editor.map.templates._wall_templates.keys() + editor.map.templates._nature_templates.keys() + editor.map.templates._special_templates.keys(),
+					elements,
 					context
 				)
 		_switch_to_panel(picker_panel)

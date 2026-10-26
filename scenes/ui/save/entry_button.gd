@@ -1,49 +1,58 @@
+class_name SaveListEntry
 extends TextureButton
 
-@onready var label = $"label"
-@onready var stars = $"stars"
 
-var save_id
-var map_name
-var turn_no
-var created_at
+@onready var label: Label = $"label"
+@onready var stars: Node2D = $"stars"
 
-var bound_object = null
-var bound_method = null
+var save_id: int
+var map_name: String
+var turn_no: int
+var created_at: Dictionary[String, int]
 
-func _ready():
-	self.hide_stars()
-	self.label.set_message_translation(false)
-	self.label.notification(NOTIFICATION_TRANSLATION_CHANGED)
+var bound_object: Object = null
+var bound_method: String = ""
 
-func fill_data(fill_name, map_save_id, map_turn_no, map_created_at):
-	self.map_name = fill_name
-	self.save_id = map_save_id
-	self.turn_no = map_turn_no
-	self.created_at = map_created_at
 
-	self.refresh_label()
+func _ready() -> void:
+	hide_stars()
+	label.set_message_translation(false)
+	label.notification(NOTIFICATION_TRANSLATION_CHANGED)
 
-func refresh_label():
-	var new_text = self.map_name + " - " + tr("TR_TURN") + " " + str(self.turn_no) + " - "
-	new_text += str(self.created_at["year"]) + "-" + str(self.created_at["month"]) + "-" + str(self.created_at["day"])
-	new_text += " " + str(self.created_at["hour"]) + ":"
-	if self.created_at["minute"] < 10:
+
+func fill_data(fill_name: String, map_save_id: int, map_turn_no: int, map_created_at: Dictionary[String, int]) -> void:
+	map_name = fill_name
+	save_id = map_save_id
+	turn_no = map_turn_no
+	created_at = map_created_at
+
+	refresh_label()
+
+
+func refresh_label() -> void:
+	var new_text: String = map_name + " - " + tr("TR_TURN") + " " + str(turn_no) + " - "
+	new_text += str(created_at["year"]) + "-" + str(created_at["month"]) + "-" + str(created_at["day"])
+	new_text += " " + str(created_at["hour"]) + ":"
+	if created_at["minute"] < 10:
 		new_text += "0"
-	new_text += str(self.created_at["minute"])
-	self.label.set_text(new_text)
+	new_text += str(created_at["minute"])
+	label.set_text(new_text)
 
-func bind_method(new_object, new_method):
-	self.bound_object = new_object
-	self.bound_method = new_method
 
-func _on_button_pressed():
-	if self.bound_object != null:
-		self.bound_object.call_deferred(self.bound_method, self.save_id, self)
-		self.show_stars()
+func bind_method(new_object: Object, new_method: String) -> void:
+	bound_object = new_object
+	bound_method = new_method
 
-func show_stars():
-	self.stars.show()
 
-func hide_stars():
-	self.stars.hide()
+func _on_button_pressed() -> void:
+	if bound_object != null:
+		bound_object.call_deferred(bound_method, save_id, self)
+		show_stars()
+
+
+func show_stars() -> void:
+	stars.show()
+
+
+func hide_stars() -> void:
+	stars.hide()

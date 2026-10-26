@@ -4,13 +4,13 @@ class_name BaseTriggerTypeEditor
 var trigger_name
 var trigger_data
 
-@onready var audio = $"/root/SimpleAudioLibrary"
+@onready var audio: AudioManager = $"/root/SimpleAudioLibrary"
 
 signal trigger_data_updated(trigger_name, trigger_data)
 signal trigger_removal_requested(trigger_name)
 signal picker_requested(context)
 
-func show_panel():
+func show_panel() -> void:
 	self.show()
 
 func fill_trigger_data(new_trigger_name, new_trigger_data):

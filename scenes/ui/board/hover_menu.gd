@@ -1,55 +1,61 @@
 class_name HoverMenu
 extends Control
 
-const FADE_OUT_TIME = 3.0
 
-@onready var animations = $"animations"
+const FADE_OUT_TIME: float = 3.0
 
-var board = null
-var fade_out_timer = 0.0
-var hover_stack = 0
 
-var hovered_button = null
+@onready var animations: AnimationPlayer = $"animations"
 
-func _ready():
-	pass # Replace with function body.
+var board: GameBoard = null
+var fade_out_timer: float = 0.0
+var hover_stack: int = 0
 
-func _input(event):
+var hovered_button: String = ""
+
+
+func _ready() -> void:
+	pass
+
+
+func _input(event: InputEvent) -> void:
 	if not get_window().has_focus():
 		return
 
-	if self.board == null:
+	if board == null:
 		return
 
 	if event is InputEventMouseMotion:
-		self.fade_out_timer = 0.0
-		if self._should_pop_up():
-			self._fade_in()
+		fade_out_timer = 0.0
+		if _should_pop_up():
+			_fade_in()
 
-	if self.is_visible():
+	if is_visible():
 		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
-			self.call_deferred("_perform_action")
-
-func _should_pop_up():
-	return not self.is_visible() and self.board._can_current_player_perform_actions() and not self.board.ui.radial.is_visible() and not self.board.ui.is_popup_open()
-
-func _should_clear():
-	return self.is_visible() and (not self.board._can_current_player_perform_actions() or self.board.ui.radial.is_visible() or self.board.ui.is_popup_open())
+			call_deferred("_perform_action")
 
 
-func _physics_process(delta):
-	if self.board == null:
+func _should_pop_up() -> bool:
+	return not is_visible() and board._can_current_player_perform_actions() and not board.ui.radial.is_visible() and not board.ui.is_popup_open()
+
+
+func _should_clear() -> bool:
+	return is_visible() and (not board._can_current_player_perform_actions() or board.ui.radial.is_visible() or board.ui.is_popup_open())
+
+
+func _physics_process(delta: float) -> void:
+	if board == null:
 		return
 
-	if self.board.selected_tile != null:
-		if self.board.selected_tile.building.is_present():
+	if board.selected_tile != null:
+		if board.selected_tile.building.is_present():
 			$"build_button".show()
 		else:
 			$"build_button".hide()
 
-		if self.board.selected_tile.unit.is_present():
+		if board.selected_tile.unit.is_present():
 			$"stats_button".show()
-			if self.board.selected_tile.unit.tile.has_active_ability():
+			if board.selected_tile.unit.tile.has_active_ability():
 				$"skills_button".show()
 			else:
 				$"skills_button".hide()
@@ -62,29 +68,31 @@ func _physics_process(delta):
 		$"skills_button".hide()
 
 
-	if self.is_visible() and self.fade_out_timer > self.FADE_OUT_TIME:
-		self._fade_out()
+	if is_visible() and fade_out_timer > FADE_OUT_TIME:
+		_fade_out()
 
-	if self._should_clear():
-		self._fade_out()
+	if _should_clear():
+		_fade_out()
 
-	self.fade_out_timer += delta
+	fade_out_timer += delta
 
 
-func _fade_in():
-	self.hover_stack = 0
-	self.animations.play("show")
+func _fade_in() -> void:
+	hover_stack = 0
+	animations.play("show")
 
-func _fade_out():
-	self.hover_stack = 0
-	self.animations.play("hide")
 
-func _on_mouse_click_mouse_entered(button):
-	if self.board == null:
+func _fade_out() -> void:
+	hover_stack = 0
+	animations.play("hide")
+
+
+func _on_mouse_click_mouse_entered(button: String) -> void:
+	if board == null:
 		return
 
-	self.hover_stack += 1
-	self.hovered_button = button
+	hover_stack += 1
+	hovered_button = button
 
 	if button == "turn":
 		$"turn_button/white".show()
@@ -96,13 +104,13 @@ func _on_mouse_click_mouse_entered(button):
 		$"skills_button/button_anchor/white".show()
 
 
-func _on_mouse_click_mouse_exited(button):
-	if self.board == null:
+func _on_mouse_click_mouse_exited(button: String) -> void:
+	if board == null:
 		return
 
-	self.hover_stack -= 1
-	if self.hovered_button == button:
-		self.hovered_button = null
+	hover_stack -= 1
+	if hovered_button == button:
+		hovered_button = ""
 
 	if button == "turn":
 		$"turn_button/white".hide()
@@ -113,18 +121,19 @@ func _on_mouse_click_mouse_exited(button):
 	elif button == "skills":
 		$"skills_button/button_anchor/white".hide()
 
-func _perform_action():
-	if self.board == null:
+
+func _perform_action() -> void:
+	if board == null:
 		return
 
-	if self.hovered_button == "turn":
-		self.board.check_end_turn()
-		self._fade_out()
-	elif self.hovered_button == "build":
-		self.board._show_contextual_select_radial(true)
-	elif self.hovered_button == "stats":
-		self.board._open_context_panel_for_active_tile()
-	elif self.hovered_button == "skills":
-		self.board._show_contextual_select_radial(true)
+	if hovered_button == "turn":
+		board.check_end_turn()
+		_fade_out()
+	elif hovered_button == "build":
+		board._show_contextual_select_radial(true)
+	elif hovered_button == "stats":
+		board._open_context_panel_for_active_tile()
+	elif hovered_button == "skills":
+		board._show_contextual_select_radial(true)
 
-	self.hovered_button = null
+	hovered_button = ""

@@ -1,144 +1,152 @@
+class_name SkirmishPlayer
 extends Control
 
-const PLAYER_HUMAN = "human"
-const PLAYER_AI = "ai"
-const PLAYER_HUMAN_LABEL = "TR_HUMAN"
-const PLAYER_AI_LABEL = "AI"
 
-const AP_STEP = 50
-const AP_MAX = 150
+const PLAYER_HUMAN: String = "human"
+const PLAYER_AI: String = "ai"
+const PLAYER_HUMAN_LABEL: String = "TR_HUMAN"
+const PLAYER_AI_LABEL: String = "AI"
 
-@onready var blue_player = $"blue_player"
-@onready var red_player = $"red_player"
-@onready var yellow_player = $"yellow_player"
-@onready var green_player = $"green_player"
-@onready var black_player = $"black_player"
+const AP_STEP: int = 50
+const AP_MAX: int = 150
 
-@onready var blue_border = $"border_blue"
-@onready var red_border = $"border_red"
-@onready var yellow_border = $"border_yellow"
-@onready var green_border = $"border_green"
-@onready var black_border = $"border_black"
+@onready var blue_player: Label = $"blue_player"
+@onready var red_player: Label = $"red_player"
+@onready var yellow_player: Label = $"yellow_player"
+@onready var green_player: Label = $"green_player"
+@onready var black_player: Label = $"black_player"
 
-@onready var type_button = $"player_type/label"
-@onready var ap_button = $"starting_ap/label"
-@onready var team_button = $"team/label"
-@onready var swap_button = $"swap"
+@onready var blue_border: Sprite2D = $"border_blue"
+@onready var red_border: Sprite2D = $"border_red"
+@onready var yellow_border: Sprite2D = $"border_yellow"
+@onready var green_border: Sprite2D = $"border_green"
+@onready var black_border: Sprite2D = $"border_black"
 
-var side
-var ap
-var type
-@export var team = 1
-@export var index = 0
+@onready var type_button: Label = $"player_type/label"
+@onready var ap_button: Label = $"starting_ap/label"
+@onready var team_button: Label = $"team/label"
+@onready var swap_button: TextureButton = $"swap"
+
+var side: String
+var ap: int
+var type: String
+@export var team: int = 1
+@export var index: int = 0
 @export var swap_target: NodePath
-var swap_target_node: Node
+var swap_target_node: SkirmishPlayer
 
-@onready var audio = $"/root/SimpleAudioLibrary"
+@onready var audio: AudioManager = $"/root/SimpleAudioLibrary"
 
 
-func _ready():
-	self.swap_target_node = self.get_node(self.swap_target)
+func _ready() -> void:
+	swap_target_node = get_node(swap_target)
 
-func fill_panel(player_side):
-	self._reset_labels()
 
-	self.side = player_side
+func fill_panel(player_side: String) -> void:
+	_reset_labels()
+
+	side = player_side
 
 	match player_side:
 		"blue":
-			self.blue_player.show()
-			self.blue_border.show()
+			blue_player.show()
+			blue_border.show()
 		"red":
-			self.red_player.show()
-			self.red_border.show()
+			red_player.show()
+			red_border.show()
 		"yellow":
-			self.yellow_player.show()
-			self.yellow_border.show()
+			yellow_player.show()
+			yellow_border.show()
 		"green":
-			self.green_player.show()
-			self.green_border.show()
+			green_player.show()
+			green_border.show()
 		"black":
-			self.black_player.show()
-			self.black_border.show()
+			black_player.show()
+			black_border.show()
 
-func _reset_labels():
-	self.blue_player.hide()
-	self.red_player.hide()
-	self.yellow_player.hide()
-	self.green_player.hide()
-	self.black_player.hide()
 
-	self.blue_border.hide()
-	self.red_border.hide()
-	self.yellow_border.hide()
-	self.green_border.hide()
-	self.black_border.hide()
+func _reset_labels() -> void:
+	blue_player.hide()
+	red_player.hide()
+	yellow_player.hide()
+	green_player.hide()
+	black_player.hide()
 
-	self.ap = self.AP_STEP
-	self.type = self.PLAYER_HUMAN
-	self.side = null
+	blue_border.hide()
+	red_border.hide()
+	yellow_border.hide()
+	green_border.hide()
+	black_border.hide()
 
-	self._update_type_label()
-	self._update_ap_label()
-	self._update_team_label()
+	ap = AP_STEP
+	type = PLAYER_HUMAN
+	side = ""
 
-	if self.index == 0:
-		self.swap_button.hide()
+	_update_type_label()
+	_update_ap_label()
+	_update_team_label()
 
-func _update_type_label():
-	if self.type == self.PLAYER_HUMAN:
-		self.type_button.set_text(self.PLAYER_HUMAN_LABEL)
+	if index == 0:
+		swap_button.hide()
+
+
+func _update_type_label() -> void:
+	if type == PLAYER_HUMAN:
+		type_button.set_text(PLAYER_HUMAN_LABEL)
 	else:
-		self.type_button.set_text(self.PLAYER_AI_LABEL)
+		type_button.set_text(PLAYER_AI_LABEL)
 
-func _update_ap_label():
-	self.ap_button.set_text(str(self.ap) + " AP")
 
-func _update_team_label():
-	self.team_button.set_text(tr("TR_TEAM") + " " + str(self.team))
+func _update_ap_label() -> void:
+	ap_button.set_text(str(ap) + " AP")
 
-func _on_player_type_pressed():
-	self.audio.play("menu_click")
-	if self.type == self.PLAYER_HUMAN:
-		self.type = self.PLAYER_AI
+
+func _update_team_label() -> void:
+	team_button.set_text(tr("TR_TEAM") + " " + str(team))
+
+
+func _on_player_type_pressed() -> void:
+	audio.play("menu_click")
+	if type == PLAYER_HUMAN:
+		type = PLAYER_AI
 	else:
-		self.type = self.PLAYER_HUMAN
-	self._update_type_label()
+		type = PLAYER_HUMAN
+	_update_type_label()
 
 
-func _on_starting_ap_pressed():
-	self.audio.play("menu_click")
-	self.ap += self.AP_STEP
-	if self.ap > self.AP_MAX:
-		self.ap = 0
-	self._update_ap_label()
+func _on_starting_ap_pressed() -> void:
+	audio.play("menu_click")
+	ap += AP_STEP
+	if ap > AP_MAX:
+		ap = 0
+	_update_ap_label()
 
 
-func _on_swap_pressed():
-	self.audio.play("menu_click")
-	var own_side = self.side
-	var own_ap = self.ap
-	var own_type = self.type
-	var own_team = self.team
+func _on_swap_pressed() -> void:
+	audio.play("menu_click")
+	var own_side: String = side
+	var own_ap: int = ap
+	var own_type: String = type
+	var own_team: int = team
 
-	self.fill_panel(self.swap_target_node.side)
-	self.ap = self.swap_target_node.ap
-	self.type = self.swap_target_node.type
-	self.team = self.swap_target_node.team
-	self._update_type_label()
-	self._update_ap_label()
-	self._update_team_label()
+	fill_panel(swap_target_node.side)
+	ap = swap_target_node.ap
+	type = swap_target_node.type
+	team = swap_target_node.team
+	_update_type_label()
+	_update_ap_label()
+	_update_team_label()
 
-	self.swap_target_node.fill_panel(own_side)
-	self.swap_target_node.ap = own_ap
-	self.swap_target_node.type = own_type
-	self.swap_target_node.team = own_team
-	self.swap_target_node._update_type_label()
-	self.swap_target_node._update_ap_label()
-	self.swap_target_node._update_team_label()
+	swap_target_node.fill_panel(own_side)
+	swap_target_node.ap = own_ap
+	swap_target_node.type = own_type
+	swap_target_node.team = own_team
+	swap_target_node._update_type_label()
+	swap_target_node._update_ap_label()
+	swap_target_node._update_team_label()
 
-func _on_team_pressed():
-	self.team += 1
-	if self.team > 4:
-		self.team = 1
-	self._update_team_label()
+func _on_team_pressed() -> void:
+	team += 1
+	if team > 4:
+		team = 1
+	_update_team_label()

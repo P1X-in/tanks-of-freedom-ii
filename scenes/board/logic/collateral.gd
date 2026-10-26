@@ -58,7 +58,7 @@ func damage_terrain(tile: AbstractMapTile) -> bool:
 	var rotation: Vector3 = tile.terrain.tile.get_rotation_degrees()
 
 	tile.terrain.clear()
-	board.map.builder.place_terrain(tile.position, next_damage_stage_template, rotation.y)
+	board.map.builder.place_terrain(tile.position, next_damage_stage_template, int(rotation.y))
 	tile.terrain.tile.show_explosion()
 	tile.is_state_modified = true
 
