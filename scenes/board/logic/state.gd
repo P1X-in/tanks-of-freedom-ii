@@ -36,7 +36,7 @@ func switch_to_next_player() -> void:
 
 
 func get_current_player() -> Dictionary[String, Variant]:
-	return players[current_player]
+	return Dict.map_variant(players[current_player])
 
 
 func get_current_ap() -> int:
@@ -236,7 +236,10 @@ func add_hero_for_player(id: int, hero: HeroUnit) -> void:
 
 
 func get_heroes_for_player(id: int) -> Array[HeroUnit]:
-	return players[id]["heroes"].values()
+	var output: Array[HeroUnit] = []
+	for hero: HeroUnit in players[id]["heroes"].values():
+		output.append(hero)
+	return output
 
 
 func add_hero_for_side(side: String, hero: HeroUnit) -> void:

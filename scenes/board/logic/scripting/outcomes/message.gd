@@ -21,7 +21,7 @@ func _execute(_metadata: Dictionary[String, Variant]) -> void:
 
 	actor['portrait_tile'].tile_view_height_cam_modifier = -0.2
 
-	if colour != null:
+	if colour != null and colour != "":
 		var material_type: String = board.map.templates.MATERIAL_NORMAL
 		if actor['portrait_tile'].uses_metallic_material:
 			material_type = board.map.templates.MATERIAL_METALLIC
@@ -30,7 +30,7 @@ func _execute(_metadata: Dictionary[String, Variant]) -> void:
 
 	board.ui.show_story_dialog(text, actor, font_size)
 
-	if sound != null:
+	if sound != null and sound != "":
 		board.audio.play(sound)
 
 

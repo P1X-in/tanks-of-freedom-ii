@@ -34,7 +34,7 @@ func _get_outcome_metadata(event: BaseAILogicEvent) -> Dictionary[String, Varian
 
 
 func ingest_details(details: Dictionary[String, Variant]) -> void:
-	list = details['list']
+	list = Dict.arr_arr(details['list'])
 	if details.has('player'):
 		player_id = details['player']
 	if details.has('player_side'):

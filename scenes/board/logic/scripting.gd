@@ -21,8 +21,8 @@ func ingest_scripts(board_object: GameBoard, incoming_scripts: Dictionary[String
 		_setup_basic_win_condition()
 	else:
 		for trigger_name: String in scripts['triggers']:
-			if _is_trigger_valid(scripts['triggers'][trigger_name]):
-				triggers[trigger_name] = _setup_trigger(scripts['triggers'][trigger_name])
+			if _is_trigger_valid(Dict.map_variant(scripts['triggers'][trigger_name])):
+				triggers[trigger_name] = _setup_trigger(Dict.map_variant(scripts['triggers'][trigger_name]))
 			else:
 				print("Invalid trigger: ", trigger_name)
 
@@ -58,7 +58,7 @@ func _setup_trigger(trigger_definition: Dictionary[String, Variant]) -> BaseScri
 	new_trigger.outcome = _build_outcome_story(trigger_definition['story'])
 
 	new_trigger.board = board
-	new_trigger.ingest_details(trigger_definition['details'])
+	new_trigger.ingest_details(Dict.map_variant(trigger_definition['details']))
 
 	if trigger_definition.has('one_off'):
 		new_trigger.one_off = trigger_definition['one_off']
@@ -70,12 +70,12 @@ func _setup_trigger(trigger_definition: Dictionary[String, Variant]) -> BaseScri
 
 
 func _build_outcome_story(story_name: String) -> StoryOutcome:
-	var story_definition: Array[Dictionary] = scripts['stories'][story_name]
+	var story_definition: Array[Dictionary] = Dict.arr_dict(scripts['stories'][story_name])
 	var new_story: StoryOutcome = outcome_templates.get_outcome('story')
 	new_story.board = board
 
 	for step: Dictionary[String, Variant] in story_definition:
-		new_story.add_step(_build_outcome_story_step(step))
+		new_story.add_step(_build_outcome_story_step(Dict.map_variant(step)))
 
 	return new_story
 
@@ -84,7 +84,7 @@ func _build_outcome_story_step(step_definition: Dictionary[String, Variant]) -> 
 	var new_step: BaseStoryOutcome = outcome_templates.get_outcome(step_definition['action'])
 	new_step.board = board
 	if step_definition.has('details'):
-		new_step.ingest_details(step_definition['details'])
+		new_step.ingest_details(Dict.map_variant(step_definition['details']))
 	if step_definition.has('delay'):
 		new_step.delay = step_definition['delay']
 

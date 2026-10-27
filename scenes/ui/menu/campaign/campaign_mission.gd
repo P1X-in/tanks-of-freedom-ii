@@ -22,17 +22,17 @@ func _on_back_button_pressed() -> void:
 func _on_start_button_pressed() -> void:
 	audio.play("menu_click")
 
-	var mission_details: Dictionary[String, Variant] = manifest["missions"][mission_no]
+	var mission_details: Dictionary[String, Variant] = Dict.map_variant(manifest["missions"][mission_no])
 
 	match_setup.reset()
 	match_setup.campaign_name = manifest["name"]
 	match_setup.mission_no = mission_no
 
-	for player: Dictionary[String, Variant] in mission_details["players"]:
+	for player: Dictionary in mission_details["players"]:
 		if not player.has("alive"):
 			player["alive"] = true
 		if not player.has("team"):
-			player["team"] = null
+			player["team"] = -1
 		match_setup.add_player(player["side"], player["ap"], player["type"], player["alive"], player["team"])
 
 	switcher.board()
@@ -52,7 +52,7 @@ func load_mission(campaign_name: String, _mission_no: int) -> void:
 		main_menu.close_campaign_mission()
 		return
 
-	var mission_details: Dictionary[String, Variant] = manifest["missions"][mission_no]
+	var mission_details: Dictionary[String, Variant] = Dict.map_variant(manifest["missions"][mission_no])
 
 	title.set_text(mission_details["title"])
 	description.set_text(mission_details["description"])

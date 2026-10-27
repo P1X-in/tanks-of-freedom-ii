@@ -55,7 +55,7 @@ func _ready() -> void:
 
 
 func _ready_start() -> void:
-	if match_setup.restore_save_id == null:
+	if match_setup.restore_save_id == null or match_setup.restore_save_id == "":
 		match_setup.store_setup()
 		start_turn()
 	else:
@@ -199,7 +199,7 @@ func set_up_board() -> void:
 	var index: int = 0
 	for player_setup: Dictionary[String, Variant] in match_setup.setup:
 		if player_setup["side"] != map.templates.PLAYER_NEUTRAL:
-			_add_player_to_state(player_setup)
+			_add_player_to_state(Dict.map_variant(player_setup))
 			state.add_player_ap(index, player_setup["ap"])
 
 			state.set_player_team(player_setup["side"], state.get_player_team(player_setup["side"]))

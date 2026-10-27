@@ -111,7 +111,7 @@ func load_campaign(campaign_name: String) -> void:
 		return
 
 	title.set_text(manifest["title"])
-	_add_mission_markers(manifest["missions"])
+	_add_mission_markers(Dict.arr_dict(manifest["missions"]))
 	_select_latest_mission()
 
 	if campaign.is_campaign_complete(manifest["name"]):
@@ -140,7 +140,7 @@ func _add_mission_markers(missions: Array[Dictionary]) -> void:
 	var campaign_progress: int = campaign.get_campaign_progress(manifest["name"])
 
 	for mission: Dictionary in missions:
-		marker = _add_mission_marker(index, mission)
+		marker = _add_mission_marker(index, Dict.map_variant(mission))
 		if index <= campaign_progress:
 			marker.set_complete()
 		if index > campaign_progress + 1:

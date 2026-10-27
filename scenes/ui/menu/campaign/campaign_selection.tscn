@@ -156,23 +156,23 @@ offset_bottom = 350.0
 
 [node name="campaign1" parent="widgets" unique_id=1140634868 instance=ExtResource("2")]
 layout_mode = 0
-offset_left = 0.0
-offset_top = 0.0
-offset_right = 540.0
-offset_bottom = 180.0
+offset_left = 40.0
+offset_top = 40.0
+offset_right = 580.0
+offset_bottom = 220.0
 
 [node name="campaign2" parent="widgets" unique_id=145275071 instance=ExtResource("2")]
 layout_mode = 0
 offset_left = 620.0
-offset_top = 0.0
+offset_top = 40.0
 offset_right = 1160.0
-offset_bottom = 180.0
+offset_bottom = 220.0
 
 [node name="campaign3" parent="widgets" unique_id=1275318926 instance=ExtResource("2")]
 layout_mode = 0
-offset_left = 0.0
+offset_left = 40.0
 offset_top = 240.0
-offset_right = 540.0
+offset_right = 580.0
 offset_bottom = 420.0
 
 [node name="campaign4" parent="widgets" unique_id=1768664292 instance=ExtResource("2")]
@@ -184,9 +184,9 @@ offset_bottom = 420.0
 
 [node name="campaign5" parent="widgets" unique_id=70975516 instance=ExtResource("2")]
 layout_mode = 0
-offset_left = 0.0
+offset_left = 40.0
 offset_top = 440.0
-offset_right = 540.0
+offset_right = 580.0
 offset_bottom = 620.0
 
 [node name="campaign6" parent="widgets" unique_id=555413047 instance=ExtResource("2")]

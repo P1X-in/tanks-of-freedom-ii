@@ -34,7 +34,7 @@ func register_observer(event_type: String, observer_object: Object, observer_met
 
 func emit_event(event_object: BaseAILogicEvent) -> void:
 	if observers.has(event_object.type):
-		for observer: Object in observers[event_object.type]:
+		for observer: Dictionary in observers[event_object.type]:
 			if observer['observer_object'].suspended:
 				continue
 			observer['observer_object'].call(observer['observer_method'], event_object)

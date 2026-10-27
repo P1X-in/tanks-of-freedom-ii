@@ -50,10 +50,10 @@ extends Control
 var ability_icons: Array[Node2D] = [null, null, null]
 
 # Edge pan
-@onready var edge_pan_left: Node2D = $"edge_pan/left"
-@onready var edge_pan_right: Node2D = $"edge_pan/right"
-@onready var edge_pan_top: Node2D = $"edge_pan/top"
-@onready var edge_pan_bottom: Node2D = $"edge_pan/bottom"
+@onready var edge_pan_left: Control = $"edge_pan/left"
+@onready var edge_pan_right: Control = $"edge_pan/right"
+@onready var edge_pan_top: Control = $"edge_pan/top"
+@onready var edge_pan_bottom: Control = $"edge_pan/bottom"
 
 @onready var hover_menu: HoverMenu = $"buttons/hover_menu"
 

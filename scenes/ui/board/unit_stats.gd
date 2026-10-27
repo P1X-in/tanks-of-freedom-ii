@@ -68,7 +68,7 @@ func reset_view() -> void:
 func bind_unit(unit: BaseUnit, tile_preview: GameMapTile, board_object: GameBoard) -> void:
 	reset_view()
 
-	var stats: Dictionary[String, Variant] = unit.get_stats_with_modifiers()
+	var stats: Dictionary[String, int] = unit.get_stats_with_modifiers()
 
 	tile_highlight.set_tile(tile_preview, 0)
 	unit_name.set_text(unit.unit_name)

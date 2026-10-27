@@ -69,7 +69,7 @@ func is_excluded_vip(unit: BaseUnit) -> bool:
 
 
 func ingest_details(details: Dictionary[String, Variant]) -> void:
-	fields = details['fields']
+	fields = Dict.arr_dict(details['fields'])
 	if details.has('player'):
 		player_id = details['player']
 	if details.has('player_side'):

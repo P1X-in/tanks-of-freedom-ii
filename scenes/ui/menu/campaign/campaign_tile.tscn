@@ -11,10 +11,8 @@
 [node name="campaign" type="Control" unique_id=2024368269]
 layout_mode = 3
 anchors_preset = 0
-offset_left = 40.0
-offset_top = 40.0
-offset_right = 580.0
-offset_bottom = 220.0
+offset_right = 540.0
+offset_bottom = 180.0
 script = ExtResource("6")
 
 [node name="background" type="NinePatchRect" parent="." unique_id=1243826626]
