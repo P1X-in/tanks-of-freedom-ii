@@ -17,5 +17,5 @@ func _execute(_metadata: Dictionary[String, Variant]) -> void:
 
 func _ingest_details(details: Dictionary[String, Variant]) -> void:
 	ability_id = details['ability_id']
-	where = details['where']
+	where = Dict.arr_int(details['where'])
 	ban = details['ban']

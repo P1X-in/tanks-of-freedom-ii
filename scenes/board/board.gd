@@ -746,7 +746,7 @@ func _activate_production_ability(ability: ProductionAbility) -> void:
 			ability_markers.show_ability_markers_for_tile(ability, selected_tile)
 
 
-func activate_ability(args: Array[UnitAbility]) -> void:
+func activate_ability(args: Array) -> void:
 	var ability: UnitAbility = args[0]
 	if state.can_current_player_afford(ability.get_cost()) and not ability.is_on_cooldown():
 		toggle_radial_menu()

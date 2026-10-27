@@ -125,10 +125,10 @@ func can_pass_through(moving_unit: BaseUnit) -> bool:
 	return true
 
 
-func has_enemy_unit(side: String, team: int = 0) -> bool:
+func has_enemy_unit(side: String, team: int = -1) -> bool:
 	if unit.is_present():
 		if unit.tile.side != side:
-			if team != 0:
+			if team != -1:
 				return unit.tile.team != team
 			return true
 	return false

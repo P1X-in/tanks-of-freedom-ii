@@ -37,4 +37,5 @@ func _ingest_details(details: Dictionary[String, Variant]) -> void:
 	if details.has("who"):
 		who = Vector2i(details['who'][0], details['who'][1])
 	if details.has("fields"):
-		fields = details['fields']
+		for field: Dictionary in details['fields']:
+			fields.append(Dict.map_int(field))

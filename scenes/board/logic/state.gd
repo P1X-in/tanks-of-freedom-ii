@@ -12,7 +12,7 @@ var has_player_moved: bool = false
 var players: Array[Dictionary] = []
 
 
-func add_player(type: String, side: String, alive: bool = true, team: int = 0, peer_id: int = 0) -> void:
+func add_player(type: String, side: String, alive: bool = true, team: int = -1, peer_id: int = 0) -> void:
 	players.append({
 		"type": type,
 		"side": side,
@@ -73,7 +73,7 @@ func get_player_side_by_id(id: int) -> String:
 func get_player_team_by_id(id: int) -> int:
 	if id == null or id < 0:
 		return id
-	if players[id]['team'] != null and players[id]['team'] != 0:
+	if players[id]['team'] != null and players[id]['team'] != -1:
 		return players[id]['team']
 
 	return id
