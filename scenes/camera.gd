@@ -22,7 +22,7 @@ const MODE_AW: String = "AW"
 @export var device_id: int = 0
 @export var rotate_speed: int = 100
 @export var zoom_speed: int = 20
-@export var move_speed : int= 50
+@export var move_speed : int = 50
 @export var mouse_zoom_step: float = 2.0
 @export var camera_auto_pan_follow_speed: float = 9.0
 @export var camera_auto_pan_speed_modifier: float = 1.5
@@ -71,7 +71,7 @@ var script_operated: bool = false
 var reset_stick: bool = false
 
 var camera_start: Vector2
-var camera_destination: Vector2
+var camera_destination: Vector2 = Vector2(-1, -1)
 var camera_transit_time: float = 0.0
 var camera_in_transit: bool = false
 var camera_zoom_start: float
@@ -84,12 +84,13 @@ var last_shake_time: float = 0
 
 var snap_tile_box_to_camera: bool = true
 var mouse_drag: bool = false
-var mouse_click_position: Vector2
+var mouse_click_position: Vector2 = Vector2(-1, -1)
 
 var camera_pan: Vector2 = Vector2(0, 0)
 var _last_used_blur_magnitude: float = 0
 
 @onready var settings: GameSettings = $"/root/Settings"
+
 
 func _ready() -> void:
 	randomize()
@@ -148,7 +149,7 @@ func _input(event: InputEvent) -> void:
 		else:
 			mouse_click_position = Vector2(-1, -1)
 	elif event is InputEventMouseMotion:
-		if mouse_click_position != null:
+		if mouse_click_position != null and mouse_click_position != Vector2(-1, -1):
 			if event.position.distance_squared_to(mouse_click_position) > MOUSE_MOVE_THRESHOLD:
 				mouse_drag = true
 		else:
@@ -167,7 +168,7 @@ func _process(delta: float) -> void:
 	if paused:
 		return
 
-	if camera_destination != null:
+	if camera_destination != null and camera_destination != Vector2(-1, -1):
 		pan_camera(delta)
 
 	if camera_angle_y != _camera_angle_y:
@@ -494,6 +495,7 @@ func get_position_state() -> Array[float]:
 
 	return [camera_position.x, camera_position.y, camera_position.z, camera_distance, tof_camera_distance, aw_camera_distance]
 
+
 func restore_from_state(state: Array[float]) -> void:
 	set_position(Vector3(state[0], state[1], state[2]))
 	if state.size() > 3:
@@ -502,7 +504,7 @@ func restore_from_state(state: Array[float]) -> void:
 		aw_camera_distance = state[5]
 
 
-func _on_edge_pan(direction_vector: Vector2) -> void:
+func _on_edge_pan(direction_vector: Array) -> void:
 	if mouse_drag:
 		camera_pan.x = 0
 		camera_pan.y = 0
