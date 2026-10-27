@@ -95,7 +95,7 @@ func get_entries_page(page_number: int, page_size: int) -> Array[Dictionary]:
 	var index_start: int = page_number * page_size
 	var index_end: int = index_start + page_size
 
-	var entries_list: Array[SaveListEntry] = []
+	var entries_list: Array[Dictionary] = []
 
 	for autosave_entry: Dictionary in autosave:
 		if not autosave_entry.is_empty():
@@ -104,7 +104,8 @@ func get_entries_page(page_number: int, page_size: int) -> Array[Dictionary]:
 	if saves.size() > 0:
 		var saves_copy: Array[Dictionary] = saves.duplicate()
 		saves_copy.reverse()
-		entries_list += saves_copy
+		for entry: Dictionary in saves_copy:
+			entries_list.append(entry)
 
 	var entries_count: int = entries_list.size()
 	if index_end > entries_count:

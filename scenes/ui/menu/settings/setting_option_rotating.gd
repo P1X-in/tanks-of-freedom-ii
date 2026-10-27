@@ -30,7 +30,7 @@ func _read_setting() -> void:
 			if known_value is String:
 				button_label.set_text(known_value)
 			else:
-				button_label.set_text(str(known_value))
+				button_label.set_text(str(int(known_value)))
 			return
 
 	button_label.set_text("???")

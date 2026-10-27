@@ -25,6 +25,9 @@ func _ready() -> void:
 func _read_setting() -> void:
 	var value: Variant = settings.get_option(option_key)
 
+	if is_int:
+		value = int(value)
+
 	text_input.set_text(str(value))
 
 

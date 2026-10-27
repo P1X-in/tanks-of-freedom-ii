@@ -209,12 +209,12 @@ func refresh_current_entries_page() -> void:
 	var entry: Dictionary[String, Variant]
 
 	for index: int in range(entries_page.size()):
-		entry = entries_page[index]
+		entry = Dict.map_variant(entries_page[index])
 		entry_buttons[index].fill_data(
 			entry["label"],
 			entry["save_id"],
 			entry["turn"],
-			entry["created_at"]
+			Dict.map_int(entry["created_at"])
 		)
 		entry_buttons[index].show()
 

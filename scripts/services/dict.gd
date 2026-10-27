@@ -37,6 +37,13 @@ func map_array(dict: Dictionary) -> Dictionary[String, Array]:
 	return output
 
 
+func map_int(dict: Dictionary) -> Dictionary[String, int]:
+	var output: Dictionary[String, int] = {}
+	for key: String in dict:
+		output[key] = dict[key]
+	return output
+
+
 func arr_int(arr: Array) -> Array[int]:
 	var output: Array[int]
 	for val: int in arr:
