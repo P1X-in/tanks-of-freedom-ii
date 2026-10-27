@@ -370,7 +370,7 @@ func setup_radial_menu(context_object: Object = null) -> void:
 		radial_abilities.fill_radial_with_ability_bans(self, ui.radial, context_object)
 
 
-func handle_picker_output(args: Array[String]) -> void:
+func handle_picker_output(args: Array) -> void:
 	var map_name: String = args[0]
 	var context: String = args[1]
 

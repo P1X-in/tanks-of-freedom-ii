@@ -277,7 +277,7 @@ func load_state_from_id(save_id: int) -> void:
 	match_setup.map_name = save_data["map_name"]
 	match_setup.campaign_name = save_data["campaign_name"]
 	match_setup.mission_no = save_data["mission_no"]
-	match_setup.stored_setup = save_data["initial_setup"]
+	match_setup.stored_setup = Dict.arr_dict(save_data["initial_setup"])
 	for player: Dictionary in save_data["players"]:
 		match_setup.add_player(
 			player["side"],

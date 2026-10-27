@@ -31,7 +31,6 @@ func _observe(event: BaseAILogicEvent) -> void:
 		else:
 			execute_outcome(event)
 
-
 func execute_outcome(event: BaseAILogicEvent) -> void:
 	super.execute_outcome(event)
 	board.set_last_unit_move({})
@@ -70,6 +69,8 @@ func is_excluded_vip(unit: BaseUnit) -> bool:
 
 func ingest_details(details: Dictionary[String, Variant]) -> void:
 	fields = Dict.arr_dict(details['fields'])
+	for i: int in fields.size():
+		fields[i] = Dict.map_int(fields[i])
 	if details.has('player'):
 		player_id = details['player']
 	if details.has('player_side'):
@@ -79,7 +80,7 @@ func ingest_details(details: Dictionary[String, Variant]) -> void:
 	if details.has('unit_tag'):
 		unit_tag = details['unit_tag']
 	if details.has('excluded'):
-		for unit: Array[int] in details['excluded']:
+		for unit: Array in details['excluded']:
 			exclude_vip(unit[0], unit[1])
 
 

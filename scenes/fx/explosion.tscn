@@ -98,6 +98,8 @@ colors = PackedColorArray(1, 0.921569, 0.521569, 1, 1, 0.701961, 0.145098, 1, 1,
 gradient = SubResource("1")
 
 [sub_resource type="ParticleProcessMaterial" id="17"]
+emission_shape = 1
+emission_sphere_radius = 1.0
 direction = Vector3(0, 1, 0)
 spread = 90.0
 initial_velocity_min = 5.5
@@ -105,8 +107,8 @@ initial_velocity_max = 6.5
 angular_velocity_min = 20.0
 angular_velocity_max = 20.0
 gravity = Vector3(0, 0, 0)
-linear_accel_min = 9.8
-linear_accel_max = 10.2
+linear_accel_min = 5.9999976
+linear_accel_max = 6.9999976
 linear_accel_curve = SubResource("4")
 damping_min = 10.0
 damping_max = 10.0

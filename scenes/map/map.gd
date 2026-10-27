@@ -127,7 +127,7 @@ func move_camera_to_position(destination: Vector2i) -> void:
 	camera.move_camera_to_position(Vector2(destination) * TILE_SIZE + Vector2(0.5, 0.5) * TILE_SIZE)
 
 
-func move_camera_to_position_if_far_away(destination: Vector2, tolerance: int = 5, zoom: float = -1.0) -> bool:
+func move_camera_to_position_if_far_away(destination: Vector2i, tolerance: int = 5, zoom: float = -1.0) -> bool:
 	if zoom != -1.0:
 		camera.set_camera_zoom(zoom)
 

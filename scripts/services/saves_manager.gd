@@ -79,8 +79,8 @@ func load_saves_from_file() -> void:
 		saves = Dict.arr_dict(save_data["saves"])
 	if save_data.has("autosave"):
 		if save_data["autosave"] is Dictionary:
-			save_data["autosave"] = [save_data["autosave"], null, null]
-			autosave = save_data["autosave"]
+			save_data["autosave"] = [save_data["autosave"], {}, {}]
+			autosave = Dict.arr_dict(save_data["autosave"])
 			_migrate_saves()
 			save_list_to_file()
 		autosave = Dict.arr_dict(save_data["autosave"])

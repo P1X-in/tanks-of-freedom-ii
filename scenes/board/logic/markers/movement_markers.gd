@@ -41,7 +41,6 @@ func show_unit_movement_markers_for_tile(tile: AbstractMapTile, ap_limit: int) -
 	reset()
 	add_path_root(tile)
 	expand_from_tile(tile, tile.unit.tile.get_move(), 0, tile.unit.tile, ap_limit)
-	print(created_markers)
 
 
 func mark_tile_cost(tile: AbstractMapTile, cost: int) -> void:

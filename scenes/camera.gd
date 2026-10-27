@@ -77,7 +77,7 @@ var camera_in_transit: bool = false
 var camera_zoom_start: float
 var camera_tof_zoom_start: float
 var camera_aw_zoom_start: float
-var camera_zoom_fraction: float
+var camera_zoom_fraction: float = -1.0
 
 var shakes_left: int = 0
 var last_shake_time: float = 0
@@ -388,7 +388,7 @@ func pan_camera(delta: float) -> void:
 
 	set_position(camera_position)
 
-	if camera_zoom_fraction != null:
+	if camera_zoom_fraction != -1.0:
 		camera_distance = camera_zoom_start + (camera_distance_min + (camera_distance_max - camera_distance_min) * camera_zoom_fraction - camera_zoom_start) * transit_time
 		tof_camera_distance = camera_tof_zoom_start + (tof_camera_distance_min + (tof_camera_distance_max - tof_camera_distance_min) * camera_zoom_fraction - camera_tof_zoom_start) * transit_time
 		aw_camera_distance = camera_aw_zoom_start + (aw_camera_distance_min + (aw_camera_distance_max - aw_camera_distance_min) * camera_zoom_fraction - camera_aw_zoom_start) * transit_time

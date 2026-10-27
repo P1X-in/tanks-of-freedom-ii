@@ -497,7 +497,7 @@ func restore_from_state(state: Dictionary[String, Variant]) -> void:
 	experience = int(state["stats"]["experience"])
 	kills = int(state["stats"]["kills"])
 	team = state["team"]
-	modifiers = state["modifiers"]
+	modifiers = Dict.map_int(state["modifiers"])
 
 	_update_healthbar()
 	_update_energy()

@@ -51,6 +51,20 @@ func arr_int(arr: Array) -> Array[int]:
 	return output
 
 
+func arr_float(arr: Array) -> Array[float]:
+	var output: Array[float]
+	for val: float in arr:
+		output.append(val)
+	return output
+
+
+func arr_str(arr: Array) -> Array[String]:
+	var output: Array[String]
+	for val: String in arr:
+		output.append(val)
+	return output
+
+
 func arr_dict(arr: Array) -> Array[Dictionary]:
 	var output: Array[Dictionary]
 	for val: Dictionary in arr:

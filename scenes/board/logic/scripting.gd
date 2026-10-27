@@ -132,7 +132,7 @@ func get_save_data() -> Dictionary[String, Variant]:
 
 
 func restore_from_state(state: Dictionary[String, Variant]) -> void:
-	trigger_groups = state["groups"]
+	trigger_groups = Dict.map_dict(state["groups"])
 
 	for trigger_name: String in state["triggers"].keys():
-		triggers[trigger_name].restore_from_state(state["triggers"][trigger_name])
+		triggers[trigger_name].restore_from_state(Dict.map_variant(state["triggers"][trigger_name]))

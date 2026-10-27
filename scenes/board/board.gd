@@ -731,7 +731,7 @@ func cheat_level_up() -> void:
 	tile.unit.tile.level_up()
 
 
-func activate_production_ability(args: Array[ProductionAbility]) -> void:
+func activate_production_ability(args: Array) -> void:
 	toggle_radial_menu()
 	_activate_production_ability(args[0])
 
@@ -1029,8 +1029,8 @@ func _restore_saved_state(save_data: Dictionary[String, Variant]) -> void:
 	# restore basic state elements
 	state.turn = save_data["turn"]
 	state.current_player = save_data["active_player"]
-	map.camera.restore_from_state(save_data["camera"])
-	ui.objectives.restore_from_state(save_data["objectives"])
+	map.camera.restore_from_state(Dict.arr_float(save_data["camera"]))
+	ui.objectives.restore_from_state(Dict.arr_str(save_data["objectives"]))
 	if save_data.has("player_moved"):
 		state.has_player_moved = save_data["player_moved"]
 	if save_data.has("turn_limit"):
@@ -1041,12 +1041,12 @@ func _restore_saved_state(save_data: Dictionary[String, Variant]) -> void:
 	# restore tiles state
 	map.model.wipe_all_units()
 	for tile_key: String in save_data["tiles"].keys():
-		map.builder.rebuild_tile(tile_key, save_data["tiles"][tile_key])
+		map.builder.rebuild_tile(tile_key, Dict.map_variant(save_data["tiles"][tile_key]))
 	map.hide_invisible_tiles()
 	state.register_heroes(map.model)
 
 	# restore triggers
-	scripting.restore_from_state(save_data["triggers"])
+	scripting.restore_from_state(Dict.map_variant(save_data["triggers"]))
 
 	# resume turn after state is loaded
 	update_for_current_player()

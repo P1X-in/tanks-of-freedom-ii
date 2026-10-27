@@ -368,7 +368,7 @@ func rebuild_tile(tile_id: String, tile_data: Dictionary[String, Variant]) -> vo
 	place_tile(tile_id, tile_data)
 	tile.is_state_modified = true
 	if tile.unit.is_present():
-		tile.unit.tile.restore_from_state(tile_data["unit"])
+		tile.unit.tile.restore_from_state(Dict.map_variant(tile_data["unit"]))
 		if tile_data["unit"].has("passenger"):
 			var passenger: BaseUnit = map.templates.get_template(tile_data["unit"]["passenger"]["tile"])
 			passenger.set_rotation(Vector3(0, deg_to_rad(tile_data["unit"]["passenger"]["rotation"]), 0))
