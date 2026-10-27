@@ -56,7 +56,7 @@ func sfx_effect(sfx_name: String) -> void:
 	if not audio.sounds_enabled:
 		return
 
-	var audio_player: AudioStreamPlayer = get_node_or_null("audio/" + sfx_name)
+	var audio_player: AudioStreamPlayer3D = get_node_or_null("audio/" + sfx_name)
 	if audio_player != null:
 		audio_player.play()
 

@@ -44,6 +44,7 @@ offset_right = 60.0
 offset_bottom = 70.0
 
 [node name="coin_view" parent="resources" unique_id=1466992755 instance=ExtResource("3")]
+zoom_value = 5.0
 
 [node name="label" type="Label" parent="resources/coin_view" unique_id=486670256]
 offset_left = -30.0
