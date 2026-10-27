@@ -100,12 +100,12 @@ func _on_new_story_step_created(story_name: String) -> void:
 
 func _on_step_page_load_requested(story_name: String, page_no: int) -> void:
 	if stories_data.has(story_name):
-		story_panel.show_page(story_name, stories_data[story_name], page_no)
+		story_panel.show_page(story_name, Dict.arr_dict(stories_data[story_name]), page_no)
 
 
 func _on_step_edit_requested(story_name: String, step_no: int) -> void:
 	if stories_data.has(story_name):
-		story_panel.edit_step(step_no, stories_data[story_name][step_no])
+		story_panel.edit_step(step_no, Dict.map_variant(stories_data[story_name][step_no]))
 
 
 func _on_step_data_updated(story_name: String, step_no: int, step_data: Dictionary[String, Variant]) -> void:

@@ -64,7 +64,7 @@ func _on_triggers_page_load_request(page_no: int) -> void:
 
 
 func _on_trigger_edit_requested(trigger_name: String) -> void:
-	listing_panel.edit_trigger(trigger_name, triggers_data[trigger_name])
+	listing_panel.edit_trigger(trigger_name, Dict.map_variant(triggers_data[trigger_name]))
 
 
 func _on_trigger_data_updated(trigger_name: String, trigger_data: Dictionary[String, Variant]) -> void:

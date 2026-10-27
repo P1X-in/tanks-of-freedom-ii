@@ -79,7 +79,7 @@ func _fill_page(list_slice: Array[Dictionary], steps_list: Array[Dictionary], pa
 		step_label = list_slice[index]["action"]
 
 		if edit_panels.has(list_slice[index]["action"]):
-			step_label = edit_panels[list_slice[index]["action"]].build_step_label(list_slice[index])
+			step_label = edit_panels[list_slice[index]["action"]].build_step_label(Dict.map_variant(list_slice[index]))
 
 		list_elements[index].set_step_name(page_no * _page_size + index, step_label)
 		list_elements[index].show()

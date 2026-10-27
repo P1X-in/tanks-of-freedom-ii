@@ -27,7 +27,7 @@ var enable_healthbar: bool = false
 
 @export var unit_name: String = ""
 @export var side: String = "neutral"
-var team: int = 0
+var team: int = -1
 @export var material_type: String = "normal"
 
 @export var max_hp: int = 10

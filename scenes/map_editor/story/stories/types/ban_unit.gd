@@ -12,11 +12,11 @@ func fill_step_data(new_step_no: int, new_step_data: Dictionary[String, Variant]
 
 	if step_data.has("details"):
 		if step_data["details"].has("where"):
-			$"where/x".set_text(str(step_data["details"]["where"][0]))
-			$"where/y".set_text(str(step_data["details"]["where"][1]))
+			$"where/x".set_text(str(int(step_data["details"]["where"][0])))
+			$"where/y".set_text(str(int(step_data["details"]["where"][1])))
 
 		if step_data["details"].has("ability_id"):
-			$"ability/id".set_text(str(step_data["details"]["ability_id"]))
+			$"ability/id".set_text(str(int(step_data["details"]["ability_id"])))
 
 		if step_data["details"].has("ban"):
 			if step_data["details"]["ban"]:

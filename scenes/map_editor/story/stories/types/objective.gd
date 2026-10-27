@@ -11,7 +11,7 @@ func fill_step_data(new_step_no: int, new_step_data: Dictionary[String, Variant]
 
 	if step_data.has("details"):
 		if step_data["details"].has("slot"):
-			$"slot/slot".set_text(str(step_data["details"]["slot"]))
+			$"slot/slot".set_text(str(int(step_data["details"]["slot"])))
 
 		if step_data["details"].has("clear"):
 			if step_data["details"]["clear"]:
@@ -27,7 +27,7 @@ func build_step_label(requested_step_data: Dictionary[String, Variant]) -> Strin
 	var label: String = requested_step_data["action"]
 	if requested_step_data.has("details"):
 		if requested_step_data["details"].has("slot"):
-			label += " " + str(requested_step_data["details"]["slot"])
+			label += " " + str(int(requested_step_data["details"]["slot"]))
 	return label
 
 
