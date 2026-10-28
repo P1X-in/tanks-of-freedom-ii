@@ -8,37 +8,37 @@ func fill_step_data(new_step_no: int, new_step_data: Dictionary[String, Variant]
 	$"vip/x".set_text("")
 	$"vip/y".set_text("")
 
-	if self.step_data.has("details"):
-		if self.step_data["details"].has("who"):
-			$"vip/x".set_text(str(self.step_data["details"]["who"][0]))
-			$"vip/y".set_text(str(self.step_data["details"]["who"][1]))
+	if step_data.has("details"):
+		if step_data["details"].has("who"):
+			$"vip/x".set_text(str(step_data["details"]["who"][0]))
+			$"vip/y".set_text(str(step_data["details"]["who"][1]))
 
 
 func _compile_step_data() -> Dictionary[String, Variant]:
-	self.step_data = super._compile_step_data()
+	step_data = super._compile_step_data()
 
 	var x: String = $"vip/x".get_text()
 	var y: String = $"vip/y".get_text()
 
-	self.step_data["details"] = {}
+	step_data["details"] = {}
 
 	if x != "" and y != "":
-		self.step_data["details"]["who"] = [int(x), int(y)]
+		step_data["details"]["who"] = [int(x), int(y)]
 
-	return self.step_data
+	return step_data
 
 
 func _on_picker_button_pressed() -> void:
-	self.audio.play("menu_click")
+	audio.play("menu_click")
 
 	var vip_position: Array[int] = []
-	if self.step_data["details"].has("who"):
-		vip_position = self.step_data["details"]["who"]
+	if step_data["details"].has("who"):
+		vip_position = step_data["details"]["who"]
 
-	self.picker_requested.emit({
+	picker_requested.emit({
 		"type": "position",
 		"position": vip_position,
-		"step_no": self.step_no
+		"step_no": step_no
 	})
 
 func _handle_picker_response(response: Variant, context: Dictionary[String, Variant]) -> void:

@@ -14,7 +14,7 @@ func _gather_ability_actions(entity_tile: AbstractMapTile, _ap: int, _board: Gam
 	if unit.attacks > 0 and unit.move > 1:
 		return []
 
-	if self.pathfinder.enemy_units.size() < 1:
+	if pathfinder.enemy_units.size() < 1:
 		return []
 
 	var actions: Array[AbstractAIAction] = []
@@ -22,7 +22,7 @@ func _gather_ability_actions(entity_tile: AbstractMapTile, _ap: int, _board: Gam
 
 	for ability: UnitAbility in unit.active_abilities:
 		if ability.is_visible() and not ability.is_on_cooldown():
-			action = self._ability_action(ability, entity_tile)
+			action = _ability_action(ability, entity_tile)
 			ability.active_source_tile = entity_tile
 			action.delay = 0.5
 			action.value = 50

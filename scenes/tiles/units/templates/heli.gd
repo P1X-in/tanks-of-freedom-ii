@@ -20,7 +20,7 @@ func disable_shadow() -> void:
 func get_dict() -> Dictionary[String, Variant]:
 	var new_dict: Dictionary[String, Variant] = super.get_dict()
 
-	if self.passenger != null:
-		new_dict["passenger"] = self.passenger.get_dict()
+	if passenger != null:
+		new_dict["passenger"] = passenger.get_dict()
 
 	return new_dict

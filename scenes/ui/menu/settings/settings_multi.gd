@@ -26,10 +26,10 @@ func _ready() -> void:
 
 
 func _on_reset_button_pressed() -> void:
-	for setting_key: String in self.defaults:
-		self.settings.set_option(setting_key, self.defaults[setting_key])
+	for setting_key: String in defaults:
+		settings.set_option(setting_key, defaults[setting_key])
 
-	self.audio.play("menu_click")
+	audio.play("menu_click")
 	$VBoxContainer/game_port._read_setting()
 	$VBoxContainer/discovery_port._read_setting()
 	$VBoxContainer/online_domain._read_setting()

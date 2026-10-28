@@ -11,20 +11,20 @@ func fill_step_data(new_step_no: int, new_step_data: Dictionary[String, Variant]
 	$"where/y".set_text("")
 	$"path/path".set_text("")
 
-	if self.step_data.has("details"):
-		if self.step_data["details"].has("who"):
-			$"who/x".set_text(str(self.step_data["details"]["who"][0]))
-			$"who/y".set_text(str(self.step_data["details"]["who"][1]))
-		if self.step_data["details"].has("where"):
-			$"where/x".set_text(str(self.step_data["details"]["where"][0]))
-			$"where/y".set_text(str(self.step_data["details"]["where"][1]))
+	if step_data.has("details"):
+		if step_data["details"].has("who"):
+			$"who/x".set_text(str(step_data["details"]["who"][0]))
+			$"who/y".set_text(str(step_data["details"]["who"][1]))
+		if step_data["details"].has("where"):
+			$"where/x".set_text(str(step_data["details"]["where"][0]))
+			$"where/y".set_text(str(step_data["details"]["where"][1]))
 
-		if self.step_data["details"].has("path"):
-			$"path/path".set_text(",".join(self.step_data["details"]["path"]))
+		if step_data["details"].has("path"):
+			$"path/path".set_text(",".join(step_data["details"]["path"]))
 
 
 func _compile_step_data() -> Dictionary[String, Variant]:
-	self.step_data = super._compile_step_data()
+	step_data = super._compile_step_data()
 
 	var x1: String = $"who/x".get_text()
 	var y1: String = $"who/y".get_text()
@@ -32,17 +32,17 @@ func _compile_step_data() -> Dictionary[String, Variant]:
 	var y2: String = $"where/y".get_text()
 	var path: Array[String] = Array($"path/path".get_text().split(","))
 
-	self.step_data["details"] = {}
+	step_data["details"] = {}
 
 	if x1 != "" and y1 != "":
-		self.step_data["details"]["who"] = [int(x1), int(y1)]
+		step_data["details"]["who"] = [int(x1), int(y1)]
 	if x2 != "" and y2 != "":
-		self.step_data["details"]["where"] = [int(x2), int(y2)]
+		step_data["details"]["where"] = [int(x2), int(y2)]
 
 	if path.size() > 0:
-		self.step_data["details"]["path"] = path
+		step_data["details"]["path"] = path
 
-	return self.step_data
+	return step_data
 
 
 func _handle_picker_response(response: Variant, context: Dictionary[String, Variant]) -> void:
@@ -79,9 +79,9 @@ func _request_picker_for_fields(identifier: String, input_x: LineEdit, input_y: 
 	if x != "" and y != "":
 		current_position = [int(x), int(y)]
 
-	self.picker_requested.emit({
+	picker_requested.emit({
 		"type": "position",
 		"position": current_position,
-		"step_no": self.step_no,
+		"step_no": step_no,
 		"field_id": identifier
 	})

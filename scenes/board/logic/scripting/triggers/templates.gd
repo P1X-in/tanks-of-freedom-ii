@@ -16,4 +16,4 @@ var templates: Dictionary[String, Resource] = {
 
 
 func get_trigger(name: String) -> BaseScriptingTrigger:
-	return self.templates[name].new()
+	return templates[name].new()

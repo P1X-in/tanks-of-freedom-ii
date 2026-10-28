@@ -13,6 +13,7 @@ func _init() -> void:
 
 func _observe(event: BaseAILogicEvent) -> void:
 	if vip_id != -1 and event.unit_id == vip_id:
+		vip_id = -1
 		vip = null
 		execute_outcome(event)
 	elif vip_id == -1 and event.unit_type == unit_type:
@@ -41,12 +42,12 @@ func ingest_details(details: Dictionary[String, Variant]) -> void:
 
 func get_save_data() -> Dictionary[String, Variant]:
 	var save_data: Dictionary[String, Variant] = super.get_save_data()
-	if vip != null and not is_instance_valid(vip):
-		vip = null
 	save_data["vip"] = board.map.model.get_unit_position(vip)
 	return save_data
 
 func restore_from_state(state: Dictionary[String, Variant]) -> void:
 	super.restore_from_state(state)
+	vip_id = -1
+	vip = null
 	if not state["vip"].is_empty():
 		set_vip(state["vip"][0], state["vip"][1])

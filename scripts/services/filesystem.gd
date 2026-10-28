@@ -6,7 +6,7 @@ func file_exists(filepath: String) -> bool:
 
 func _dir_exists_os(dirpath: String) -> bool:
 	var real_path: String = OS.get_executable_path().get_base_dir().path_join(dirpath)
-	return self._dir_exists_project(real_path)
+	return _dir_exists_project(real_path)
 
 
 func _dir_exists_project(dirpath: String) -> bool:
@@ -17,7 +17,7 @@ func _dir_exists_project(dirpath: String) -> bool:
 
 
 func dir_exists(dirpath: String) -> bool:
-	return self._dir_exists_os(dirpath) or self._dir_exists_project(dirpath)
+	return _dir_exists_os(dirpath) or _dir_exists_project(dirpath)
 
 
 func read_json_from_file(filepath: String) -> Dictionary[String, Variant]:
@@ -49,10 +49,10 @@ func write_data_as_json_to_file(filepath: String, data: Variant) -> void:
 
 
 func dir_list(dirpath: String, files: bool = false) -> Array[String]:
-	if self._dir_exists_os(dirpath):
-		return self._dir_list_os(dirpath, files)
-	elif self._dir_exists_project(dirpath):
-		return self._dir_list(dirpath, files)
+	if _dir_exists_os(dirpath):
+		return _dir_list_os(dirpath, files)
+	elif _dir_exists_project(dirpath):
+		return _dir_list(dirpath, files)
 	return []
 
 
@@ -80,4 +80,4 @@ func _dir_list(dirpath: String, files: bool = false) -> Array[String]:
 
 func _dir_list_os(dirpath: String, files: bool = false) -> Array[String]:
 	var real_path: String = OS.get_executable_path().get_base_dir().path_join(dirpath)
-	return self._dir_list(real_path, files)
+	return _dir_list(real_path, files)

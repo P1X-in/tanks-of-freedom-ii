@@ -10,7 +10,7 @@ func _execute(board: GameBoard, position: Vector2i) -> void:
 		source_tile = board.map.model.get_tile(position)
 
 	for neighbour: AbstractMapTile in source_tile.neighbours.values():
-		if neighbour.has_friendly_unit(self.source.side):
+		if neighbour.has_friendly_unit(source.side):
 			unit = neighbour.unit.tile
 			if unit.unit_class in ["tank", "mobile_infantry"]:
 				unit.apply_modifier("attack_air", true)

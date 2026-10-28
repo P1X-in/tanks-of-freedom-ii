@@ -12,6 +12,6 @@ func _execute(board: GameBoard, position: Vector2i) -> void:
 		source_tile = board.map.model.get_tile(position)
 
 	for neighbour: AbstractMapTile in source_tile.neighbours.values():
-		if neighbour.has_friendly_unit(self.source.side):
-			neighbour.unit.tile.heal(self.HEAL)
+		if neighbour.has_friendly_unit(source.side):
+			neighbour.unit.tile.heal(HEAL)
 			board.heal_a_tile(neighbour)

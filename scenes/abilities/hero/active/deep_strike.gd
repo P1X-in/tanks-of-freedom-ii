@@ -7,9 +7,9 @@ var deep_strike_executor_template: PackedScene = preload("res://scenes/abilities
 
 
 func _execute(board: GameBoard, position: Vector2i) -> void:
-	var executor: DeepStrikeExecutor = self.deep_strike_executor_template.instantiate()
+	var executor: DeepStrikeExecutor = deep_strike_executor_template.instantiate()
 
-	executor.set_up(board, position, self.source, self.unit_template)
+	executor.set_up(board, position, source, unit_template)
 	board.ability_markers.add_child(executor)
 	executor.set_position(board.map.map_to_local(position))
 

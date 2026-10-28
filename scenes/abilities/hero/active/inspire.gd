@@ -11,4 +11,4 @@ func _execute(board: GameBoard, position: Vector2i) -> void:
 
 
 func is_tile_applicable(tile: AbstractMapTile, _source_tile: AbstractMapTile) -> bool:
-	return tile.has_friendly_unit(self.source.side) and tile.unit.tile != self.source
+	return tile.has_friendly_unit(source.side) and tile.unit.tile != source

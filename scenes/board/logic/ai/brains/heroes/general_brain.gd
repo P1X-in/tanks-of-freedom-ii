@@ -20,7 +20,7 @@ func _gather_ability_actions(entity_tile: AbstractMapTile, ap: int, board: GameB
 
 	for tile: AbstractMapTile in tiles_in_range:
 		if ability.is_tile_applicable(tile, entity_tile):
-			action = self._ability_action(ability, tile)
+			action = _ability_action(ability, tile)
 			ability.active_source_tile = entity_tile
 			action.delay = 0.5
 			action.value = _calculate_drop_value(unit, tile)
