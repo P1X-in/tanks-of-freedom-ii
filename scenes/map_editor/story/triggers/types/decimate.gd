@@ -10,7 +10,7 @@ func fill_trigger_data(new_trigger_name: String, new_trigger_data: Dictionary[St
 
 	if trigger_data.has("details"):
 		if trigger_data["details"].has("player"):
-			$"player_id/id".set_text(str(trigger_data["details"]["player"]))
+			$"player_id/id".set_text(str(int(trigger_data["details"]["player"])))
 
 		if trigger_data["details"].has("player_side"):
 			$"player_side/side".set_text(trigger_data["details"]["player_side"])

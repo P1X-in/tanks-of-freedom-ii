@@ -46,6 +46,8 @@ func _switch_to_edit_panel(panel_name: String, trigger_name: String, trigger_dat
 	if edit_panels.has(panel_name):
 		edit_panels[panel_name].show_panel()
 		edit_panels[panel_name].fill_trigger_data(trigger_name, trigger_data)
+	else:
+		print("Unsupported trigger type: " + panel_name + " for " + trigger_name)
 
 
 func show_panel() -> void:

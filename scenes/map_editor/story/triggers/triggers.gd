@@ -56,7 +56,7 @@ func _on_new_trigger_created(new_trigger_name: String) -> void:
 			"type": null
 		}
 	listing_panel.show_trigger_page(_get_sorted_trigger_names(), new_trigger_name)
-	listing_panel.edit_trigger(new_trigger_name, triggers_data[new_trigger_name])
+	listing_panel.edit_trigger(new_trigger_name, Dict.map_variant(triggers_data[new_trigger_name]))
 
 
 func _on_triggers_page_load_request(page_no: int) -> void:

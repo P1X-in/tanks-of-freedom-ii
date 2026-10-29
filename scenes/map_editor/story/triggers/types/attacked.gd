@@ -8,8 +8,8 @@ func fill_trigger_data(new_trigger_name: String, new_trigger_data: Dictionary[St
 
 	if trigger_data.has("details"):
 		if trigger_data["details"].has("vip"):
-			$"vip/x".set_text(str(trigger_data["details"]["vip"][0]))
-			$"vip/y".set_text(str(trigger_data["details"]["vip"][1]))
+			$"vip/x".set_text(str(int(trigger_data["details"]["vip"][0])))
+			$"vip/y".set_text(str(int(trigger_data["details"]["vip"][1])))
 
 func _compile_trigger_data() -> Dictionary[String, Variant]:
 	var x: String = $"vip/x".get_text()
@@ -44,6 +44,6 @@ func _on_picker_button_pressed() -> void:
 func _handle_picker_response(response: Dictionary[String, Variant], context: Dictionary[String, Variant]) -> void:
 	super._handle_picker_response(response, context)
 	if context["type"] == "position":
-		$"vip/x".set_text(str(response.x))
-		$"vip/y".set_text(str(response.y))
+		$"vip/x".set_text(str(int(response.x)))
+		$"vip/y".set_text(str(int(response.y)))
 		_emit_updated_signal()

@@ -36,14 +36,14 @@ func fill_trigger_data(new_trigger_name: String, new_trigger_data: Dictionary[St
 
 	if trigger_data.has("details"):
 		if trigger_data["details"].has("player"):
-			$"player_id/id".set_text(str(trigger_data["details"]["player"]) )
+			$"player_id/id".set_text(str(int(trigger_data["details"]["player"]) ))
 
 		if trigger_data["details"].has("player_side"):
 			$"player_side/side".set_text(trigger_data["details"]["player_side"])
 
 		if trigger_data["details"].has("unit"):
-			$"vip/x".set_text(str(trigger_data["details"]["unit"][0]))
-			$"vip/y".set_text(str(trigger_data["details"]["unit"][1]))
+			$"vip/x".set_text(str(int(trigger_data["details"]["unit"][0])))
+			$"vip/y".set_text(str(int(trigger_data["details"]["unit"][1])))
 
 		if trigger_data["details"].has("unit_tag"):
 			$"unit_tag/tag".set_text(str(trigger_data["details"]["unit_tag"]))
@@ -60,8 +60,8 @@ func fill_trigger_data(new_trigger_name: String, new_trigger_data: Dictionary[St
 func _fill_excluded_list_item(index: int) -> void:
 	current_index_vips = index
 	if index < trigger_data["details"]["excluded"].size():
-		$"excluded/x".set_text(str(trigger_data["details"]["excluded"][index][0]))
-		$"excluded/y".set_text(str(trigger_data["details"]["excluded"][index][1]))
+		$"excluded/x".set_text(str(int(trigger_data["details"]["excluded"][index][0])))
+		$"excluded/y".set_text(str(int(trigger_data["details"]["excluded"][index][1])))
 	else:
 		$"excluded/x".set_text(tmp_x)
 		$"excluded/y".set_text(tmp_y)
@@ -71,10 +71,10 @@ func _fill_excluded_list_item(index: int) -> void:
 func _fill_fields_list_item(index: int) -> void:
 	current_index_fields = index
 	if index < trigger_data["details"]["fields"].size():
-		$"fields/x1".set_text(str(trigger_data["details"]["fields"][index]["x1"]))
-		$"fields/y1".set_text(str(trigger_data["details"]["fields"][index]["y1"]))
-		$"fields/x2".set_text(str(trigger_data["details"]["fields"][index]["x2"]))
-		$"fields/y2".set_text(str(trigger_data["details"]["fields"][index]["y2"]))
+		$"fields/x1".set_text(str(int(trigger_data["details"]["fields"][index]["x1"])))
+		$"fields/y1".set_text(str(int(trigger_data["details"]["fields"][index]["y1"])))
+		$"fields/x2".set_text(str(int(trigger_data["details"]["fields"][index]["x2"])))
+		$"fields/y2".set_text(str(int(trigger_data["details"]["fields"][index]["y2"])))
 	else:
 		$"fields/x1".set_text(tmp_x1)
 		$"fields/y1".set_text(tmp_y1)

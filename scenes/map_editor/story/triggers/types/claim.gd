@@ -22,7 +22,7 @@ func fill_trigger_data(new_trigger_name: String, new_trigger_data: Dictionary[St
 
 	if trigger_data.has("details"):
 		if trigger_data["details"].has("player"):
-			$"player_id/id".set_text(str(trigger_data["details"]["player"]))
+			$"player_id/id".set_text(str(int(trigger_data["details"]["player"])))
 
 		if trigger_data["details"].has("player_side"):
 			var side: Variant = trigger_data["details"]["player_side"]
@@ -31,7 +31,7 @@ func fill_trigger_data(new_trigger_name: String, new_trigger_data: Dictionary[St
 			$"player_side/side".set_text(side)
 
 		if trigger_data["details"].has("amount"):
-			$"amount/amount".set_text(str(trigger_data["details"]["amount"]))
+			$"amount/amount".set_text(str(int(trigger_data["details"]["amount"])))
 
 		if trigger_data["details"].has("list"):
 			if trigger_data["details"]["list"].size() > 0:
@@ -46,8 +46,8 @@ func _fill_list_item(index: int) -> void:
 
 	current_index = index
 	if index < list_size:
-		$"list/x".set_text(str(trigger_data["details"]["list"][index][0]))
-		$"list/y".set_text(str(trigger_data["details"]["list"][index][1]))
+		$"list/x".set_text(str(int(trigger_data["details"]["list"][index][0])))
+		$"list/y".set_text(str(int(trigger_data["details"]["list"][index][1])))
 	else:
 		$"list/x".set_text(tmp_x)
 		$"list/y".set_text(tmp_y)
