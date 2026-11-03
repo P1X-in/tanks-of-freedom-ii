@@ -111,7 +111,7 @@ func _on_step_edit_requested(story_name: String, step_no: int) -> void:
 func _on_step_data_updated(story_name: String, step_no: int, step_data: Dictionary[String, Variant]) -> void:
 	if stories_data.has(story_name):
 		stories_data[story_name][step_no] = step_data
-		story_panel.refresh_page(story_name, stories_data[story_name], false)
+		story_panel.refresh_page(story_name, Dict.arr_dict(stories_data[story_name]), false)
 
 
 func _on_step_move_requested(story_name: String, step_no: int, new_step_no: int) -> void:

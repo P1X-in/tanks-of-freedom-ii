@@ -16,8 +16,8 @@ func fill_step_data(new_step_no: int, new_step_data: Dictionary[String, Variant]
 
 	if step_data.has("details"):
 		if step_data["details"].has("where"):
-			$"where/x".set_text(str(step_data["details"]["where"][0]))
-			$"where/y".set_text(str(step_data["details"]["where"][1]))
+			$"where/x".set_text(str(int(step_data["details"]["where"][0])))
+			$"where/y".set_text(str(int(step_data["details"]["where"][1])))
 
 		if step_data["details"].has("template"):
 			$"unit_type/unit_type_input".set_text(step_data["details"]["template"])
@@ -26,7 +26,7 @@ func fill_step_data(new_step_no: int, new_step_data: Dictionary[String, Variant]
 			$"player_side/side".set_text(step_data["details"]["side"])
 
 		if step_data["details"].has("rotation"):
-			$"rotation/rotation".set_text(str(step_data["details"]["rotation"]))
+			$"rotation/rotation".set_text(str(int(step_data["details"]["rotation"])))
 
 		if step_data["details"].has("hp"):
 			$"hp/hp".set_text(str(step_data["details"]["hp"]))
@@ -123,8 +123,8 @@ func _on_side_picker_button_pressed() -> void:
 func _handle_picker_response(response: Variant, context: Dictionary[String, Variant]) -> void:
 	super._handle_picker_response(response, context)
 	if context["type"] == "position":
-		$"where/x".set_text(str(response.x))
-		$"where/y".set_text(str(response.y))
+		$"where/x".set_text(str(int(response.x)))
+		$"where/y".set_text(str(int(response.y)))
 	if context["type"] == "unit_type":
 		$"unit_type/unit_type_input".set_text(response)
 	if context["type"] == "side":

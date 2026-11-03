@@ -30,7 +30,7 @@ func _compile_step_data() -> Dictionary[String, Variant]:
 	var y1: String = $"who/y".get_text()
 	var x2: String = $"where/x".get_text()
 	var y2: String = $"where/y".get_text()
-	var path: Array[String] = Array($"path/path".get_text().split(","))
+	var path: Array[String] = Dict.arr_str(Array($"path/path".get_text().split(",")))
 
 	step_data["details"] = {}
 

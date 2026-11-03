@@ -27,4 +27,4 @@ func _execute(_metadata: Dictionary[String, Variant]) -> void:
 func _ingest_details(details: Dictionary[String, Variant]) -> void:
 	who = Vector2(details['who'][0], details['who'][1])
 	where = Vector2(details['where'][0], details['where'][1])
-	path = details['path']
+	path = Dict.arr_str(details['path'])

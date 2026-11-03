@@ -27,8 +27,8 @@ func fill_step_data(new_step_no: int, new_step_data: Dictionary[String, Variant]
 
 	if step_data.has("details"):
 		if step_data["details"].has("who"):
-			$"vip/x".set_text(str(step_data["details"]["who"][0]))
-			$"vip/y".set_text(str(step_data["details"]["who"][1]))
+			$"vip/x".set_text(str(int(step_data["details"]["who"][0])))
+			$"vip/y".set_text(str(int(step_data["details"]["who"][1])))
 
 		if step_data["details"].has("fields"):
 			if step_data["details"]["fields"].size() > 0:
@@ -158,10 +158,10 @@ func _request_picker_for_fields(identifier: String, input_x: LineEdit, input_y: 
 func _fill_fields_list_item(index: int) -> void:
 	current_index_fields = index
 	if index < step_data["details"]["fields"].size():
-		$"fields/x1".set_text(str(step_data["details"]["fields"][index]["x1"]))
-		$"fields/y1".set_text(str(step_data["details"]["fields"][index]["y1"]))
-		$"fields/x2".set_text(str(step_data["details"]["fields"][index]["x2"]))
-		$"fields/y2".set_text(str(step_data["details"]["fields"][index]["y2"]))
+		$"fields/x1".set_text(str(int(step_data["details"]["fields"][index]["x1"])))
+		$"fields/y1".set_text(str(int(step_data["details"]["fields"][index]["y1"])))
+		$"fields/x2".set_text(str(int(step_data["details"]["fields"][index]["x2"])))
+		$"fields/y2".set_text(str(int(step_data["details"]["fields"][index]["y2"])))
 	else:
 		$"fields/x1".set_text(tmp_x1)
 		$"fields/y1".set_text(tmp_y1)
