@@ -266,7 +266,7 @@ func refresh_online_maps_page() -> void:
 	var maps_page: Array[Dictionary] = online_service.get_maps_page(current_page, PAGE_SIZE)
 	var map_details: Dictionary[String, Variant]
 	for index: int in range(maps_page.size()):
-		map_details = maps_page[index]
+		map_details = Dict.map_variant(maps_page[index])
 		map_selection_buttons[index].fill_data(map_details["name"], map_details["code"], map_details["downloads"])
 		map_selection_buttons[index].show()
 		online_service.fetch_thumbnail(map_details["code"])

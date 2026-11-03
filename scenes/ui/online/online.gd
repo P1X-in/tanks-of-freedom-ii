@@ -125,9 +125,9 @@ func _hide_all_subpanels() -> void:
 
 func _configure_maps_panel() -> void:
 	_hide_all_subpanels()
-	if selected_upload_map != null:
+	if selected_upload_map != "":
 		_configure_maps_upload_confirm_panel()
-	elif selected_download_map != null:
+	elif selected_download_map != "":
 		_configure_maps_download_panel()
 	else:
 		_configure_maps_upload_panel()

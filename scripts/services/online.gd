@@ -150,7 +150,7 @@ func download_map(map_code: String) -> bool:
 	if response['status'] == 'ok':
 		var map_data: Dictionary = response["data"]["data"]
 		MapManager.add_online_map_to_list(map_data["metadata"]["name"], map_code)
-		MapManager.save_online_to_file(map_code, map_data)
+		MapManager.save_online_to_file(map_code, Dict.map_variant(map_data))
 		return true
 
 	return false

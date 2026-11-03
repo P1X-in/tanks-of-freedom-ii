@@ -121,7 +121,7 @@ func _is_ready_to_start() -> bool:
 		if panel.is_visible():
 			player_spots += 1
 			if panel.type == "human":
-				if panel.player_peer_id != null:
+				if panel.player_peer_id != -1:
 					players_assigned += 1
 			else:
 				ai_assigned += 1
@@ -179,9 +179,9 @@ func _gather_player_sides(map_data: Dictionary[String, Variant]) -> Dictionary[S
 		for x: int in range(map_list_service.MAX_MAP_SIZE):
 			key = str(x) + "_" + str(y)
 			if map_data["tiles"].has(key):
-				side = _lookup_side(map_data["tiles"][key])
+				side = _lookup_side(Dict.map_variant(map_data["tiles"][key]))
 
-				if side != null:
+				if side != null and side != "":
 					sides[side] = side
 
 	return sides

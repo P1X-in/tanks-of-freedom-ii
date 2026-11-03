@@ -104,7 +104,7 @@ func _set_icon(new_icon: Node2D) -> void:
 
 func _update_join_label() -> void:
 	join_button.show()
-	if player_peer_id == null:
+	if player_peer_id == -1:
 		if ai_mode:
 			if type == "human":
 				join_button_label.set_text(tr("TR_HUMAN"))
@@ -119,7 +119,7 @@ func _update_join_label() -> void:
 	if locked_out or (type == "ai" and not multiplayer.is_server()):
 		join_button.hide()
 
-	if player_peer_id == null:
+	if player_peer_id == -1:
 		if type == "human":
 			player.set_text(tr("TR_UNASSIGNED"))
 		else:

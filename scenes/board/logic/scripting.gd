@@ -44,7 +44,7 @@ func _build_hq_lost_event(hq_type: String) -> void:
 
 	outcome.board = board
 
-	board.events.register_observer(board.events.types.BUILDING_CAPTURED, trigger, 'observe')
+	board.events.register_observer(AILogicEventTypes.BUILDING_CAPTURED, trigger, 'observe')
 
 
 func _is_trigger_valid(trigger_definition: Dictionary[String, Variant]) -> bool:

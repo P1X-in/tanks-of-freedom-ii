@@ -62,10 +62,10 @@ func fetch_listing_chunk(last_id: int) -> int:
 	if response["data"]["maps"].size() < BROWSER_PAGE_SIZE:
 		listing_end = true
 
-	for map: Dictionary[String, Variant] in response["data"]["maps"]:
+	for map: Dictionary in response["data"]["maps"]:
 		listing_cache.append(map)
 
-	var last_element: Dictionary[String, Variant] = listing_cache.back()
+	var last_element: Dictionary[String, Variant] = Dict.map_variant(listing_cache.back())
 	return last_element["id"]
 
 

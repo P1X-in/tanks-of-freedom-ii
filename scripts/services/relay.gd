@@ -156,7 +156,7 @@ func _process(_delta: float) -> void:
 			var raw_message: String = socket.get_packet().get_string_from_utf8()
 			var test_json_conv: JSON = JSON.new()
 			test_json_conv.parse(raw_message)
-			message_received.emit(test_json_conv.get_data())
+			message_received.emit(Dict.map_variant(test_json_conv.get_data()))
 	elif state == WebSocketPeer.STATE_CLOSING:
 		pass # Keep polling to achieve proper close.
 	elif state == WebSocketPeer.STATE_CLOSED:
@@ -208,7 +208,7 @@ func _join_session(session_code: String) -> void:
 func _on_player_connected(payload: Dictionary) -> void:
 	var new_player_id: int = int(payload["peer_id"])
 	players[new_player_id] = payload["player_data"]
-	player_connected.emit(new_player_id, payload["player_data"])
+	player_connected.emit(new_player_id, Dict.map_variant(payload["player_data"]))
 
 
 func _on_player_disconnected(disconnected_peer_id: int) -> void:

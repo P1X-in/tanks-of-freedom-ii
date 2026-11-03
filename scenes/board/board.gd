@@ -184,7 +184,7 @@ func set_up_ui() -> void:
 
 func set_up_map() -> void:
 	map.builder.enable_health = true
-	if match_setup.campaign_name != null:
+	if match_setup.campaign_name != "":
 		load_campaign_map()
 	else:
 		load_skirmish_map()

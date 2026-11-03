@@ -148,7 +148,7 @@ func _fill_player_labels() -> void:
 	var index: int = 0
 	for player_peer_id: int in Relay.players:
 		player_labels[index].show()
-		player_labels[index].bind_player(player_peer_id, Relay.players[player_peer_id])
+		player_labels[index].bind_player(player_peer_id, Dict.map_variant(Relay.players[player_peer_id]))
 		index += 1
 
 
@@ -182,9 +182,9 @@ func _gather_player_sides(map_data: Dictionary[String, Variant]) -> Dictionary[S
 		for x: int in range(map_list_service.MAX_MAP_SIZE):
 			key = str(x) + "_" + str(y)
 			if map_data["tiles"].has(key):
-				side = _lookup_side(map_data["tiles"][key])
+				side = _lookup_side(Dict.map_variant(map_data["tiles"][key]))
 
-				if side != null:
+				if side != null and side != "":
 					sides[side] = side
 
 	return sides
