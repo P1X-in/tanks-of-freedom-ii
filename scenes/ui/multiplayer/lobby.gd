@@ -252,7 +252,7 @@ func _load_multiplayer_game() -> void:
 	match_setup.time_limit = turn_config.time_limit
 
 	for player: MultiplayerPlayer in player_panels:
-		if player.player_peer_id != null or player.type == "ai":
+		if player.player_peer_id != -1 or player.type == "ai":
 			match_setup.add_player(player.side, player.ap, player.type, true, player.team, player.player_peer_id)
 
 	switcher.board_multiplayer()
@@ -316,7 +316,7 @@ func _apply_server_state() -> void:
 		turn_config.set_turn_limit(int(server_state["turn_limit"]))
 		turn_config.set_time_limit(int(server_state["time_limit"]))
 
-		var panels_state: Dictionary[int, Variant] = server_state["panels"]
+		var panels_state: Dictionary[int, Variant] = Dict.mapi_variant(server_state["panels"])
 		for index: int in panels_state:
 			if player_panels[index].is_visible():
 				player_panels[index].fill_panel(panels_state[index]["side"])

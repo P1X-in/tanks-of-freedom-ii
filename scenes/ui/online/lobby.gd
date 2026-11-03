@@ -124,7 +124,7 @@ func _is_ready_to_start() -> bool:
 		if panel.is_visible():
 			player_spots += 1
 			if panel.type == "human":
-				if panel.player_peer_id != null:
+				if panel.player_peer_id != -1:
 					players_assigned += 1
 			else:
 				ai_assigned += 1
@@ -265,22 +265,22 @@ func _on_message_incoming(message: Dictionary[String, Variant]) -> void:
 		_load_multiplayer_game()
 		return
 	if message["action"] == "message":
-		_handle_message(message["payload"])
+		_handle_message(Dict.map_variant(message["payload"]))
 
 
 func _handle_message(message: Dictionary[String, Variant]) -> void:
 	if message["type"] == "state":
-		_set_lobby_state(message["state"])
+		_set_lobby_state(Dict.map_variant(message["state"]))
 	if message["type"] == "player_joined_side":
-		_player_joined_a_side(int(message["peer_id"]), message["index"])
+		_player_joined_a_side(int(message["peer_id"]), int(message["index"]))
 	if message["type"] == "player_left_side":
-		_player_left_a_side(message["index"])
+		_player_left_a_side(int(message["index"]))
 	if message["type"] == "player_panel_updated":
-		_update_panel_state(message["index"], message["ap"], message["team"], message["ptype"])
+		_update_panel_state(int(message["index"]), int(message["ap"]), int(message["team"]), str(message["ptype"]))
 	if message["type"] == "player_panel_swap":
-		_swap_panel(message["index"])
+		_swap_panel(int(message["index"]))
 	if message["type"] == "match_state":
-		relay._set_match_state(message["state"])
+		relay._set_match_state(Dict.map_variant(message["state"]))
 	if message["type"] == "kick":
 		_kick_player()
 	if message["type"] == "turn_config_updated":
@@ -296,7 +296,7 @@ func _load_multiplayer_game() -> void:
 	match_setup.time_limit = turn_config.time_limit
 
 	for player: OnlineLobbyPlayer in player_panels:
-		if player.player_peer_id != null or player.type == "ai":
+		if player.player_peer_id != -1 or player.type == "ai":
 			match_setup.add_player(player.side, player.ap, player.type, true, player.team, player.player_peer_id)
 
 	hide()
@@ -382,7 +382,7 @@ func _apply_server_state() -> void:
 		turn_config.set_turn_limit(int(server_state["turn_limit"]))
 		turn_config.set_time_limit(int(server_state["time_limit"]))
 
-		var panels_state: Dictionary[String, Variant] = server_state["panels"]
+		var panels_state: Dictionary[String, Variant] = Dict.map_variant(server_state["panels"])
 		for index: String in panels_state:
 			int_index = int(index)
 			if player_panels[int_index].is_visible():
@@ -414,8 +414,8 @@ func load_game_from_state(state: Dictionary[String, Variant]) -> void:
 	match_setup.restore_save_id = "multiplayer"
 	match_setup.is_multiplayer = true
 	for player: Dictionary in state["players"]:
-		var int_peer_id: int = player["peer_id"]
-		if int_peer_id != null:
+		var int_peer_id: int = int(player["peer_id"])
+		if int_peer_id != -1:
 			int_peer_id = int(int_peer_id)
 		match_setup.add_player(
 			player["side"],

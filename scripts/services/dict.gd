@@ -77,3 +77,17 @@ func arr_arr(arr: Array) -> Array[Array]:
 	for val: Array in arr:
 		output.append(val)
 	return output
+
+
+func mapi_variant(dict: Dictionary) -> Dictionary[int, Variant]:
+	var output: Dictionary[int, Variant] = {}
+	for key: int in dict:
+		output[key] = dict[key]
+	return output
+
+
+func mapi_dict(dict: Dictionary) -> Dictionary[int, Dictionary]:
+	var output: Dictionary[int, Dictionary] = {}
+	for key: int in dict:
+		output[key] = dict[key]
+	return output

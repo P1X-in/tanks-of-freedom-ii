@@ -46,7 +46,7 @@ func stop_autodiscovery_server() -> void:
 func _process(_delta: float) -> void:
 	if is_scanning:
 		if client.get_available_packet_count() > 0:
-			var data: Dictionary[String, Variant] = client.get_packet().decode_var(0)
+			var data: Dictionary[String, Variant] = Dict.map_variant(client.get_packet().decode_var(0))
 			var server_ip: String = client.get_packet_ip()
 			data['server_ip'] = server_ip
 			scanned_servers.append(data)

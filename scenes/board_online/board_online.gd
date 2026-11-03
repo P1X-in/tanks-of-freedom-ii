@@ -33,7 +33,7 @@ func _on_message_incoming(message: Dictionary[String, Variant]) -> void:
 		return
 
 	if message["action"] == "message":
-		_handle_message(message["payload"])
+		_handle_message(Dict.map_variant(message["payload"]))
 
 
 func _handle_message(message: Dictionary[String, Variant]) -> void:
