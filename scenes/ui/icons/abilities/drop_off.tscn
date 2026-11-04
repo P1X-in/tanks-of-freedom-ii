@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3 uid="uid://uxpxfgyku50d"]
+[gd_scene format=3 uid="uid://uxpxfgyku50d"]
 
 [ext_resource type="Texture2D" uid="uid://dsodws8xtjqv0" path="res://assets/gui/icons/abilities/drop_off.png" id="1"]
 
-[node name="drop_off" type="Sprite2D"]
+[node name="drop_off" type="Sprite2D" unique_id=530439023]
 texture = ExtResource("1")

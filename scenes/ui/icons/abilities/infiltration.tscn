@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3 uid="uid://d33ldiuupnp5c"]
+[gd_scene format=3 uid="uid://d33ldiuupnp5c"]
 
 [ext_resource type="Texture2D" uid="uid://bkuvtm23snn8l" path="res://assets/gui/icons/abilities/infiltration.png" id="1"]
 
-[node name="infiltration" type="Sprite2D"]
+[node name="infiltration" type="Sprite2D" unique_id=1516158604]
 texture = ExtResource("1")

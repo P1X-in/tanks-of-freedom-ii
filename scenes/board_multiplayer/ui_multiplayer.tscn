@@ -1,9 +1,9 @@
-[gd_scene load_steps=3 format=3 uid="uid://dlmv2mhpe26s3"]
+[gd_scene format=3 uid="uid://dlmv2mhpe26s3"]
 
 [ext_resource type="Theme" path="res://assets/gui/ui_theme.tres" id="1_7qiku"]
 [ext_resource type="FontFile" uid="uid://dkpcsi5rudp7j" path="res://assets/fonts/ttf/courier.ttf" id="2_j18ja"]
 
-[node name="ui_multiplayer" type="Control"]
+[node name="ui_multiplayer" type="Control" unique_id=1413297602]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -13,7 +13,7 @@ grow_vertical = 2
 mouse_filter = 2
 theme = ExtResource("1_7qiku")
 
-[node name="announcement" type="Label" parent="."]
+[node name="announcement" type="Label" parent="." unique_id=1500926501]
 visible = false
 layout_mode = 1
 anchors_preset = 10

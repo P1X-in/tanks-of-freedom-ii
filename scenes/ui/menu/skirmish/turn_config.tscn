@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://corpp72mh3y4"]
+[gd_scene format=3 uid="uid://corpp72mh3y4"]
 
 [ext_resource type="Script" uid="uid://df5uxogm2lg3t" path="res://scenes/ui/menu/skirmish/turn_config.gd" id="1_w66f5"]
 [ext_resource type="FontFile" uid="uid://btstgc45ggura" path="res://assets/fonts/courier.tres" id="4_437br"]
@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://ceku0o1lajwmu" path="res://assets/gui/menu/buttons/buttonSquareSmall_brown_pressed.png" id="6_c64di"]
 [ext_resource type="Texture2D" uid="uid://bewr0f1ty1b3v" path="res://assets/gui/menu/buttons/buttonSquareSmall_brown_hover.png" id="7_en7qh"]
 
-[node name="TurnConfig" type="Control"]
+[node name="TurnConfig" type="Control" unique_id=761371761]
 custom_minimum_size = Vector2(700, 40)
 layout_mode = 3
 anchors_preset = 15
@@ -18,7 +18,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_w66f5")
 
-[node name="turn_limit_label" type="Label" parent="."]
+[node name="turn_limit_label" type="Label" parent="." unique_id=1544038975]
 layout_mode = 0
 offset_right = 130.0
 offset_bottom = 40.0
@@ -26,7 +26,8 @@ text = "TR_TURN_LIMIT"
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="less_turn_button" type="TextureButton" parent="turn_limit_label"]
+[node name="less_turn_button" type="TextureButton" parent="turn_limit_label" unique_id=879192742]
+layout_mode = 0
 offset_left = 135.0
 offset_right = 171.0
 offset_bottom = 40.0
@@ -35,7 +36,7 @@ texture_pressed = ExtResource("6_c64di")
 texture_hover = ExtResource("7_en7qh")
 texture_focused = ExtResource("7_en7qh")
 
-[node name="label" type="Label" parent="turn_limit_label/less_turn_button"]
+[node name="label" type="Label" parent="turn_limit_label/less_turn_button" unique_id=2022027255]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -47,7 +48,8 @@ text = "-"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="turn_limit_value" type="Label" parent="turn_limit_label"]
+[node name="turn_limit_value" type="Label" parent="turn_limit_label" unique_id=767896969]
+layout_mode = 0
 offset_left = 180.0
 offset_right = 240.0
 offset_bottom = 40.0
@@ -55,7 +57,8 @@ text = "TR_OFF"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="more_turn_button" type="TextureButton" parent="turn_limit_label"]
+[node name="more_turn_button" type="TextureButton" parent="turn_limit_label" unique_id=1274089188]
+layout_mode = 0
 offset_left = 250.0
 offset_right = 286.0
 offset_bottom = 40.0
@@ -64,7 +67,7 @@ texture_pressed = ExtResource("6_c64di")
 texture_hover = ExtResource("7_en7qh")
 texture_focused = ExtResource("7_en7qh")
 
-[node name="label" type="Label" parent="turn_limit_label/more_turn_button"]
+[node name="label" type="Label" parent="turn_limit_label/more_turn_button" unique_id=208877766]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -76,7 +79,7 @@ text = "+"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="turn_time_label" type="Label" parent="."]
+[node name="turn_time_label" type="Label" parent="." unique_id=823808878]
 layout_mode = 0
 offset_left = 400.0
 offset_right = 530.0
@@ -85,7 +88,8 @@ text = "TR_TURN_TIME"
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="less_time_button" type="TextureButton" parent="turn_time_label"]
+[node name="less_time_button" type="TextureButton" parent="turn_time_label" unique_id=491466026]
+layout_mode = 0
 offset_left = 135.0
 offset_right = 171.0
 offset_bottom = 40.0
@@ -94,7 +98,7 @@ texture_pressed = ExtResource("6_c64di")
 texture_hover = ExtResource("7_en7qh")
 texture_focused = ExtResource("7_en7qh")
 
-[node name="label" type="Label" parent="turn_time_label/less_time_button"]
+[node name="label" type="Label" parent="turn_time_label/less_time_button" unique_id=409992859]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -106,7 +110,7 @@ text = "-"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="turn_time_value" type="Label" parent="turn_time_label"]
+[node name="turn_time_value" type="Label" parent="turn_time_label" unique_id=619823074]
 layout_mode = 0
 offset_left = 180.0
 offset_right = 240.0
@@ -115,7 +119,8 @@ text = "TR_OFF"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="more_time_button" type="TextureButton" parent="turn_time_label"]
+[node name="more_time_button" type="TextureButton" parent="turn_time_label" unique_id=1734701778]
+layout_mode = 0
 offset_left = 250.0
 offset_right = 286.0
 offset_bottom = 40.0
@@ -124,7 +129,7 @@ texture_pressed = ExtResource("6_c64di")
 texture_hover = ExtResource("7_en7qh")
 texture_focused = ExtResource("7_en7qh")
 
-[node name="label" type="Label" parent="turn_time_label/more_time_button"]
+[node name="label" type="Label" parent="turn_time_label/more_time_button" unique_id=1856295380]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

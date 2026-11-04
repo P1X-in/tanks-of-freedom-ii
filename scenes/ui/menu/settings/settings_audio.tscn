@@ -1,9 +1,9 @@
-[gd_scene load_steps=3 format=3 uid="uid://bhd3mqllw6g05"]
+[gd_scene format=3 uid="uid://bhd3mqllw6g05"]
 
 [ext_resource type="Script" uid="uid://cicjy1lj1i5ov" path="res://scenes/ui/menu/settings/settings_panel.gd" id="1_lnsq6"]
 [ext_resource type="PackedScene" uid="uid://bhevhm6o3i72h" path="res://scenes/ui/menu/settings/setting_slider.tscn" id="2"]
 
-[node name="settings_audio" type="Control"]
+[node name="settings_audio" type="Control" unique_id=1161299639]
 custom_minimum_size = Vector2(600, 700)
 layout_mode = 3
 anchors_preset = 0
@@ -11,7 +11,7 @@ offset_right = 600.0
 offset_bottom = 700.0
 script = ExtResource("1_lnsq6")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=495601636]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -21,19 +21,19 @@ offset_top = 20.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="master" parent="VBoxContainer" instance=ExtResource("2")]
+[node name="master" parent="VBoxContainer" unique_id=307443422 instance=ExtResource("2")]
 layout_mode = 2
 option_name = "TR_MASTER"
 option_key = "vol_master"
 help_tip = "TR_MASTER_DESC"
 
-[node name="sfx" parent="VBoxContainer" instance=ExtResource("2")]
+[node name="sfx" parent="VBoxContainer" unique_id=1563703262 instance=ExtResource("2")]
 layout_mode = 2
 option_name = "TR_SFX"
 option_key = "vol_sfx"
 help_tip = "TR_SFX_DESC"
 
-[node name="music" parent="VBoxContainer" instance=ExtResource("2")]
+[node name="music" parent="VBoxContainer" unique_id=1231787144 instance=ExtResource("2")]
 layout_mode = 2
 option_name = "TR_MUSIC"
 option_key = "vol_music"

@@ -1,22 +1,22 @@
-[gd_scene load_steps=4 format=3 uid="uid://d2g34lh4xlni8"]
+[gd_scene format=3 uid="uid://d2g34lh4xlni8"]
 
 [ext_resource type="ArrayMesh" uid="uid://cp4xylwlqbo56" path="res://assets/gui/markers/tile_box.obj" id="1"]
 [ext_resource type="Script" uid="uid://5m2fo8dr3b4w" path="res://scenes/ui/markers/movement_marker.gd" id="3"]
 [ext_resource type="Material" uid="uid://dsu36bregabs6" path="res://assets/materials/arne32.tres" id="3_ge5au"]
 
-[node name="movement_marker" type="Node3D"]
+[node name="movement_marker" type="Node3D" unique_id=1869887843]
 script = ExtResource("3")
 
-[node name="offset" type="Node3D" parent="."]
+[node name="offset" type="Node3D" parent="." unique_id=1184124104]
 transform = Transform3D(0.9, 0, 0, 0, 1, 0, 0, 0, 0.9, 3.6, 0, 3.6)
 
-[node name="mesh1" type="MeshInstance3D" parent="offset"]
+[node name="mesh1" type="MeshInstance3D" parent="offset" unique_id=674439581]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.5, -4)
 cast_shadow = 0
 mesh = ExtResource("1")
 surface_material_override/0 = ExtResource("3_ge5au")
 
-[node name="mesh2" type="MeshInstance3D" parent="offset"]
+[node name="mesh2" type="MeshInstance3D" parent="offset" unique_id=1733763573]
 transform = Transform3D(-1.62921e-07, 0, 1, 0, 1, 0, -1, 0, -1.62921e-07, -4, 0.5, -4)
 cast_shadow = 0
 mesh = ExtResource("1")

@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://dh058kdl816av"]
+[gd_scene format=3 uid="uid://dh058kdl816av"]
 
 [ext_resource type="PackedScene" uid="uid://cyrjqlsuuv5" path="res://scenes/map_editor/story/stories/types/base_edit_action.tscn" id="1_egxuw"]
 [ext_resource type="Script" uid="uid://by6it77dnvy5i" path="res://scenes/map_editor/story/stories/types/side.gd" id="2_y74a4"]
@@ -8,10 +8,10 @@
 [ext_resource type="Texture2D" uid="uid://bewr0f1ty1b3v" path="res://assets/gui/menu/buttons/buttonSquareSmall_brown_hover.png" id="6_iueju"]
 [ext_resource type="PackedScene" uid="uid://gxr1dxy4v75y" path="res://scenes/ui/icons/pen.tscn" id="7_v4abj"]
 
-[node name="Side" instance=ExtResource("1_egxuw")]
+[node name="Side" unique_id=435912828 instance=ExtResource("1_egxuw")]
 script = ExtResource("2_y74a4")
 
-[node name="vip" type="Label" parent="." index="4"]
+[node name="vip" type="Label" parent="." index="4" unique_id=1612054888]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -25,7 +25,7 @@ theme_override_fonts/font = ExtResource("3_14pg6")
 text = "TR_WHO"
 vertical_alignment = 1
 
-[node name="x" type="LineEdit" parent="vip" index="0"]
+[node name="x" type="LineEdit" parent="vip" index="0" unique_id=622598981]
 layout_mode = 0
 offset_left = 395.0
 offset_right = 465.0
@@ -34,7 +34,7 @@ placeholder_text = "X"
 alignment = 1
 max_length = 2
 
-[node name="y" type="LineEdit" parent="vip" index="1"]
+[node name="y" type="LineEdit" parent="vip" index="1" unique_id=1309173337]
 layout_mode = 0
 offset_left = 470.0
 offset_right = 540.0
@@ -43,7 +43,7 @@ placeholder_text = "Y"
 alignment = 1
 max_length = 2
 
-[node name="picker_button" type="TextureButton" parent="vip" index="2"]
+[node name="picker_button" type="TextureButton" parent="vip" index="2" unique_id=265256667]
 layout_mode = 0
 offset_left = 350.0
 offset_right = 386.0
@@ -53,7 +53,7 @@ texture_pressed = ExtResource("5_2a8pu")
 texture_hover = ExtResource("6_iueju")
 texture_focused = ExtResource("6_iueju")
 
-[node name="anchor" type="Control" parent="vip/picker_button" index="0"]
+[node name="anchor" type="Control" parent="vip/picker_button" index="0" unique_id=183541164]
 anchors_preset = 0
 anchor_left = 0.5
 anchor_top = 0.5
@@ -62,9 +62,9 @@ anchor_bottom = 0.5
 offset_top = -2.0
 offset_bottom = -2.0
 
-[node name="hourglass" parent="vip/picker_button/anchor" index="0" instance=ExtResource("7_v4abj")]
+[node name="hourglass" parent="vip/picker_button/anchor" index="0" unique_id=812642609 instance=ExtResource("7_v4abj")]
 
-[node name="player_side" type="Label" parent="." index="5"]
+[node name="player_side" type="Label" parent="." index="5" unique_id=437481853]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -78,14 +78,14 @@ theme_override_fonts/font = ExtResource("3_14pg6")
 text = "TR_PLAYER_SIDE"
 vertical_alignment = 1
 
-[node name="side" type="LineEdit" parent="player_side" index="0"]
+[node name="side" type="LineEdit" parent="player_side" index="0" unique_id=554053176]
 layout_mode = 0
 offset_left = 400.0
 offset_right = 540.0
 offset_bottom = 40.0
 alignment = 1
 
-[node name="side_picker_button" type="TextureButton" parent="player_side" index="1"]
+[node name="side_picker_button" type="TextureButton" parent="player_side" index="1" unique_id=686026100]
 layout_mode = 0
 offset_left = 350.0
 offset_right = 386.0
@@ -95,7 +95,7 @@ texture_pressed = ExtResource("5_2a8pu")
 texture_hover = ExtResource("6_iueju")
 texture_focused = ExtResource("6_iueju")
 
-[node name="anchor" type="Control" parent="player_side/side_picker_button" index="0"]
+[node name="anchor" type="Control" parent="player_side/side_picker_button" index="0" unique_id=344152625]
 anchors_preset = 0
 anchor_left = 0.5
 anchor_top = 0.5
@@ -104,7 +104,7 @@ anchor_bottom = 0.5
 offset_top = -2.0
 offset_bottom = -2.0
 
-[node name="hourglass" parent="player_side/side_picker_button/anchor" index="0" instance=ExtResource("7_v4abj")]
+[node name="hourglass" parent="player_side/side_picker_button/anchor" index="0" unique_id=643796227 instance=ExtResource("7_v4abj")]
 
 [connection signal="text_changed" from="vip/x" to="." method="_on_text_changed"]
 [connection signal="text_changed" from="vip/y" to="." method="_on_text_changed"]

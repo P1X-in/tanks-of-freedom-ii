@@ -1,45 +1,49 @@
-extends "res://scenes/board/logic/scripting/outcomes/base_outcome.gd"
+class_name MessageOutcome
+extends BaseStoryOutcome
 
-var text
-var portrait = null
-var name
-var side = "left"
-var colour = null
-var font_size = 16
-var sound = null
 
-func _execute(_metadata):
-	var actor = {
-		'portrait' : self.portrait,
-		'portrait_tile' : self.board.map.templates.get_template(self.portrait),
-		'name' : self.name,
-		'side' : self.side
+var text: String
+var portrait: String = ""
+var name: String
+var side: String = "left"
+var colour: String = ""
+var font_size: int = 16
+var sound: String = ""
+
+
+func _execute(_metadata: Dictionary[String, Variant]) -> void:
+	var actor: Dictionary[String, Variant] = {
+		'portrait' : portrait,
+		'portrait_tile' : board.map.templates.get_template(portrait),
+		'name' : name,
+		'side' : side
 	}
 
 	actor['portrait_tile'].tile_view_height_cam_modifier = -0.2
 
-	if self.colour != null:
-		var material_type = self.board.map.templates.MATERIAL_NORMAL
+	if colour != null and colour != "":
+		var material_type: String = board.map.templates.MATERIAL_NORMAL
 		if actor['portrait_tile'].uses_metallic_material:
-			material_type = self.board.map.templates.MATERIAL_METALLIC
+			material_type = board.map.templates.MATERIAL_METALLIC
 
-		actor['portrait_tile'].set_side_materials(self.board.map.templates.get_side_material(self.colour, material_type), self.board.map.templates.get_side_material(self.colour, material_type))
+		actor['portrait_tile'].set_side_materials(board.map.templates.get_side_material(colour, material_type), board.map.templates.get_side_material(colour, material_type))
 
-	self.board.ui.show_story_dialog(text, actor, self.font_size)
+	board.ui.show_story_dialog(text, actor, font_size)
 
-	if self.sound != null:
-		self.board.audio.play(self.sound)
+	if sound != null and sound != "":
+		board.audio.play(sound)
 
-func _ingest_details(details):
-	self.name = details['name']
+
+func _ingest_details(details: Dictionary[String, Variant]) -> void:
+	name = details['name']
 	if details.has("portrait"):
-		self.portrait = details['portrait']
+		portrait = details['portrait']
 	if details.has("side"):
-		self.side = details['side']
+		side = details['side']
 	if details.has("colour"):
-		self.colour = details['colour']
+		colour = details['colour']
 	if details.has("font_size"):
-		self.font_size = details['font_size']
+		font_size = details['font_size']
 	if details.has("sound"):
-		self.sound = details['sound']
-	self.text = details['text']
+		sound = details['sound']
+	text = details['text']

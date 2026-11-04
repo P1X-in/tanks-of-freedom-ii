@@ -1,29 +1,31 @@
+class_name EndTurnConfirm
 extends Node2D
 
-@onready var no_button = $"no_button"
-@onready var yes_button = $"yes_button"
 
-@onready var gamepad_adapter = $"/root/GamepadAdapter"
-@onready var audio = $"/root/SimpleAudioLibrary"
+@onready var no_button: TextureButton = $"no_button"
+@onready var yes_button: TextureButton = $"yes_button"
 
-
-var board = null
+@onready var gamepad_adapter: GamepadAdapterClass = $"/root/GamepadAdapter"
+@onready var audio: AudioManager = $"/root/SimpleAudioLibrary"
 
 
-func show_panel():
-	self.show()
-	self.gamepad_adapter.enable()
-	self.no_button.grab_focus()
-
-func _on_no_button_pressed():
-	self.audio.play("menu_back")
-	self.gamepad_adapter.disable()
-	self.board.close_end_turn_confirm_panel()
+var board: GameBoard = null
 
 
-func _on_yes_button_pressed():
-	self.audio.play("menu_click")
-	self.gamepad_adapter.disable()
-	self.board.close_end_turn_confirm_panel()
-	self.board.end_turn()
+func show_panel() -> void:
+	show()
+	gamepad_adapter.enable()
+	no_button.grab_focus()
 
+
+func _on_no_button_pressed() -> void:
+	audio.play("menu_back")
+	gamepad_adapter.disable()
+	board.close_end_turn_confirm_panel()
+
+
+func _on_yes_button_pressed() -> void:
+	audio.play("menu_click")
+	gamepad_adapter.disable()
+	board.close_end_turn_confirm_panel()
+	board.end_turn()

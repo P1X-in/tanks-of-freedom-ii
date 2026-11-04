@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://co5xbe4c30mkx"]
+[gd_scene format=3 uid="uid://co5xbe4c30mkx"]
 
 [ext_resource type="Script" uid="uid://b5lyklvhq8muh" path="res://scenes/ui/menu/campaign/mission_marker.gd" id="1_g65bv"]
 [ext_resource type="Texture2D" uid="uid://4ccwqkvp01tf" path="res://assets/gui/menu/backgrounds/sub_panel.png" id="2_x1yh5"]
@@ -44,21 +44,21 @@ _data = {
 &"show": SubResource("1")
 }
 
-[node name="mission_marker" type="Control"]
+[node name="mission_marker" type="Control" unique_id=1226813368]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 250.0
 offset_bottom = 50.0
 script = ExtResource("1_g65bv")
 
-[node name="label" type="Control" parent="."]
+[node name="label" type="Control" parent="." unique_id=1146299326]
 clip_contents = true
 anchors_preset = 0
 offset_left = 50.0
 offset_right = 50.0
 offset_bottom = 50.0
 
-[node name="background" type="NinePatchRect" parent="label"]
+[node name="background" type="NinePatchRect" parent="label" unique_id=1734435150]
 layout_mode = 0
 offset_right = 200.0
 offset_bottom = 50.0
@@ -70,7 +70,7 @@ patch_margin_bottom = 5
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 
-[node name="mission_name" type="Label" parent="label/background"]
+[node name="mission_name" type="Label" parent="label/background" unique_id=507275934]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -79,17 +79,15 @@ text = "Mission name"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="flag" type="Sprite2D" parent="."]
+[node name="flag" type="Sprite2D" parent="." unique_id=1048153966]
 position = Vector2(25, 25)
 texture = ExtResource("4_asw7p")
 
-[node name="flag_complete" type="Sprite2D" parent="."]
+[node name="flag_complete" type="Sprite2D" parent="." unique_id=525279935]
 visible = false
 position = Vector2(25, 25)
 texture = ExtResource("5_vgndo")
 
-[node name="animations" type="AnimationPlayer" parent="."]
-libraries = {
-"": SubResource("AnimationLibrary_7mr6a")
-}
+[node name="animations" type="AnimationPlayer" parent="." unique_id=1042723456]
+libraries/ = SubResource("AnimationLibrary_7mr6a")
 speed_scale = 4.0

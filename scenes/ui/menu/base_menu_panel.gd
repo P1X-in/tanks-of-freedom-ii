@@ -1,29 +1,35 @@
+class_name BaseMenuPanel
 extends Control
 
-@onready var audio = $"/root/SimpleAudioLibrary"
 
-@onready var animations = $"animations"
+@onready var audio: AudioManager = $"/root/SimpleAudioLibrary"
 
-var main_menu
+@onready var animations: AnimationPlayer = $"animations"
 
-func _ready():
-	self.set_process_input(false)
+var main_menu: MainMenu
 
-func _input(event):
+
+func _ready() -> void:
+	set_process_input(false)
+
+func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel") or event.is_action_pressed('editor_menu'):
-		self._on_back_button_pressed()
+		_on_back_button_pressed()
 
-func _on_back_button_pressed():
-	self.audio.play("menu_back")
 
-func bind_menu(menu):
-	self.main_menu = menu
+func _on_back_button_pressed() -> void:
+	audio.play("menu_back")
 
-func show_panel():
-	self.animations.play("show")
-	self.set_process_input(true)
 
-func hide_panel():
-	self.animations.play("hide")
-	self.set_process_input(false)
+func bind_menu(menu: MainMenu) -> void:
+	main_menu = menu
 
+
+func show_panel() -> void:
+	animations.play("show")
+	set_process_input(true)
+
+
+func hide_panel() -> void:
+	animations.play("hide")
+	set_process_input(false)

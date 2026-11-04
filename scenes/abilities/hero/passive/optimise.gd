@@ -1,14 +1,17 @@
-extends "res://scenes/abilities/hero/passive/passive.gd"
+class_name OptimiseAbility
+extends PassiveHeroAbility
 
-const TOWER_TEMPLATES = [
-    "modern_tower",
-    "steampunk_tower",
-    "futuristic_tower",
-    "feudal_tower",
+
+const TOWER_TEMPLATES: Array[String] = [
+	"modern_tower",
+	"steampunk_tower",
+	"futuristic_tower",
+	"feudal_tower",
 ]
 
-func get_modified_ap_gain(value, template_name):
-    if template_name in self.TOWER_TEMPLATES:
-        return value + 5
 
-    return value
+func get_modified_ap_gain(value: int, template_name: String) -> int:
+	if template_name in TOWER_TEMPLATES:
+		return value + 5
+
+	return value

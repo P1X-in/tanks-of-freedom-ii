@@ -1,14 +1,17 @@
-extends "res://scenes/tiles/tile.gd"
+class_name DamadgedTile
+extends GameMapTile
 
-@onready var explosion = $"explosion"
-@onready var smoke = $"smoke"
 
-@export var is_smoking = false
+@onready var explosion: ExplosionFx = $"explosion"
+@onready var smoke: GPUParticles3D = $"smoke"
 
-func _ready():
-	if self.is_smoking:
-		self.smoke.set_emitting(true)
+@export var is_smoking: bool = false
 
-func show_explosion():
-	self.explosion.explode_a_bit()
-	
+
+func _ready() -> void:
+	if is_smoking:
+		smoke.set_emitting(true)
+
+
+func show_explosion() -> void:
+	explosion.explode_a_bit()

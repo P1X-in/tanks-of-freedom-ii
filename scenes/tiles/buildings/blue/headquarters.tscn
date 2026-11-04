@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://d1l4ov48rhaoc"]
+[gd_scene format=3 uid="uid://d1l4ov48rhaoc"]
 
 [ext_resource type="ArrayMesh" uid="uid://vdvsrf4yxhih" path="res://assets/buildings/blue/headquarters.obj" id="1"]
 [ext_resource type="Material" uid="uid://bd7bg72rx00b2" path="res://assets/materials/arne32_blue.tres" id="2"]
@@ -41,31 +41,24 @@ _data = {
 &"ap_gain": SubResource("1")
 }
 
-[node name="headquarters" instance=ExtResource("3")]
+[node name="headquarters" unique_id=1969567169 instance=ExtResource("3")]
 script = ExtResource("7")
 side = "blue"
-require_crew = true
 ap_gain = 20
 capture_value = 1000
-uses_metallic_material = false
 
-[node name="mesh" parent="." index="0"]
+[node name="mesh" parent="." index="0" unique_id=95862821]
 mesh = ExtResource("1")
 surface_material_override/0 = ExtResource("2")
 
-[node name="infantry" parent="." index="1" instance=ExtResource("4")]
+[node name="infantry" parent="." index="1" unique_id=1690845595 instance=ExtResource("4")]
 index = 2
 ap_cost = 40
 
-[node name="general" parent="." index="2" instance=ExtResource("5")]
+[node name="general" parent="." index="2" unique_id=1028887638 instance=ExtResource("5")]
 
-[node name="commando" parent="." index="3" instance=ExtResource("6")]
+[node name="commando" parent="." index="3" unique_id=1052610175 instance=ExtResource("6")]
 index = 4
 
-[node name="animations" parent="." index="5"]
-libraries = {
-"": SubResource("AnimationLibrary_oe3u7")
-}
-
-[node name="capture" parent="audio" index="0"]
-bus = &"Units"
+[node name="animations" parent="." index="5" unique_id=1284932299]
+libraries/ = SubResource("AnimationLibrary_oe3u7")

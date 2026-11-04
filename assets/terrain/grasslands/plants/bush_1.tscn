@@ -1,8 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://c80642wkcu8sy"]
+[gd_scene format=3 uid="uid://c80642wkcu8sy"]
 
 [ext_resource type="Material" uid="uid://dsu36bregabs6" path="res://assets/materials/arne32.tres" id="1"]
 [ext_resource type="ArrayMesh" uid="uid://bpqivoj3lcabg" path="res://assets/terrain/grasslands/plants/bush_1.obj" id="2"]
 
-[node name="bush_1" type="MeshInstance3D"]
+[node name="bush_1" type="MeshInstance3D" unique_id=1050388304]
 mesh = ExtResource("2")
 surface_material_override/0 = ExtResource("1")

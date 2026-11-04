@@ -1,49 +1,58 @@
+class_name CampaignSelectionTile
 extends Control
 
-@onready var audio = $"/root/SimpleAudioLibrary"
 
-@onready var button = $"button"
-@onready var icon_anchor = $"icon_anchor"
-@onready var label = $"label"
-@onready var tick = $"tick"
+@onready var audio: AudioManager = $"/root/SimpleAudioLibrary"
 
-var main_menu
-var attached_icon = null
-var campaign_name
+@onready var button: TextureButton = $"button"
+@onready var icon_anchor: Control = $"icon_anchor"
+@onready var label: Label = $"label"
+@onready var tick: Sprite2D = $"tick"
 
-func bind_menu(menu):
-	self.main_menu = menu
+var main_menu: MainMenu
+var attached_icon: Node2D = null
+var campaign_name: String
 
-func set_up(visible_name, icon, _campaign_name):
-	self.campaign_name = _campaign_name
-	self.label.set_text(visible_name)
-	self._set_icon(icon)
-	self.button.set_disabled(false)
-	self.tick.hide()
 
-func set_locked(icon):
-	self.label.set_text("TR_LOCKED")
-	self._set_icon(icon)
-	self.button.set_disabled(true)
-	self.tick.hide()
+func bind_menu(menu: MainMenu) -> void:
+	main_menu = menu
 
-func set_complete():
-	self.tick.show()
 
-func focus_tile():
-	self.button.grab_focus()
+func set_up(visible_name: String, icon: Node2D, _campaign_name: String) -> void:
+	campaign_name = _campaign_name
+	label.set_text(visible_name)
+	_set_icon(icon)
+	button.set_disabled(false)
+	tick.hide()
 
-func _set_icon(icon):
-	if self.attached_icon != null:
-		self.attached_icon.queue_free()
-		self.attached_icon = null
+
+func set_locked(icon: Node2D) -> void:
+	label.set_text("TR_LOCKED")
+	_set_icon(icon)
+	button.set_disabled(true)
+	tick.hide()
+
+
+func set_complete() -> void:
+	tick.show()
+
+
+func focus_tile() -> void:
+	button.grab_focus()
+
+
+func _set_icon(icon: Node2D) -> void:
+	if attached_icon != null:
+		attached_icon.queue_free()
+		attached_icon = null
 
 	if icon != null:
-		self.icon_anchor.add_child(icon)
+		icon_anchor.add_child(icon)
 		#icon.set_scale(Vector2(2, 2))
-		self.attached_icon = icon
+		attached_icon = icon
 
-func _on_button_pressed():
-	self.audio.play("menu_click")
-	self.main_menu.open_campaign_mission_selection(self.campaign_name)
-	self.main_menu.ui.campaign_selection.last_campaign_tile_clicked = self
+
+func _on_button_pressed() -> void:
+	audio.play("menu_click")
+	main_menu.open_campaign_mission_selection(campaign_name)
+	main_menu.ui.campaign_selection.last_campaign_tile_clicked = self

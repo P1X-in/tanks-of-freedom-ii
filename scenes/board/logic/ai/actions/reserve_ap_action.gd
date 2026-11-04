@@ -1,12 +1,17 @@
-extends "res://scenes/board/logic/ai/actions/abstract_action.gd"
+class_name ReserveAPAction
+extends AbstractAIAction
 
-var amount = 0
 
-func _init(ap_amount):
-    self.amount = ap_amount
+var amount: int = 0
 
-func perform(board):
-    board.ai.reserve_ap(self.amount)
 
-func _to_string():
-    return "Reserved AP for next turn: " + str(self.amount)
+func _init(ap_amount: int) -> void:
+	amount = ap_amount
+
+
+func perform(board: GameBoard) -> void:
+	board.ai.reserve_ap(amount)
+
+
+func _to_string() -> String:
+	return "Reserved AP for next turn: " + str(amount)

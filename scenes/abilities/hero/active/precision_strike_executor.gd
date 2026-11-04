@@ -1,42 +1,49 @@
+class_name PrecisionStrikeExecutor
 extends Node3D
 
-const DAMAGE = 5
 
-var strike_position
-var source
-var board
+const DAMAGE: int = 5
 
-func _ready():
+var strike_position: Vector2i
+var source: BaseUnit
+var board: GameBoard
+
+
+func _ready() -> void:
 	$"heli".sfx_effect("move")
 
-func set_up(_board, _position, _source):
-	self.board = _board
-	self.strike_position = _position
-	self.source = _source
 
-	self.set_side_material()
+func set_up(_board: GameBoard, _position: Vector2i, _source: BaseUnit) -> void:
+	board = _board
+	strike_position = _position
+	source = _source
 
-func set_side_material():
-	var drop_ship = $"heli"
+	set_side_material()
 
-	drop_ship.set_side(self.source.side)
-	drop_ship.set_side_material(self.board.map.templates.get_side_material(self.source.side, self.board.map.templates.MATERIAL_METALLIC))
 
-func _drop_the_bombu_man():
-	var tile = self.board.map.model.get_tile(self.strike_position)
+func set_side_material() -> void:
+	var drop_ship: BaseUnit = $"heli"
 
-	self._bomb_tile(tile)
+	drop_ship.set_side(source.side)
+	drop_ship.set_side_material(board.map.templates.get_side_material(source.side, board.map.templates.MATERIAL_METALLIC))
 
-	for neighbour in tile.neighbours.values():
-		self._bomb_tile(neighbour)
 
-func _bomb_tile(tile):
+func _drop_the_bombu_man() -> void:
+	var tile: AbstractMapTile = board.map.model.get_tile(strike_position)
+
+	_bomb_tile(tile)
+
+	for neighbour: AbstractMapTile in tile.neighbours.values():
+		_bomb_tile(neighbour)
+
+
+func _bomb_tile(tile: AbstractMapTile) -> void:
 	$"heli".sfx_effect("attack")
-	
-	if tile.unit.is_present():
-		tile.unit.tile.receive_direct_damage(self.DAMAGE)
-		if not tile.unit.tile.is_alive():
-			self.board.destroy_unit_on_tile(tile)
 
-	self.board.explode_a_tile(tile)
+	if tile.unit.is_present():
+		tile.unit.tile.receive_direct_damage(DAMAGE)
+		if not tile.unit.tile.is_alive():
+			board.destroy_unit_on_tile(tile)
+
+	board.explode_a_tile(tile)
 	board.refresh_tile_selection()

@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://birqw0e7qiovc"]
+[gd_scene format=3 uid="uid://birqw0e7qiovc"]
 
 [ext_resource type="ArrayMesh" uid="uid://c7wea0ufci7d3" path="res://assets/gui/board/star.obj" id="1"]
 [ext_resource type="Material" uid="uid://dsu36bregabs6" path="res://assets/materials/arne32.tres" id="2_0cqdi"]
@@ -25,18 +25,16 @@ _data = {
 &"rotate": SubResource("1")
 }
 
-[node name="voxel_star" type="Node3D"]
+[node name="voxel_star" type="Node3D" unique_id=662447968]
 
-[node name="pivot" type="Node3D" parent="."]
+[node name="pivot" type="Node3D" parent="." unique_id=1680856136]
 
-[node name="star" type="MeshInstance3D" parent="pivot"]
+[node name="star" type="MeshInstance3D" parent="pivot" unique_id=1392028604]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0, -0.05)
 cast_shadow = 0
 mesh = ExtResource("1")
 surface_material_override/0 = ExtResource("2_0cqdi")
 
-[node name="animations" type="AnimationPlayer" parent="."]
-autoplay = "rotate"
-libraries = {
-"": SubResource("AnimationLibrary_kp3bv")
-}
+[node name="animations" type="AnimationPlayer" parent="." unique_id=1149683357]
+libraries/ = SubResource("AnimationLibrary_kp3bv")
+autoplay = &"rotate"

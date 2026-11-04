@@ -1,53 +1,60 @@
-extends "res://scenes/board/logic/scripting/triggers/base_trigger.gd"
+class_name DeployTrigger
+extends BaseScriptingTrigger
 
-var amount
-var player_id = null
-var player_side = null
-var unit_type = null
 
-func _init():
-    self.observed_event_type = ['unit_spawned']
+var amount: int
+var player_id: int = -1
+var player_side: String = ""
+var unit_type: String = ""
 
-func _observe(event):
-    var units
-    var side
 
-    if self.player_id != null:
-        side = self.board.state.get_player_side_by_id(self.player_id)
-    if self.player_side != null:
-        side = self.player_side
+func _init() -> void:
+	observed_event_type = ['unit_spawned']
 
-    if event.unit.side == side:
-        units = self.board.map.model.get_player_units(side)
 
-        if self._count_units(units) >= self.amount:
-            self.execute_outcome(event)
+func _observe(event: BaseAILogicEvent) -> void:
+	var units: Array[BaseUnit]
+	var side: String
 
-func _get_outcome_metadata(event):
-    return {
-        'amount' : self.amount,
-        'player_id' : self.board.state.get_player_id_by_side(event.unit.side),
-        'side' : event.unit.side,
-        'unit' : event.unit,
-        'source' : event.source,
-        'type' : event.unit.template_name
-    }
+	if player_id != -1:
+		side = board.state.get_player_side_by_id(player_id)
+	if player_side != "":
+		side = player_side
 
-func ingest_details(details):
-    self.amount = details['amount']
-    if details.has('player'):
-        self.player_id = details['player']
-    if details.has('player_side'):
-        self.player_side = details['player_side']
-    if details.has('type'):
-        self.unit_type = details['type']
+	if event.unit.side == side:
+		units = board.map.model.get_player_units(side)
 
-func _count_units(units):
-    if self.unit_type == null:
-        return units.size()
+		if _count_units(units) >= amount:
+			execute_outcome(event)
 
-    var counted = 0
-    for unit in units:
-        if unit.template_name == self.unit_type:
-            counted += 1
-    return counted
+
+func _get_outcome_metadata(event: BaseAILogicEvent) -> Dictionary[String, Variant]:
+	return {
+		'amount' : amount,
+		'player_id' : board.state.get_player_id_by_side(event.unit.side),
+		'side' : event.unit.side,
+		'unit' : event.unit,
+		'source' : event.source,
+		'type' : event.unit.template_name
+	}
+
+
+func ingest_details(details: Dictionary[String, Variant]) -> void:
+	amount = details['amount']
+	if details.has('player'):
+		player_id = details['player']
+	if details.has('player_side'):
+		player_side = details['player_side']
+	if details.has('type'):
+		unit_type = details['type']
+
+
+func _count_units(units: Array[BaseUnit]) -> int:
+	if unit_type == "":
+		return units.size()
+
+	var counted: int = 0
+	for unit: BaseUnit in units:
+		if unit.template_name == unit_type:
+			counted += 1
+	return counted

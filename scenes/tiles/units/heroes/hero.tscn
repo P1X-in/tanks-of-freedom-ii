@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://pbf2ydgtfdt4"]
+[gd_scene format=3 uid="uid://pbf2ydgtfdt4"]
 
 [ext_resource type="PackedScene" uid="uid://du53ax6xw71ai" path="res://scenes/tiles/units/unit.tscn" id="1"]
 [ext_resource type="Script" uid="uid://b2xyi16qdvlde" path="res://scenes/tiles/units/heroes/hero.gd" id="2"]
@@ -10,7 +10,7 @@
 [ext_resource type="AudioStream" uid="uid://dlj62w0jmeuy7" path="res://assets/units/audio/soldier_hit.wav" id="8"]
 [ext_resource type="ArrayMesh" uid="uid://jgw77hib6hc" path="res://assets/units/heroes/hero_standard.obj" id="9"]
 
-[node name="hero" instance=ExtResource("1")]
+[node name="hero" unique_id=93509812 instance=ExtResource("1")]
 script = ExtResource("2")
 max_hp = 20
 max_move = 5
@@ -21,27 +21,27 @@ main_tile_view_cam_modifier = -16
 side_tile_view_cam_modifier = -35
 tile_view_height_cam_modifier = -0.5
 
-[node name="standard" type="MeshInstance3D" parent="mesh_anchor" index="1"]
+[node name="standard" type="MeshInstance3D" parent="mesh_anchor" parent_id_path=PackedInt32Array(779917363) index="1" unique_id=1798258337]
 mesh = ExtResource("9")
 
-[node name="bar" parent="mesh_anchor/healthbar/SubViewport" index="0"]
+[node name="bar" parent="mesh_anchor/healthbar/SubViewport" parent_id_path=PackedInt32Array(215053837) index="0" unique_id=1207254111]
 max_value = 20.0
 value = 20.0
 
-[node name="spawn" parent="audio" index="0"]
+[node name="spawn" parent="audio" parent_id_path=PackedInt32Array(1290055969) index="0" unique_id=53653071]
 stream = ExtResource("5")
 
-[node name="move" parent="audio" index="1"]
+[node name="move" parent="audio" parent_id_path=PackedInt32Array(1290055969) index="1" unique_id=94820867]
 stream = ExtResource("4")
 
-[node name="attack" parent="audio" index="2"]
+[node name="attack" parent="audio" parent_id_path=PackedInt32Array(1290055969) index="2" unique_id=1274490076]
 stream = ExtResource("6")
 
-[node name="hit" parent="audio" index="3"]
+[node name="hit" parent="audio" parent_id_path=PackedInt32Array(1290055969) index="3" unique_id=902290178]
 stream = ExtResource("8")
 
-[node name="damage" parent="audio" index="4"]
+[node name="damage" parent="audio" parent_id_path=PackedInt32Array(1290055969) index="4" unique_id=1486106983]
 stream = ExtResource("7")
 
-[node name="die" parent="audio" index="5"]
+[node name="die" parent="audio" parent_id_path=PackedInt32Array(1290055969) index="5" unique_id=1296193341]
 stream = ExtResource("3")

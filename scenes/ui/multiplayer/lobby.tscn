@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://gv5orbc5avp5"]
+[gd_scene format=3 uid="uid://gv5orbc5avp5"]
 
 [ext_resource type="PackedScene" uid="uid://btja81mcoqvcc" path="res://scenes/ui/menu/base_menu_panel.tscn" id="1_vvs0u"]
 [ext_resource type="Script" uid="uid://bhr1314b18lne" path="res://scenes/ui/multiplayer/lobby.gd" id="2_q5w7a"]
@@ -13,16 +13,17 @@
 [ext_resource type="FontFile" uid="uid://btstgc45ggura" path="res://assets/fonts/courier.tres" id="8_y4322"]
 [ext_resource type="PackedScene" uid="uid://corpp72mh3y4" path="res://scenes/ui/menu/skirmish/turn_config.tscn" id="12_0xmlw"]
 
-[node name="lobby" instance=ExtResource("1_vvs0u")]
+[node name="lobby" unique_id=2108888652 instance=ExtResource("1_vvs0u")]
 script = ExtResource("2_q5w7a")
 
-[node name="minimap" parent="widgets" index="0" instance=ExtResource("3_6gxa0")]
+[node name="minimap" parent="widgets" parent_id_path=PackedInt32Array(2034454597) index="0" unique_id=2030563240 instance=ExtResource("3_6gxa0")]
+layout_mode = 0
 offset_left = 925.0
 offset_top = 280.0
 offset_right = 965.0
 offset_bottom = 320.0
 
-[node name="map_name" type="NinePatchRect" parent="widgets/minimap" index="2"]
+[node name="map_name" type="NinePatchRect" parent="widgets/minimap" index="2" unique_id=386456596]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -41,7 +42,7 @@ patch_margin_bottom = 5
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 
-[node name="label" type="Label" parent="widgets/minimap/map_name" index="0"]
+[node name="label" type="Label" parent="widgets/minimap/map_name" index="0" unique_id=1397421056]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -56,7 +57,8 @@ text = "dummy"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="lobby_player_0" parent="widgets" index="1" instance=ExtResource("4_41r2m")]
+[node name="lobby_player_0" parent="widgets" parent_id_path=PackedInt32Array(2034454597) index="1" unique_id=1851000541 instance=ExtResource("4_41r2m")]
+layout_mode = 0
 anchors_preset = 0
 anchor_right = 0.0
 anchor_bottom = 0.0
@@ -68,7 +70,8 @@ grow_horizontal = 1
 grow_vertical = 1
 swap_target = NodePath(".")
 
-[node name="lobby_player_1" parent="widgets" index="2" instance=ExtResource("4_41r2m")]
+[node name="lobby_player_1" parent="widgets" parent_id_path=PackedInt32Array(2034454597) index="2" unique_id=596319586 instance=ExtResource("4_41r2m")]
+layout_mode = 0
 anchors_preset = 0
 anchor_right = 0.0
 anchor_bottom = 0.0
@@ -82,7 +85,8 @@ team = 2
 index = 1
 swap_target = NodePath("../lobby_player_0")
 
-[node name="lobby_player_2" parent="widgets" index="3" instance=ExtResource("4_41r2m")]
+[node name="lobby_player_2" parent="widgets" parent_id_path=PackedInt32Array(2034454597) index="3" unique_id=21799435 instance=ExtResource("4_41r2m")]
+layout_mode = 0
 anchors_preset = 0
 anchor_right = 0.0
 anchor_bottom = 0.0
@@ -96,7 +100,8 @@ team = 3
 index = 2
 swap_target = NodePath("../lobby_player_1")
 
-[node name="lobby_player_3" parent="widgets" index="4" instance=ExtResource("4_41r2m")]
+[node name="lobby_player_3" parent="widgets" parent_id_path=PackedInt32Array(2034454597) index="4" unique_id=436914808 instance=ExtResource("4_41r2m")]
+layout_mode = 0
 anchors_preset = 0
 anchor_right = 0.0
 anchor_bottom = 0.0
@@ -110,42 +115,42 @@ team = 4
 index = 3
 swap_target = NodePath("../lobby_player_2")
 
-[node name="player_labels" type="CenterContainer" parent="widgets" index="5"]
+[node name="player_labels" type="CenterContainer" parent="widgets" parent_id_path=PackedInt32Array(2034454597) index="5" unique_id=753548524]
 layout_mode = 0
 offset_left = 25.0
 offset_top = 540.0
 offset_right = 1175.0
 offset_bottom = 630.0
 
-[node name="labels_grid" type="GridContainer" parent="widgets/player_labels" index="0"]
+[node name="labels_grid" type="GridContainer" parent="widgets/player_labels" index="0" unique_id=265218506]
 layout_mode = 2
 columns = 4
 
-[node name="player_0" parent="widgets/player_labels/labels_grid" index="0" instance=ExtResource("7_2anxx")]
+[node name="player_0" parent="widgets/player_labels/labels_grid" index="0" unique_id=1424233353 instance=ExtResource("7_2anxx")]
 layout_mode = 2
 
-[node name="player_1" parent="widgets/player_labels/labels_grid" index="1" instance=ExtResource("7_2anxx")]
+[node name="player_1" parent="widgets/player_labels/labels_grid" index="1" unique_id=595633382 instance=ExtResource("7_2anxx")]
 layout_mode = 2
 
-[node name="player_2" parent="widgets/player_labels/labels_grid" index="2" instance=ExtResource("7_2anxx")]
+[node name="player_2" parent="widgets/player_labels/labels_grid" index="2" unique_id=1158973939 instance=ExtResource("7_2anxx")]
 layout_mode = 2
 
-[node name="player_3" parent="widgets/player_labels/labels_grid" index="3" instance=ExtResource("7_2anxx")]
+[node name="player_3" parent="widgets/player_labels/labels_grid" index="3" unique_id=603529322 instance=ExtResource("7_2anxx")]
 layout_mode = 2
 
-[node name="player_4" parent="widgets/player_labels/labels_grid" index="4" instance=ExtResource("7_2anxx")]
+[node name="player_4" parent="widgets/player_labels/labels_grid" index="4" unique_id=1711397817 instance=ExtResource("7_2anxx")]
 layout_mode = 2
 
-[node name="player_5" parent="widgets/player_labels/labels_grid" index="5" instance=ExtResource("7_2anxx")]
+[node name="player_5" parent="widgets/player_labels/labels_grid" index="5" unique_id=689340660 instance=ExtResource("7_2anxx")]
 layout_mode = 2
 
-[node name="player_6" parent="widgets/player_labels/labels_grid" index="6" instance=ExtResource("7_2anxx")]
+[node name="player_6" parent="widgets/player_labels/labels_grid" index="6" unique_id=1960013117 instance=ExtResource("7_2anxx")]
 layout_mode = 2
 
-[node name="player_7" parent="widgets/player_labels/labels_grid" index="7" instance=ExtResource("7_2anxx")]
+[node name="player_7" parent="widgets/player_labels/labels_grid" index="7" unique_id=2126544416 instance=ExtResource("7_2anxx")]
 layout_mode = 2
 
-[node name="start_button" type="TextureButton" parent="widgets" index="6"]
+[node name="start_button" type="TextureButton" parent="widgets" parent_id_path=PackedInt32Array(2034454597) index="6" unique_id=2056553877]
 layout_mode = 0
 offset_left = 985.0
 offset_top = 640.0
@@ -156,7 +161,7 @@ texture_pressed = ExtResource("6_wcimc")
 texture_hover = ExtResource("7_r14xm")
 texture_focused = ExtResource("7_r14xm")
 
-[node name="label" type="Label" parent="widgets/start_button" index="0"]
+[node name="label" type="Label" parent="widgets/start_button" index="0" unique_id=361385196]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -168,7 +173,7 @@ text = "TR_START"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="back_button" type="TextureButton" parent="widgets" index="7"]
+[node name="back_button" type="TextureButton" parent="widgets" parent_id_path=PackedInt32Array(2034454597) index="7" unique_id=35910343]
 layout_mode = 0
 offset_left = 25.0
 offset_top = 640.0
@@ -179,7 +184,7 @@ texture_pressed = ExtResource("6_wcimc")
 texture_hover = ExtResource("7_r14xm")
 texture_focused = ExtResource("7_r14xm")
 
-[node name="label" type="Label" parent="widgets/back_button" index="0"]
+[node name="label" type="Label" parent="widgets/back_button" index="0" unique_id=207301381]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -191,7 +196,7 @@ text = "TR_BACK"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="TurnConfig" parent="widgets" index="8" instance=ExtResource("12_0xmlw")]
+[node name="TurnConfig" parent="widgets" parent_id_path=PackedInt32Array(2034454597) index="8" unique_id=1203641195 instance=ExtResource("12_0xmlw")]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -203,7 +208,7 @@ offset_right = 350.0
 offset_bottom = -20.0
 grow_vertical = 0
 
-[node name="downloading" type="Label" parent="." index="2"]
+[node name="downloading" type="Label" parent="." index="2" unique_id=452464182]
 visible = false
 layout_mode = 0
 offset_left = -500.0

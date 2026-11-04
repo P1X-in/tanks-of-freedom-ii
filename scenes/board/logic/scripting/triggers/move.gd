@@ -1,80 +1,91 @@
-extends "res://scenes/board/logic/scripting/triggers/base_trigger.gd"
+class_name MoveTrigger
+extends BaseScriptingTrigger
 
-var fields = []
-var player_id = null
-var player_side = null
-var unit_tag = null
-var excluded = []
-var exclude_tags = []
 
-func _init():
-	self.observed_event_type = ['unit_moved']
+var fields: Array[Dictionary] = []
+var player_id: int = -1
+var player_side: String = ""
+var unit_tag: String = ""
+var excluded: Array[Dictionary] = []
+var exclude_tags: Array[String] = []
 
-func _observe(event):
-	if self._is_watched_tile(event.finish):
-		if self.is_excluded_vip(event.unit):
+
+func _init() -> void:
+	observed_event_type = ['unit_moved']
+
+
+func _observe(event: BaseAILogicEvent) -> void:
+	if _is_watched_tile(event.finish):
+		if is_excluded_vip(event.unit):
 			return
 
-		if self.player_id != null:
-			if self.player_id == self.board.state.get_player_id_by_side(event.unit.side):
-				self.execute_outcome(event)
-		elif self.player_side != null:
-			if self.player_side == event.unit.side:
-				self.execute_outcome(event)
-		elif self.unit_tag != null:
-			if event.unit.has_script_tag(self.unit_tag):
-				self.execute_outcome(event)
+		if player_id != -1:
+			if player_id == board.state.get_player_id_by_side(event.unit.side):
+				execute_outcome(event)
+		elif player_side != "":
+			if player_side == event.unit.side:
+				execute_outcome(event)
+		elif unit_tag != "":
+			if event.unit.has_script_tag(unit_tag):
+				execute_outcome(event)
 		else:
-			self.execute_outcome(event)
+			execute_outcome(event)
 
-
-func execute_outcome(event):
+func execute_outcome(event: BaseAILogicEvent) -> void:
 	super.execute_outcome(event)
-	self.board.set_last_unit_move(null)
+	board.set_last_unit_move({})
 
-func _get_outcome_metadata(event):
+
+func _get_outcome_metadata(event: BaseAILogicEvent) -> Dictionary[String, Variant]:
 	return {
 		'field' : event.finish,
-		'player_id' : self.board.state.get_player_id_by_side(event.unit.side),
+		'player_id' : board.state.get_player_id_by_side(event.unit.side),
 		'side' : event.unit.side,
 		'unit' : event.unit
 	}
 
-func set_vip(x, y):
-	self.unit_tag = "move_" + str(x) + "_" + str(y)
-	self.board.map.model.get_tile2(x, y).unit.tile.add_script_tag(self.unit_tag)
 
-func exclude_vip(x, y):
-	var new_tag = "exclude_move_" + str(x) + "_" + str(y)
-	self.exclude_tags.append(new_tag)
-	self.board.map.model.get_tile2(x, y).unit.tile.add_script_tag(new_tag)
+func set_vip(x: int, y: int) -> void:
+	unit_tag = "move_" + str(x) + "_" + str(y)
+	board.map.model.get_tile2(x, y).unit.tile.add_script_tag(unit_tag)
 
-func is_excluded_vip(unit):
-	if self.exclude_tags.size() < 1:
+
+func exclude_vip(x: int, y: int) -> void:
+	var new_tag: String = "exclude_move_" + str(x) + "_" + str(y)
+	exclude_tags.append(new_tag)
+	board.map.model.get_tile2(x, y).unit.tile.add_script_tag(new_tag)
+
+
+func is_excluded_vip(unit: BaseUnit) -> bool:
+	if exclude_tags.size() < 1:
 		return false
 
-	for excluded_tag in self.exclude_tags:
+	for excluded_tag: String in exclude_tags:
 		if unit.has_script_tag(excluded_tag):
 			return true
 
 	return false
 
-func ingest_details(details):
-	self.fields = details['fields']
-	if details.has('player'):
-		self.player_id = details['player']
-	if details.has('player_side'):
-		self.player_side = details['player_side']
-	if details.has('unit'):
-		self.set_vip(details['unit'][0], details['unit'][1])
-	if details.has('unit_tag'):
-		self.unit_tag = details['unit_tag']
-	if details.has('excluded'):
-		for unit in details['excluded']:
-			self.exclude_vip(unit[0], unit[1])
 
-func _is_watched_tile(tile):
-	for rectangle in self.fields:
+func ingest_details(details: Dictionary[String, Variant]) -> void:
+	fields = Dict.arr_dict(details['fields'])
+	for i: int in fields.size():
+		fields[i] = Dict.map_int(fields[i])
+	if details.has('player'):
+		player_id = details['player']
+	if details.has('player_side'):
+		player_side = details['player_side']
+	if details.has('unit'):
+		set_vip(details['unit'][0], details['unit'][1])
+	if details.has('unit_tag'):
+		unit_tag = details['unit_tag']
+	if details.has('excluded'):
+		for unit: Array in details['excluded']:
+			exclude_vip(unit[0], unit[1])
+
+
+func _is_watched_tile(tile: AbstractMapTile) -> bool:
+	for rectangle: Dictionary[String, int] in fields:
 		if tile.position.x >= rectangle["x1"] and tile.position.x <= rectangle["x2"] and tile.position.y >= rectangle["y1"] and tile.position.y <= rectangle["y2"]:
 			return true
 	return false

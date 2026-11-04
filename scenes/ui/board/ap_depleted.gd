@@ -1,6 +1,9 @@
+class_name APDepleted
 extends Node2D
 
-@onready var animations = $"animations"
 
-func flash():
-	self.animations.play("flash")
+@onready var animations: AnimationPlayer = $"animations"
+
+
+func flash() -> void:
+	animations.play("flash")

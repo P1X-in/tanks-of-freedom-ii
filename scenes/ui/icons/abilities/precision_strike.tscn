@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3 uid="uid://xsipg3ff3m5a"]
+[gd_scene format=3 uid="uid://xsipg3ff3m5a"]
 
 [ext_resource type="Texture2D" uid="uid://se4gwmheaui6" path="res://assets/gui/icons/abilities/precision_strike.png" id="1"]
 
-[node name="precision_strike" type="Sprite2D"]
+[node name="precision_strike" type="Sprite2D" unique_id=2031411154]
 texture = ExtResource("1")

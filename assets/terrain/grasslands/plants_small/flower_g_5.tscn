@@ -1,8 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://blq112bsx1720"]
+[gd_scene format=3 uid="uid://blq112bsx1720"]
 
 [ext_resource type="Material" uid="uid://dsu36bregabs6" path="res://assets/materials/arne32.tres" id="1"]
 [ext_resource type="ArrayMesh" uid="uid://jlaal6pwd4wy" path="res://assets/terrain/grasslands/plants_small/flower_g_5.obj" id="2"]
 
-[node name="flower_g_5" type="MeshInstance3D"]
+[node name="flower_g_5" type="MeshInstance3D" unique_id=348897670]
 mesh = ExtResource("2")
 surface_material_override/0 = ExtResource("1")

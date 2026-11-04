@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://dwhss6vtuek7n"]
+[gd_scene format=3 uid="uid://dwhss6vtuek7n"]
 
 [ext_resource type="PackedScene" uid="uid://du53ax6xw71ai" path="res://scenes/tiles/units/unit.tscn" id="1"]
 [ext_resource type="AudioStream" uid="uid://cde82w3txg5pn" path="res://assets/units/audio/tank_die.wav" id="3"]
@@ -10,7 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://bbpe3xq6hh045" path="res://scenes/abilities/unit/heavy_missile.tscn" id="9"]
 [ext_resource type="AudioStream" uid="uid://sd73vscxvto2" path="res://assets/units/audio/missile_attack.wav" id="10"]
 
-[node name="rocket_artillery" instance=ExtResource("1")]
+[node name="rocket_artillery" unique_id=260052317 instance=ExtResource("1")]
 script = ExtResource("7")
 unit_name = "TR_M_R_ART"
 material_type = "metallic"
@@ -23,26 +23,26 @@ unit_class = "rocket_artillery"
 main_tile_view_cam_modifier = -10
 side_tile_view_cam_modifier = -25
 
-[node name="missile" parent="." index="4" instance=ExtResource("8")]
+[node name="missile" parent="." index="4" unique_id=2017055779 instance=ExtResource("8")]
 index = 2
 
-[node name="heavy_missile" parent="." index="5" instance=ExtResource("9")]
+[node name="heavy_missile" parent="." index="5" unique_id=1505782513 instance=ExtResource("9")]
 index = 2
 
-[node name="spawn" parent="audio" index="0"]
+[node name="spawn" parent="audio" parent_id_path=PackedInt32Array(1290055969) index="0" unique_id=53653071]
 stream = ExtResource("5")
 
-[node name="move" parent="audio" index="1"]
+[node name="move" parent="audio" parent_id_path=PackedInt32Array(1290055969) index="1" unique_id=94820867]
 stream = ExtResource("5")
 
-[node name="attack" parent="audio" index="2"]
+[node name="attack" parent="audio" parent_id_path=PackedInt32Array(1290055969) index="2" unique_id=1274490076]
 stream = ExtResource("10")
 
-[node name="hit" parent="audio" index="3"]
+[node name="hit" parent="audio" parent_id_path=PackedInt32Array(1290055969) index="3" unique_id=902290178]
 stream = ExtResource("4")
 
-[node name="damage" parent="audio" index="4"]
+[node name="damage" parent="audio" parent_id_path=PackedInt32Array(1290055969) index="4" unique_id=1486106983]
 stream = ExtResource("6")
 
-[node name="die" parent="audio" index="5"]
+[node name="die" parent="audio" parent_id_path=PackedInt32Array(1290055969) index="5" unique_id=1296193341]
 stream = ExtResource("3")

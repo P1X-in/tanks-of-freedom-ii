@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://dt37ijplfqjd5"]
+[gd_scene format=3 uid="uid://dt37ijplfqjd5"]
 
 [ext_resource type="Script" uid="uid://ci0rwta3e0stg" path="res://scenes/ui/board/summary_view.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://4ccwqkvp01tf" path="res://assets/gui/menu/backgrounds/sub_panel.png" id="2_hv8eb"]
@@ -12,10 +12,10 @@
 [ext_resource type="Texture2D" uid="uid://5jm4o80mt8a2" path="res://assets/gui/menu/buttons/buttonLarge_brown_hover.png" id="10_bfbv2"]
 [ext_resource type="PackedScene" uid="uid://b5i31jke8jkj1" path="res://scenes/ui/board/summary_view_points.tscn" id="11_qqxbb"]
 
-[node name="summary_view" type="Node2D"]
+[node name="summary_view" type="Node2D" unique_id=583192504]
 script = ExtResource("1")
 
-[node name="background" type="NinePatchRect" parent="."]
+[node name="background" type="NinePatchRect" parent="." unique_id=174642357]
 offset_left = -400.0
 offset_top = -50.0
 offset_right = 400.0
@@ -28,7 +28,7 @@ patch_margin_bottom = 5
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 
-[node name="mission_complete" type="Label" parent="background"]
+[node name="mission_complete" type="Label" parent="background" unique_id=182592952]
 visible = false
 layout_mode = 0
 anchor_right = 1.0
@@ -40,7 +40,7 @@ text = "TR_MISS_COMP"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="mission_failed" type="Label" parent="background"]
+[node name="mission_failed" type="Label" parent="background" unique_id=460001808]
 visible = false
 layout_mode = 0
 anchor_right = 1.0
@@ -52,7 +52,7 @@ text = "TR_MISS_FAIL"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="blue_wins" type="Label" parent="background"]
+[node name="blue_wins" type="Label" parent="background" unique_id=1567477819]
 visible = false
 layout_mode = 0
 anchor_right = 1.0
@@ -64,7 +64,7 @@ text = "TR_SAP_DAWN_WIN"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="red_wins" type="Label" parent="background"]
+[node name="red_wins" type="Label" parent="background" unique_id=39097884]
 visible = false
 layout_mode = 0
 anchor_right = 1.0
@@ -76,7 +76,7 @@ text = "TR_RUBY_DUSK_WIN"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="yellow_wins" type="Label" parent="background"]
+[node name="yellow_wins" type="Label" parent="background" unique_id=1906307340]
 visible = false
 layout_mode = 0
 anchor_right = 1.0
@@ -88,7 +88,7 @@ text = "TR_AMBER_NOON_WIN"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="green_wins" type="Label" parent="background"]
+[node name="green_wins" type="Label" parent="background" unique_id=2139384960]
 visible = false
 layout_mode = 0
 anchor_right = 1.0
@@ -100,7 +100,7 @@ text = "TR_JADE_TWI_WIN"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="black_wins" type="Label" parent="background"]
+[node name="black_wins" type="Label" parent="background" unique_id=519546024]
 visible = false
 layout_mode = 0
 anchor_right = 1.0
@@ -112,7 +112,7 @@ text = "TR_OBS_NIGHT_WIN"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="game_draw" type="Label" parent="background"]
+[node name="game_draw" type="Label" parent="background" unique_id=973752766]
 visible = false
 layout_mode = 0
 anchor_right = 1.0
@@ -124,7 +124,7 @@ text = "TR_GAME_DRAW"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="menu_button" type="TextureButton" parent="."]
+[node name="menu_button" type="TextureButton" parent="." unique_id=1907956130]
 offset_left = -400.0
 offset_top = 60.0
 offset_right = -210.0
@@ -134,7 +134,7 @@ texture_pressed = ExtResource("5_i1my1")
 texture_hover = ExtResource("6_ywpir")
 texture_focused = ExtResource("6_ywpir")
 
-[node name="label" type="Label" parent="menu_button"]
+[node name="label" type="Label" parent="menu_button" unique_id=157018266]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -146,7 +146,7 @@ text = "TR_MAIN_MENU"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="restart_button" type="TextureButton" parent="."]
+[node name="restart_button" type="TextureButton" parent="." unique_id=797048464]
 offset_left = 210.0
 offset_top = 60.0
 offset_right = 400.0
@@ -156,7 +156,7 @@ texture_pressed = ExtResource("5_i1my1")
 texture_hover = ExtResource("6_ywpir")
 texture_focused = ExtResource("6_ywpir")
 
-[node name="label" type="Label" parent="restart_button"]
+[node name="label" type="Label" parent="restart_button" unique_id=1447232994]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -168,7 +168,7 @@ text = "TR_RESTART"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="next_mission_button" type="TextureButton" parent="."]
+[node name="next_mission_button" type="TextureButton" parent="." unique_id=585456317]
 visible = false
 anchors_preset = 8
 anchor_left = 0.5
@@ -184,7 +184,7 @@ texture_pressed = ExtResource("9_hc17l")
 texture_hover = ExtResource("10_bfbv2")
 texture_focused = ExtResource("10_bfbv2")
 
-[node name="label" type="Label" parent="next_mission_button"]
+[node name="label" type="Label" parent="next_mission_button" unique_id=272383354]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -197,7 +197,7 @@ text = "TR_NEXT_MISS"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="points" type="CenterContainer" parent="."]
+[node name="points" type="CenterContainer" parent="." unique_id=1780637136]
 custom_minimum_size = Vector2(1020, 200)
 offset_left = -510.0
 offset_top = -250.0
@@ -205,22 +205,22 @@ offset_right = 510.0
 offset_bottom = -50.0
 mouse_filter = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="points"]
+[node name="HBoxContainer" type="HBoxContainer" parent="points" unique_id=689110500]
 layout_mode = 2
 
-[node name="SummaryViewPoints0" parent="points/HBoxContainer" instance=ExtResource("11_qqxbb")]
+[node name="SummaryViewPoints0" parent="points/HBoxContainer" unique_id=80582736 instance=ExtResource("11_qqxbb")]
 layout_mode = 2
 
-[node name="SummaryViewPoints1" parent="points/HBoxContainer" instance=ExtResource("11_qqxbb")]
+[node name="SummaryViewPoints1" parent="points/HBoxContainer" unique_id=217336607 instance=ExtResource("11_qqxbb")]
 layout_mode = 2
 
-[node name="SummaryViewPoints2" parent="points/HBoxContainer" instance=ExtResource("11_qqxbb")]
+[node name="SummaryViewPoints2" parent="points/HBoxContainer" unique_id=124224052 instance=ExtResource("11_qqxbb")]
 layout_mode = 2
 
-[node name="SummaryViewPoints3" parent="points/HBoxContainer" instance=ExtResource("11_qqxbb")]
+[node name="SummaryViewPoints3" parent="points/HBoxContainer" unique_id=687124330 instance=ExtResource("11_qqxbb")]
 layout_mode = 2
 
-[node name="SummaryViewPoints4" parent="points/HBoxContainer" instance=ExtResource("11_qqxbb")]
+[node name="SummaryViewPoints4" parent="points/HBoxContainer" unique_id=1851059691 instance=ExtResource("11_qqxbb")]
 layout_mode = 2
 
 [connection signal="pressed" from="menu_button" to="." method="_on_menu_button_pressed"]

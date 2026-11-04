@@ -1,104 +1,104 @@
-[gd_scene load_steps=5 format=3 uid="uid://dcqq0m0djkine"]
+[gd_scene format=3 uid="uid://dcqq0m0djkine"]
 
 [ext_resource type="PackedScene" uid="uid://cvxqgdouf1p2t" path="res://assets/terrain/grasslands/plants/bush_3.tscn" id="2"]
 [ext_resource type="PackedScene" uid="uid://cx8fo1iuv1i0n" path="res://scenes/tiles/tile.tscn" id="3"]
 [ext_resource type="PackedScene" uid="uid://bnswes5ub5mej" path="res://assets/terrain/grasslands/plants/tree_big_1.tscn" id="4"]
 [ext_resource type="PackedScene" uid="uid://c7goupg3qucuv" path="res://assets/terrain/grasslands/plants/tree_big_2.tscn" id="5"]
 
-[node name="tile" instance=ExtResource("3")]
+[node name="tile" unique_id=1070028355 instance=ExtResource("3")]
 
-[node name="bush_3_1" parent="mesh" index="0" instance=ExtResource("2")]
+[node name="bush_3_1" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="0" unique_id=1658142251 instance=ExtResource("2")]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -3, 0, -3.2)
 
-[node name="bush_3_2" parent="mesh" index="1" instance=ExtResource("2")]
+[node name="bush_3_2" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="1" unique_id=110611474 instance=ExtResource("2")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -2.9, 0, -1.3)
 
-[node name="bush_3_3" parent="mesh" index="2" instance=ExtResource("2")]
+[node name="bush_3_3" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="2" unique_id=721378509 instance=ExtResource("2")]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -1.8, 0, -2.6)
 
-[node name="bush_3_4" parent="mesh" index="3" instance=ExtResource("2")]
+[node name="bush_3_4" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="3" unique_id=1270233980 instance=ExtResource("2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 0, 0)
 
-[node name="bush_3_5" parent="mesh" index="4" instance=ExtResource("2")]
+[node name="bush_3_5" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="4" unique_id=1610295406 instance=ExtResource("2")]
 transform = Transform3D(1.19249e-08, 0, -1, 0, 1, 0, 1, 0, 1.19249e-08, -1.5, 0, -0.3)
 
-[node name="bush_3_6" parent="mesh" index="5" instance=ExtResource("2")]
+[node name="bush_3_6" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="5" unique_id=813523473 instance=ExtResource("2")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -2.1, 0, 2.1)
 
-[node name="bush_3_7" parent="mesh" index="6" instance=ExtResource("2")]
+[node name="bush_3_7" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="6" unique_id=1491276217 instance=ExtResource("2")]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -2.9, 0, 3.1)
 
-[node name="bush_3_8" parent="mesh" index="7" instance=ExtResource("2")]
+[node name="bush_3_8" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="7" unique_id=2006639651 instance=ExtResource("2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0, 3.1)
 
-[node name="bush_3_9" parent="mesh" index="8" instance=ExtResource("2")]
+[node name="bush_3_9" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="8" unique_id=246333372 instance=ExtResource("2")]
 transform = Transform3D(1.19249e-08, 0, -1, 0, 1, 0, 1, 0, 1.19249e-08, 0.2, 0, -3.2)
 
-[node name="bush_3_10" parent="mesh" index="9" instance=ExtResource("2")]
+[node name="bush_3_10" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="9" unique_id=1212173701 instance=ExtResource("2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0, -2)
 
-[node name="bush_3_11" parent="mesh" index="10" instance=ExtResource("2")]
+[node name="bush_3_11" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="10" unique_id=1112525719 instance=ExtResource("2")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 1.8, 0, -1.8)
 
-[node name="bush_3_12" parent="mesh" index="11" instance=ExtResource("2")]
+[node name="bush_3_12" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="11" unique_id=1001971644 instance=ExtResource("2")]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 2.3, 0, -3.1)
 
-[node name="bush_3_13" parent="mesh" index="12" instance=ExtResource("2")]
+[node name="bush_3_13" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="12" unique_id=511405608 instance=ExtResource("2")]
 transform = Transform3D(1.19249e-08, 0, -1, 0, 1, 0, 1, 0, 1.19249e-08, 3.1, 0, -1.4)
 
-[node name="bush_3_14" parent="mesh" index="13" instance=ExtResource("2")]
+[node name="bush_3_14" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="13" unique_id=965942584 instance=ExtResource("2")]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 2.8, 0, -0.6)
 
-[node name="bush_3_15" parent="mesh" index="14" instance=ExtResource("2")]
+[node name="bush_3_15" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="14" unique_id=930403537 instance=ExtResource("2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1, 0, 0.9)
 
-[node name="bush_3_16" parent="mesh" index="15" instance=ExtResource("2")]
+[node name="bush_3_16" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="15" unique_id=394256072 instance=ExtResource("2")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 2.7, 0, 2.6)
 
-[node name="bush_3_17" parent="mesh" index="16" instance=ExtResource("2")]
+[node name="bush_3_17" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="16" unique_id=2017507563 instance=ExtResource("2")]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 1.6, 0, 2.6)
 
-[node name="tree_big_1_1" parent="mesh" index="17" instance=ExtResource("4")]
+[node name="tree_big_1_1" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="17" unique_id=133112630 instance=ExtResource("4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0, -1.6)
 
-[node name="tree_big_1_2" parent="mesh" index="18" instance=ExtResource("4")]
+[node name="tree_big_1_2" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="18" unique_id=21128957 instance=ExtResource("4")]
 transform = Transform3D(1.19249e-08, 0, -1, 0, 1, 0, 1, 0, 1.19249e-08, -2.2, 0, 1)
 
-[node name="tree_big_1_3" parent="mesh" index="19" instance=ExtResource("4")]
+[node name="tree_big_1_3" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="19" unique_id=1534628345 instance=ExtResource("4")]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -0.6, 0, -2.9)
 
-[node name="tree_big_1_4" parent="mesh" index="20" instance=ExtResource("4")]
+[node name="tree_big_1_4" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="20" unique_id=1621757760 instance=ExtResource("4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 0, 2.2)
 
-[node name="tree_big_1_5" parent="mesh" index="21" instance=ExtResource("4")]
+[node name="tree_big_1_5" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="21" unique_id=1373858753 instance=ExtResource("4")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0.7, 0, 3.1)
 
-[node name="tree_big_1_6" parent="mesh" index="22" instance=ExtResource("4")]
+[node name="tree_big_1_6" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="22" unique_id=1798880268 instance=ExtResource("4")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0, -1.1)
 
-[node name="tree_big_1_7" parent="mesh" index="23" instance=ExtResource("4")]
+[node name="tree_big_1_7" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="23" unique_id=632002232 instance=ExtResource("4")]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0.7, 0, 1)
 
-[node name="tree_big_1_8" parent="mesh" index="24" instance=ExtResource("4")]
+[node name="tree_big_1_8" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="24" unique_id=870398472 instance=ExtResource("4")]
 transform = Transform3D(1.19249e-08, 0, -1, 0, 1, 0, 1, 0, 1.19249e-08, 1.8, 0, -0.7)
 
-[node name="tree_big_1_9" parent="mesh" index="25" instance=ExtResource("4")]
+[node name="tree_big_1_9" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="25" unique_id=1157251257 instance=ExtResource("4")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 1.2, 0, -3)
 
-[node name="tree_big_1_10" parent="mesh" index="26" instance=ExtResource("4")]
+[node name="tree_big_1_10" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="26" unique_id=1821951577 instance=ExtResource("4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9, 0, -2.4)
 
-[node name="tree_big_1_11" parent="mesh" index="27" instance=ExtResource("4")]
+[node name="tree_big_1_11" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="27" unique_id=1034798497 instance=ExtResource("4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9, 0, 1.7)
 
-[node name="tree_big_2_1" parent="mesh" index="28" instance=ExtResource("5")]
+[node name="tree_big_2_1" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="28" unique_id=1692001169 instance=ExtResource("5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0, 0.3)
 
-[node name="tree_big_2_2" parent="mesh" index="29" instance=ExtResource("5")]
+[node name="tree_big_2_2" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="29" unique_id=615446785 instance=ExtResource("5")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -2.4, 0, 2.9)
 
-[node name="tree_big_2_3" parent="mesh" index="30" instance=ExtResource("5")]
+[node name="tree_big_2_3" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="30" unique_id=1263633154 instance=ExtResource("5")]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 2.2, 0, 3)
 
-[node name="tree_big_2_4" parent="mesh" index="31" instance=ExtResource("5")]
+[node name="tree_big_2_4" parent="mesh" parent_id_path=PackedInt32Array(95862821) index="31" unique_id=105580284 instance=ExtResource("5")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 3, 0, 0.2)

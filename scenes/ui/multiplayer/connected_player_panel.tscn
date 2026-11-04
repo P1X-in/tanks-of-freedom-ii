@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://chch0q8y12i3i"]
+[gd_scene format=3 uid="uid://chch0q8y12i3i"]
 
 [ext_resource type="Texture2D" uid="uid://4ccwqkvp01tf" path="res://assets/gui/menu/backgrounds/sub_panel.png" id="1_o2xbx"]
 [ext_resource type="FontFile" uid="uid://dkpcsi5rudp7j" path="res://assets/fonts/ttf/courier.ttf" id="2_wrxto"]
@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://bewr0f1ty1b3v" path="res://assets/gui/menu/buttons/buttonSquareSmall_brown_hover.png" id="5_jcwkv"]
 [ext_resource type="FontFile" uid="uid://btstgc45ggura" path="res://assets/fonts/courier.tres" id="6_3so1f"]
 
-[node name="player_0" type="NinePatchRect"]
+[node name="player_0" type="NinePatchRect" unique_id=1074331315]
 custom_minimum_size = Vector2(250, 40)
 texture = ExtResource("1_o2xbx")
 patch_margin_left = 5
@@ -19,7 +19,7 @@ axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 script = ExtResource("2_ygtmr")
 
-[node name="label" type="Label" parent="."]
+[node name="label" type="Label" parent="." unique_id=1129917433]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -34,7 +34,7 @@ text = "dummy"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="kick_button" type="TextureButton" parent="."]
+[node name="kick_button" type="TextureButton" parent="." unique_id=1613676351]
 layout_mode = 0
 offset_left = 215.0
 offset_right = 251.0
@@ -44,7 +44,7 @@ texture_pressed = ExtResource("4_p02ia")
 texture_hover = ExtResource("5_jcwkv")
 texture_focused = ExtResource("5_jcwkv")
 
-[node name="label" type="Label" parent="kick_button"]
+[node name="label" type="Label" parent="kick_button" unique_id=56317563]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

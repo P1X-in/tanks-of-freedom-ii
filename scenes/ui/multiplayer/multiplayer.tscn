@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://b8donvamyojma"]
+[gd_scene format=3 uid="uid://b8donvamyojma"]
 
 [ext_resource type="PackedScene" uid="uid://btja81mcoqvcc" path="res://scenes/ui/menu/base_menu_panel.tscn" id="1_sivly"]
 [ext_resource type="Script" uid="uid://dh1redwv3bqmc" path="res://scenes/ui/multiplayer/multiplayer.gd" id="2_32yey"]
@@ -12,10 +12,10 @@
 [ext_resource type="Texture2D" uid="uid://5jm4o80mt8a2" path="res://assets/gui/menu/buttons/buttonLarge_brown_hover.png" id="10_sjovo"]
 [ext_resource type="PackedScene" uid="uid://cxxtuldmnlg48" path="res://scenes/ui/multiplayer/server_panel.tscn" id="11_5wyi2"]
 
-[node name="multiplayer" instance=ExtResource("1_sivly")]
+[node name="multiplayer" unique_id=1674540979 instance=ExtResource("1_sivly")]
 script = ExtResource("2_32yey")
 
-[node name="back_button" type="TextureButton" parent="widgets" index="0"]
+[node name="back_button" type="TextureButton" parent="widgets" parent_id_path=PackedInt32Array(2034454597) index="0" unique_id=1281663232]
 layout_mode = 0
 offset_left = 505.0
 offset_top = 640.0
@@ -26,7 +26,7 @@ texture_pressed = ExtResource("4_0d4sl")
 texture_hover = ExtResource("5_niph2")
 texture_focused = ExtResource("5_niph2")
 
-[node name="label" type="Label" parent="widgets/back_button" index="0"]
+[node name="label" type="Label" parent="widgets/back_button" index="0" unique_id=1582673978]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -38,12 +38,12 @@ text = "TR_BACK"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="main" type="Control" parent="widgets" index="1"]
+[node name="main" type="Control" parent="widgets" parent_id_path=PackedInt32Array(2034454597) index="1" unique_id=1764431078]
 anchors_preset = 0
 offset_right = 1200.0
 offset_bottom = 600.0
 
-[node name="create_button" type="TextureButton" parent="widgets/main" index="0"]
+[node name="create_button" type="TextureButton" parent="widgets/main" index="0" unique_id=1058283540]
 layout_mode = 0
 offset_left = 400.0
 offset_top = 250.0
@@ -54,7 +54,7 @@ texture_pressed = ExtResource("9_14r63")
 texture_hover = ExtResource("10_sjovo")
 texture_focused = ExtResource("10_sjovo")
 
-[node name="label" type="Label" parent="widgets/main/create_button" index="0"]
+[node name="label" type="Label" parent="widgets/main/create_button" index="0" unique_id=1091409550]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -67,7 +67,7 @@ text = "TR_CREATE_GAME"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="join_button" type="TextureButton" parent="widgets/main" index="1"]
+[node name="join_button" type="TextureButton" parent="widgets/main" index="1" unique_id=1948775963]
 layout_mode = 0
 offset_left = 400.0
 offset_top = 400.0
@@ -78,7 +78,7 @@ texture_pressed = ExtResource("9_14r63")
 texture_hover = ExtResource("10_sjovo")
 texture_focused = ExtResource("10_sjovo")
 
-[node name="label" type="Label" parent="widgets/main/join_button" index="0"]
+[node name="label" type="Label" parent="widgets/main/join_button" index="0" unique_id=97408225]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -91,7 +91,7 @@ text = "TR_JOIN_GAME"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="nickname" type="LineEdit" parent="widgets/main" index="2"]
+[node name="nickname" type="LineEdit" parent="widgets/main" index="2" unique_id=946890984]
 layout_mode = 0
 offset_left = 400.0
 offset_top = 150.0
@@ -103,13 +103,13 @@ placeholder_text = "TR_NICKNAME"
 alignment = 1
 max_length = 20
 
-[node name="address" type="Control" parent="widgets" index="2"]
+[node name="address" type="Control" parent="widgets" parent_id_path=PackedInt32Array(2034454597) index="2" unique_id=496396656]
 visible = false
 anchors_preset = 0
 offset_right = 1200.0
 offset_bottom = 600.0
 
-[node name="server_panel_0" parent="widgets/address" index="0" instance=ExtResource("11_5wyi2")]
+[node name="server_panel_0" parent="widgets/address" index="0" unique_id=2020360529 instance=ExtResource("11_5wyi2")]
 visible = false
 layout_mode = 1
 offset_left = 100.0
@@ -117,7 +117,7 @@ offset_top = 30.0
 offset_right = -100.0
 offset_bottom = -510.0
 
-[node name="server_panel_1" parent="widgets/address" index="1" instance=ExtResource("11_5wyi2")]
+[node name="server_panel_1" parent="widgets/address" index="1" unique_id=1450480197 instance=ExtResource("11_5wyi2")]
 visible = false
 layout_mode = 1
 offset_left = 100.0
@@ -125,7 +125,7 @@ offset_top = 100.0
 offset_right = -100.0
 offset_bottom = -440.0
 
-[node name="server_panel_2" parent="widgets/address" index="2" instance=ExtResource("11_5wyi2")]
+[node name="server_panel_2" parent="widgets/address" index="2" unique_id=1522976318 instance=ExtResource("11_5wyi2")]
 visible = false
 layout_mode = 1
 offset_left = 100.0
@@ -133,7 +133,7 @@ offset_top = 170.0
 offset_right = -100.0
 offset_bottom = -370.0
 
-[node name="server_panel_3" parent="widgets/address" index="3" instance=ExtResource("11_5wyi2")]
+[node name="server_panel_3" parent="widgets/address" index="3" unique_id=1731196043 instance=ExtResource("11_5wyi2")]
 visible = false
 layout_mode = 1
 offset_left = 100.0
@@ -141,7 +141,7 @@ offset_top = 240.0
 offset_right = -100.0
 offset_bottom = -300.0
 
-[node name="address" type="LineEdit" parent="widgets/address" index="4"]
+[node name="address" type="LineEdit" parent="widgets/address" index="4" unique_id=1589175183]
 layout_mode = 0
 offset_left = 150.0
 offset_top = 400.0
@@ -153,7 +153,7 @@ placeholder_text = "TR_IP_ADDRESS"
 alignment = 1
 max_length = 32
 
-[node name="port" type="LineEdit" parent="widgets/address" index="5"]
+[node name="port" type="LineEdit" parent="widgets/address" index="5" unique_id=1208536358]
 layout_mode = 0
 offset_left = 150.0
 offset_top = 460.0
@@ -165,7 +165,7 @@ placeholder_text = "TR_GAME_PORT"
 alignment = 1
 max_length = 32
 
-[node name="connect_button" type="TextureButton" parent="widgets/address" index="6"]
+[node name="connect_button" type="TextureButton" parent="widgets/address" index="6" unique_id=1716237273]
 layout_mode = 0
 offset_left = 650.0
 offset_top = 400.0
@@ -176,7 +176,7 @@ texture_pressed = ExtResource("9_14r63")
 texture_hover = ExtResource("10_sjovo")
 texture_focused = ExtResource("10_sjovo")
 
-[node name="label" type="Label" parent="widgets/address/connect_button" index="0"]
+[node name="label" type="Label" parent="widgets/address/connect_button" index="0" unique_id=1918343910]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -189,7 +189,8 @@ text = "TR_CONNECT"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="message" type="Label" parent="widgets/address" index="7"]
+[node name="message" type="Label" parent="widgets/address" index="7" unique_id=1425624759]
+custom_minimum_size = Vector2(960, 50)
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.1
@@ -204,7 +205,8 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 
-[node name="searching" type="Label" parent="widgets/address" index="8"]
+[node name="searching" type="Label" parent="widgets/address" index="8" unique_id=200572241]
+custom_minimum_size = Vector2(960, 50)
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.1

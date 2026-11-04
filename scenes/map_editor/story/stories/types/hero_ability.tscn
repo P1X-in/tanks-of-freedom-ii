@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://c0412vygx3bp3"]
+[gd_scene format=3 uid="uid://c0412vygx3bp3"]
 
 [ext_resource type="PackedScene" uid="uid://cyrjqlsuuv5" path="res://scenes/map_editor/story/stories/types/base_edit_action.tscn" id="1_3x5ks"]
 [ext_resource type="Script" uid="uid://mvhc7a1wj0b2" path="res://scenes/map_editor/story/stories/types/hero_ability.gd" id="2_b7mt4"]
@@ -11,10 +11,10 @@
 [ext_resource type="Texture2D" uid="uid://bbdwp6f0d3nib" path="res://assets/gui/menu/buttons/buttonMed_brown_pressed.png" id="9_y3eba"]
 [ext_resource type="Texture2D" uid="uid://dk8ep1qsmga0q" path="res://assets/gui/menu/buttons/buttonMed_brown_hover.png" id="10_61ivh"]
 
-[node name="HeroAbility" instance=ExtResource("1_3x5ks")]
+[node name="HeroAbility" unique_id=1869798086 instance=ExtResource("1_3x5ks")]
 script = ExtResource("2_b7mt4")
 
-[node name="player_side" type="Label" parent="." index="4"]
+[node name="player_side" type="Label" parent="." index="4" unique_id=606450993]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -28,14 +28,14 @@ theme_override_fonts/font = ExtResource("3_0glhj")
 text = "TR_PLAYER_SIDE"
 vertical_alignment = 1
 
-[node name="side" type="LineEdit" parent="player_side" index="0"]
+[node name="side" type="LineEdit" parent="player_side" index="0" unique_id=561099570]
 layout_mode = 0
 offset_left = 400.0
 offset_right = 540.0
 offset_bottom = 40.0
 alignment = 1
 
-[node name="side_picker_button" type="TextureButton" parent="player_side" index="1"]
+[node name="side_picker_button" type="TextureButton" parent="player_side" index="1" unique_id=1805497596]
 layout_mode = 0
 offset_left = 350.0
 offset_right = 386.0
@@ -45,7 +45,7 @@ texture_pressed = ExtResource("5_1r8ql")
 texture_hover = ExtResource("6_2pwc6")
 texture_focused = ExtResource("6_2pwc6")
 
-[node name="anchor" type="Control" parent="player_side/side_picker_button" index="0"]
+[node name="anchor" type="Control" parent="player_side/side_picker_button" index="0" unique_id=1642816867]
 anchors_preset = 0
 anchor_left = 0.5
 anchor_top = 0.5
@@ -54,9 +54,9 @@ anchor_bottom = 0.5
 offset_top = -2.0
 offset_bottom = -2.0
 
-[node name="hourglass" parent="player_side/side_picker_button/anchor" index="0" instance=ExtResource("7_4dxof")]
+[node name="hourglass" parent="player_side/side_picker_button/anchor" index="0" unique_id=823218196 instance=ExtResource("7_4dxof")]
 
-[node name="ban" type="Label" parent="." index="5"]
+[node name="ban" type="Label" parent="." index="5" unique_id=1343361893]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -70,7 +70,7 @@ theme_override_fonts/font = ExtResource("3_0glhj")
 text = "TR_DISABLE"
 vertical_alignment = 1
 
-[node name="ban_button" type="TextureButton" parent="ban" index="0"]
+[node name="ban_button" type="TextureButton" parent="ban" index="0" unique_id=216123403]
 layout_mode = 0
 offset_left = 350.0
 offset_right = 540.0
@@ -80,7 +80,7 @@ texture_pressed = ExtResource("9_y3eba")
 texture_hover = ExtResource("10_61ivh")
 texture_focused = ExtResource("10_61ivh")
 
-[node name="label" type="Label" parent="ban/ban_button" index="0"]
+[node name="label" type="Label" parent="ban/ban_button" index="0" unique_id=1232051829]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

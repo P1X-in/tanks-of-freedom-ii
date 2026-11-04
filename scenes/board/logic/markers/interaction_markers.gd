@@ -1,44 +1,51 @@
+class_name InteractionMarkers
 extends Node3D
 
+
 @export var map: NodePath
-var map_obj: Node
+var map_obj: GameMap
 
-var attack_marker_template = preload("res://scenes/ui/markers/attack_marker.tscn")
-var capture_marker_template = preload("res://scenes/ui/markers/capture_marker.tscn")
+var attack_marker_template: PackedScene = preload("res://scenes/ui/markers/attack_marker.tscn")
+var capture_marker_template: PackedScene = preload("res://scenes/ui/markers/capture_marker.tscn")
 
-var created_markers = {}
+var created_markers: Dictionary[String, Node3D] = {}
 
-func _ready():
-	self.map_obj = self.get_node(self.map)
 
-func reset():
-	self.destroy_markers()
+func _ready() -> void:
+	map_obj = get_node(map)
 
-func destroy_markers():
-	var marker
-	for key in self.created_markers.keys():
-		marker = self.created_markers[key]
+
+func reset() -> void:
+	destroy_markers()
+
+
+func destroy_markers() -> void:
+	var marker: Node3D
+	for key: String in created_markers.keys():
+		marker = created_markers[key]
 		marker.hide()
 		marker.queue_free()
-	self.created_markers = {}
+	created_markers = {}
 
-func show_interaction_markers_for_tile(tile, ap_limit):
-	self.reset()
+
+func show_interaction_markers_for_tile(tile: AbstractMapTile, ap_limit: int) -> void:
+	reset()
 	if not tile.unit.is_present() || ap_limit < 1:
 		return
 
-	var unit = tile.unit.tile
-	var neighbour
-	for key in tile.neighbours.keys():
+	var unit: BaseUnit = tile.unit.tile
+	var neighbour: AbstractMapTile
+	for key: String in tile.neighbours.keys():
 		neighbour = tile.get_neighbour(key)
 
-		if self.should_place_attack_marker(neighbour, unit):
-			self.mark_tile_for_attack(neighbour)
+		if should_place_attack_marker(neighbour, unit):
+			mark_tile_for_attack(neighbour)
 
-		if self.should_place_catpure_marker(neighbour, unit):
-			self.mark_tile_for_capture(neighbour)
+		if should_place_catpure_marker(neighbour, unit):
+			mark_tile_for_capture(neighbour)
 
-func should_place_catpure_marker(tile, unit):
+
+func should_place_catpure_marker(tile: AbstractMapTile, unit: BaseUnit) -> bool:
 	if not tile.has_enemy_building(unit.side, unit.team):
 		return false
 
@@ -50,11 +57,12 @@ func should_place_catpure_marker(tile, unit):
 
 	return true
 
-func mark_tile_for_capture(tile):
-	self.place_marker(self.capture_marker_template.instantiate(), tile)
+
+func mark_tile_for_capture(tile: AbstractMapTile) -> void:
+	place_marker(capture_marker_template.instantiate(), tile)
 
 
-func should_place_attack_marker(tile, unit):
+func should_place_attack_marker(tile: AbstractMapTile, unit: BaseUnit) -> bool:
 	if not tile.has_enemy_unit(unit.side, unit.team):
 		return false
 
@@ -67,13 +75,13 @@ func should_place_attack_marker(tile, unit):
 	return true
 
 
-func mark_tile_for_attack(tile):
-	self.place_marker(self.attack_marker_template.instantiate(), tile)
+func mark_tile_for_attack(tile: AbstractMapTile) -> void:
+	place_marker(attack_marker_template.instantiate(), tile)
 
 
-func place_marker(new_marker, tile):
-	self.add_child(new_marker)
-	var placement = self.map_obj.map_to_local(tile.position)
+func place_marker(new_marker: Node3D, tile: AbstractMapTile) -> void:
+	add_child(new_marker)
+	var placement: Vector3 = map_obj.map_to_local(tile.position)
 	new_marker.set_position(placement)
 
-	self.created_markers[str(tile.position.x) + "_" + str(tile.position.y)] = new_marker
+	created_markers[str(tile.position.x) + "_" + str(tile.position.y)] = new_marker

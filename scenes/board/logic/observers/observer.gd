@@ -1,22 +1,27 @@
+class_name BaseAILogicEventObserver
 
-var board = null
-var suspended = false
-var observed_event_type = [null]
+var board: GameBoard = null
+var suspended: int = false
+var observed_event_type: Array[String] = []
 
-func _init(_board):
-    self.board = _board
 
-func observe(event):
-    if self.suspended:
-        return
+func _init(_board: GameBoard) -> void:
+	board = _board
 
-    self._observe(event)
-    
-func _observe(_event):
-    return
 
-func activate():
-    self.suspended = false
+func observe(event: BaseAILogicEvent) -> void:
+	if suspended:
+		return
 
-func deactivate():
-    self.suspended = true
+	_observe(event)
+
+func _observe(_event: BaseAILogicEvent) -> void:
+	return
+
+
+func activate() -> void:
+	suspended = false
+
+
+func deactivate() -> void:
+	suspended = true

@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3 uid="uid://du53ax6xw71ai"]
+[gd_scene format=3 uid="uid://du53ax6xw71ai"]
 
 [ext_resource type="PackedScene" uid="uid://cx8fo1iuv1i0n" path="res://scenes/tiles/tile.tscn" id="1"]
 [ext_resource type="Script" uid="uid://cyqkwb2a3b2bq" path="res://scenes/tiles/units/unit.gd" id="2"]
@@ -131,7 +131,7 @@ _data = {
 &"move": SubResource("2")
 }
 
-[node name="unit" instance=ExtResource("1")]
+[node name="unit" unique_id=1433234844 instance=ExtResource("1")]
 script = ExtResource("2")
 unit_name = ""
 side = "neutral"
@@ -148,18 +148,18 @@ unit_value = 0
 unit_class = ""
 perform_extra_lookup = false
 
-[node name="mesh_anchor" type="Node3D" parent="." index="0"]
+[node name="mesh_anchor" type="Node3D" parent="." index="0" unique_id=779917363]
 
-[node name="mesh" type="MeshInstance3D" parent="mesh_anchor" index="0"]
+[node name="mesh" type="MeshInstance3D" parent="mesh_anchor" index="0" unique_id=871583833]
 
-[node name="activity_light" type="SpotLight3D" parent="mesh_anchor" index="1"]
+[node name="activity_light" type="SpotLight3D" parent="mesh_anchor" index="1" unique_id=1559483949]
 transform = Transform3D(1, 0, 0, 0, -1.62921e-07, 1, 0, -1, -1.62921e-07, 0, 1, 0)
 visible = false
 light_energy = 80.0
 spot_range = 4.0
 spot_angle = 80.0
 
-[node name="dust" type="GPUParticles3D" parent="mesh_anchor" index="2"]
+[node name="dust" type="GPUParticles3D" parent="mesh_anchor" index="2" unique_id=1310579682]
 cast_shadow = 0
 emitting = false
 amount = 500
@@ -170,18 +170,18 @@ fixed_fps = 60
 process_material = SubResource("ParticleProcessMaterial_1cvum")
 draw_pass_1 = SubResource("BoxMesh_2lsco")
 
-[node name="healthbar" type="Sprite3D" parent="mesh_anchor" index="3"]
+[node name="healthbar" type="Sprite3D" parent="mesh_anchor" index="3" unique_id=1467933649]
 visible = false
 offset = Vector2(0, 300)
 billboard = 1
 no_depth_test = true
 
-[node name="SubViewport" type="SubViewport" parent="mesh_anchor/healthbar" index="0"]
+[node name="SubViewport" type="SubViewport" parent="mesh_anchor/healthbar" index="0" unique_id=215053837]
 disable_3d = true
 transparent_bg = true
 size = Vector2i(300, 80)
 
-[node name="bar" type="TextureProgressBar" parent="mesh_anchor/healthbar/SubViewport" index="0"]
+[node name="bar" type="TextureProgressBar" parent="mesh_anchor/healthbar/SubViewport" index="0" unique_id=1207254111]
 texture_filter = 1
 offset_right = 10.0
 offset_bottom = 2.0
@@ -191,7 +191,7 @@ value = 10.0
 texture_under = ExtResource("3_887dj")
 texture_progress = ExtResource("3_4v477")
 
-[node name="energy" type="TextureProgressBar" parent="mesh_anchor/healthbar/SubViewport" index="1"]
+[node name="energy" type="TextureProgressBar" parent="mesh_anchor/healthbar/SubViewport" index="1" unique_id=90140272]
 texture_filter = 1
 offset_top = 40.0
 offset_right = 10.0
@@ -202,76 +202,74 @@ value = 10.0
 texture_under = ExtResource("3_887dj")
 texture_progress = ExtResource("5_4gmy7")
 
-[node name="level1" type="Node2D" parent="mesh_anchor/healthbar/SubViewport" index="2"]
+[node name="level1" type="Node2D" parent="mesh_anchor/healthbar/SubViewport" index="2" unique_id=2027066761]
 visible = false
 
-[node name="star" parent="mesh_anchor/healthbar/SubViewport/level1" index="0" instance=ExtResource("5_dwvvw")]
+[node name="star" parent="mesh_anchor/healthbar/SubViewport/level1" index="0" unique_id=933288434 instance=ExtResource("5_dwvvw")]
 texture_filter = 1
 position = Vector2(150, 20)
 scale = Vector2(2, 2)
 
-[node name="level2" type="Node2D" parent="mesh_anchor/healthbar/SubViewport" index="3"]
+[node name="level2" type="Node2D" parent="mesh_anchor/healthbar/SubViewport" index="3" unique_id=756607276]
 visible = false
 
-[node name="star" parent="mesh_anchor/healthbar/SubViewport/level2" index="0" instance=ExtResource("5_dwvvw")]
+[node name="star" parent="mesh_anchor/healthbar/SubViewport/level2" index="0" unique_id=256525568 instance=ExtResource("5_dwvvw")]
 texture_filter = 1
 position = Vector2(125, 20)
 scale = Vector2(2, 2)
 
-[node name="star2" parent="mesh_anchor/healthbar/SubViewport/level2" index="1" instance=ExtResource("5_dwvvw")]
+[node name="star2" parent="mesh_anchor/healthbar/SubViewport/level2" index="1" unique_id=1880058845 instance=ExtResource("5_dwvvw")]
 texture_filter = 1
 position = Vector2(175, 20)
 scale = Vector2(2, 2)
 
-[node name="level3" type="Node2D" parent="mesh_anchor/healthbar/SubViewport" index="4"]
+[node name="level3" type="Node2D" parent="mesh_anchor/healthbar/SubViewport" index="4" unique_id=1117451987]
 visible = false
 
-[node name="star" parent="mesh_anchor/healthbar/SubViewport/level3" index="0" instance=ExtResource("5_dwvvw")]
+[node name="star" parent="mesh_anchor/healthbar/SubViewport/level3" index="0" unique_id=1149582406 instance=ExtResource("5_dwvvw")]
 texture_filter = 1
 position = Vector2(150, 20)
 scale = Vector2(2, 2)
 
-[node name="star2" parent="mesh_anchor/healthbar/SubViewport/level3" index="1" instance=ExtResource("5_dwvvw")]
+[node name="star2" parent="mesh_anchor/healthbar/SubViewport/level3" index="1" unique_id=2092161912 instance=ExtResource("5_dwvvw")]
 texture_filter = 1
 position = Vector2(100, 20)
 scale = Vector2(2, 2)
 
-[node name="star3" parent="mesh_anchor/healthbar/SubViewport/level3" index="2" instance=ExtResource("5_dwvvw")]
+[node name="star3" parent="mesh_anchor/healthbar/SubViewport/level3" index="2" unique_id=442276958 instance=ExtResource("5_dwvvw")]
 texture_filter = 1
 position = Vector2(200, 20)
 scale = Vector2(2, 2)
 
-[node name="animations" type="AnimationPlayer" parent="." index="1"]
-libraries = {
-"": SubResource("AnimationLibrary_aqf0r")
-}
+[node name="animations" type="AnimationPlayer" parent="." index="1" unique_id=1861695145]
+libraries/ = SubResource("AnimationLibrary_aqf0r")
 speed_scale = 6.0
 
-[node name="explosion" parent="." index="3" instance=ExtResource("3")]
+[node name="explosion" parent="." index="3" unique_id=1288571458 instance=ExtResource("3")]
 
-[node name="voxel_star" parent="." index="4" instance=ExtResource("4")]
+[node name="voxel_star" parent="." index="4" unique_id=278654666 instance=ExtResource("4")]
 visible = false
 
-[node name="audio" type="Node" parent="." index="5"]
+[node name="audio" type="Node" parent="." index="5" unique_id=1290055969]
 
-[node name="spawn" type="AudioStreamPlayer" parent="audio" index="0"]
+[node name="spawn" type="AudioStreamPlayer" parent="audio" index="0" unique_id=53653071]
 bus = &"Units"
 
-[node name="move" type="AudioStreamPlayer" parent="audio" index="1"]
+[node name="move" type="AudioStreamPlayer" parent="audio" index="1" unique_id=94820867]
 bus = &"Units"
 
-[node name="attack" type="AudioStreamPlayer" parent="audio" index="2"]
+[node name="attack" type="AudioStreamPlayer" parent="audio" index="2" unique_id=1274490076]
 bus = &"Attack"
 
-[node name="hit" type="AudioStreamPlayer" parent="audio" index="3"]
+[node name="hit" type="AudioStreamPlayer" parent="audio" index="3" unique_id=902290178]
 bus = &"Attack"
 
-[node name="damage" type="AudioStreamPlayer" parent="audio" index="4"]
+[node name="damage" type="AudioStreamPlayer" parent="audio" index="4" unique_id=1486106983]
 bus = &"Damage"
 
-[node name="die" type="AudioStreamPlayer" parent="audio" index="5"]
+[node name="die" type="AudioStreamPlayer" parent="audio" index="5" unique_id=1296193341]
 bus = &"Explosion"
 
-[node name="level_up" type="AudioStreamPlayer" parent="audio" index="6"]
+[node name="level_up" type="AudioStreamPlayer" parent="audio" index="6" unique_id=816695577]
 stream = ExtResource("5")
 bus = &"Units"

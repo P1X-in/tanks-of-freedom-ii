@@ -1,280 +1,308 @@
+class_name AbstractMapTile
 
-var settings
+var settings: GameSettings
 
-const EAST = "e"
-const WEST = "w"
-const NORTH = "n"
-const SOUTH = "s"
+const EAST: String = "e"
+const WEST: String = "w"
+const NORTH: String = "n"
+const SOUTH: String = "s"
 
-var position = Vector2i(0, 0)
+var position: Vector2i = Vector2i(0, 0)
 
-var ground = preload("res://scenes/map/tile_fragment.gd").new()
-var frame = preload("res://scenes/map/tile_fragment.gd").new()
-var decoration = preload("res://scenes/map/tile_fragment.gd").new()
-var terrain = preload("res://scenes/map/tile_fragment.gd").new()
-var building = preload("res://scenes/map/tile_fragment.gd").new()
-var unit = preload("res://scenes/map/tile_fragment.gd").new()
-var damage = preload("res://scenes/map/tile_fragment.gd").new()
+var ground: AbstractMapTileFragment = AbstractMapTileFragment.new()
+var frame: AbstractMapTileFragment = AbstractMapTileFragment.new()
+var decoration: AbstractMapTileFragment = AbstractMapTileFragment.new()
+var terrain: AbstractMapTileFragment = AbstractMapTileFragment.new()
+var building: AbstractMapTileFragment = AbstractMapTileFragment.new()
+var unit: AbstractMapTileFragment = AbstractMapTileFragment.new()
+var damage: AbstractMapTileFragment = AbstractMapTileFragment.new()
 
-var fragments = []
+var fragments: Array[AbstractMapTileFragment] = []
 
-var neighbours = {}
+var neighbours: Dictionary[String, AbstractMapTile] = {}
 
-var is_state_modified = false
+var is_state_modified: bool = false
 
-func _init(x, y):
-	self.position.x = x
-	self.position.y = y
 
-	self.fragments  = [
-		self.ground,
-		self.frame,
-		self.decoration,
-		self.terrain,
-		self.building,
-		self.unit,
-		self.damage,
+func _init(x: int, y: int) -> void:
+	position.x = x
+	position.y = y
+
+	fragments  = [
+		ground,
+		frame,
+		decoration,
+		terrain,
+		building,
+		unit,
+		damage,
 	]
 
-func has_content():
-	for fragment in self.fragments:
+
+func has_content() -> bool:
+	for fragment: AbstractMapTileFragment in fragments:
 		if fragment.is_present():
 			return true
 	return false
 
-func get_dict():
+
+func get_dict() -> Dictionary[String, Dictionary]:
 	return {
-		"ground" : self.ground.get_dict(),
-		"frame" : self.frame.get_dict(),
-		"decoration" : self.decoration.get_dict(),
-		"terrain" : self.terrain.get_dict(),
-		"building" : self.building.get_dict(),
-		"unit" : self.unit.get_dict(),
-		"damage" : self.damage.get_dict(),
+		"ground" : ground.get_dict(),
+		"frame" : frame.get_dict(),
+		"decoration" : decoration.get_dict(),
+		"terrain" : terrain.get_dict(),
+		"building" : building.get_dict(),
+		"unit" : unit.get_dict(),
+		"damage" : damage.get_dict(),
 	}
 
-func wipe():
-	self.unit.clear()
-	self.building.clear()
-	self.terrain.clear()
-	self.decoration.clear()
-	self.frame.clear()
-	self.ground.clear()
-	self.damage.clear()
 
-func is_selectable(side):
-	if self.unit.is_present():
-		return self.unit.tile.side == side
-	elif self.building.is_present():
-		return self.building.tile.side == side
+func wipe() -> void:
+	unit.clear()
+	building.clear()
+	terrain.clear()
+	decoration.clear()
+	frame.clear()
+	ground.clear()
+	damage.clear()
+
+
+func is_selectable(side: String) -> bool:
+	if unit.is_present():
+		return unit.tile.side == side
+	elif building.is_present():
+		return building.tile.side == side
 
 	return false
 
-func add_neighbour(direction, tile):
-	self.neighbours[direction] = tile
 
-func get_neighbour(direction):
-	if self.neighbours.has(direction):
-		return self.neighbours[direction]
+func add_neighbour(direction: String, tile: AbstractMapTile) -> void:
+	neighbours[direction] = tile
+
+
+func get_neighbour(direction: String) -> AbstractMapTile:
+	if neighbours.has(direction):
+		return neighbours[direction]
 
 	return null
 
-func is_neighbour(tile):
-	for direction in self.neighbours.keys():
-		if self.neighbours[direction] == tile:
+
+func is_neighbour(tile: AbstractMapTile) -> bool:
+	for direction: String in neighbours.keys():
+		if neighbours[direction] == tile:
 			return true
 	return false
 
 
-func can_acommodate_unit(moving_unit=null):
-	if not self.ground.is_present():
+func can_acommodate_unit(moving_unit: BaseUnit = null) -> bool:
+	if not ground.is_present():
 		return false
-	if self.ground.tile.unit_can_fly and (moving_unit == null or not moving_unit.can_fly):
+	if ground.tile.unit_can_fly and (moving_unit == null or not moving_unit.can_fly):
 		return false
-	if self.unit.is_present():
+	if unit.is_present():
 		return false
-	if self.building.is_present():
+	if building.is_present():
 		return false
-	if self.terrain.is_present():
-		return self.terrain.tile.unit_can_stand
+	if terrain.is_present():
+		return terrain.tile.unit_can_stand
 
 	return true
 
-func can_pass_through(moving_unit):
-	if not self.ground.is_present():
+
+func can_pass_through(moving_unit: BaseUnit) -> bool:
+	if not ground.is_present():
 		return false
-	if self.ground.tile.unit_can_fly and not moving_unit.can_fly:
+	if ground.tile.unit_can_fly and not moving_unit.can_fly:
 		return false
-	if self.building.is_present() and not moving_unit.can_fly:
+	if building.is_present() and not moving_unit.can_fly:
 		return false
-	if self.has_enemy_unit(moving_unit.side, moving_unit.team):
+	if has_enemy_unit(moving_unit.side, moving_unit.team):
 		return false
-	if self.terrain.is_present() and not moving_unit.can_fly:
-		return self.terrain.tile.unit_can_stand
+	if terrain.is_present() and not moving_unit.can_fly:
+		return terrain.tile.unit_can_stand
 
 	return true
 
-func has_enemy_unit(side, team=null):
-	if self.unit.is_present():
-		if self.unit.tile.side != side:
-			if team != null:
-				return self.unit.tile.team != team
+
+func has_enemy_unit(side: String, team: int = -1) -> bool:
+	if unit.is_present():
+		if unit.tile.side != side:
+			if team != -1:
+				return unit.tile.team != team
 			return true
 	return false
 
-func has_allied_unit(team):
-	if self.unit.is_present():
-		if team != null:
-			return self.unit.tile.team == team
+
+func has_allied_unit(team: int) -> bool:
+	if unit.is_present():
+		if team != 0:
+			return unit.tile.team == team
 	return false
 
-func has_friendly_unit(side):
-	if self.unit.is_present() && self.unit.tile.side == side:
+
+func has_friendly_unit(side: String) -> bool:
+	if unit.is_present() && unit.tile.side == side:
 		return true
 	return false
 
-func has_enemy_building(side, team=null):
-	if self.building.is_present():
-		if self.building.tile.side != side:
-			if team != null:
-				return self.building.tile.team != team
+
+func has_enemy_building(side: String, team: int = 0) -> bool:
+	if building.is_present():
+		if building.tile.side != side:
+			if team != 0:
+				return building.tile.team != team
 			return true
 	return false
 
-func has_allied_building(team):
-	if self.building.is_present():
-		if team != null:
-			return self.building.tile.team == team
+
+func has_allied_building(team: int) -> bool:
+	if building.is_present():
+		if team != 0:
+			return building.tile.team == team
 	return false
 
-func has_friendly_building(side):
-	if self.building.is_present() && self.building.tile.side == side:
+
+func has_friendly_building(side: String) -> bool:
+	if building.is_present() && building.tile.side == side:
 		return true
 	return false
 
-func neighbours_enemy_unit(side, team=null):
-	for direction in self.neighbours.keys():
-		if self.neighbours[direction].has_enemy_unit(side, team):
+
+func neighbours_enemy_unit(side: String, team: int = 0) -> bool:
+	for direction: String in neighbours.keys():
+		if neighbours[direction].has_enemy_unit(side, team):
 			return true
 	return false
 
-func can_attack_neightbour_enemy_unit(attacking_unit):
-	for direction in self.neighbours.keys():
-		if self.neighbours[direction].has_enemy_unit(attacking_unit.side, attacking_unit.team):
-			if attacking_unit.can_attack(self.neighbours[direction].unit.tile):
+
+func can_attack_neightbour_enemy_unit(attacking_unit: BaseUnit) -> bool:
+	for direction: String in neighbours.keys():
+		if neighbours[direction].has_enemy_unit(attacking_unit.side, attacking_unit.team):
+			if attacking_unit.can_attack(neighbours[direction].unit.tile):
 				return true
 	return false
 
-func neighbours_enemy_building(side, team=null):
-	for direction in self.neighbours.keys():
-		if self.neighbours[direction].has_enemy_building(side, team):
+
+func neighbours_enemy_building(side: String, team: int = 0) -> bool:
+	for direction: String in neighbours.keys():
+		if neighbours[direction].has_enemy_building(side, team):
 			return true
 	return false
 
-func get_direction_to_neighbour(tile):
-	for direction in self.neighbours.keys():
-		if self.neighbours[direction] == tile:
-			return direction
-	return null
 
-func can_unit_interact(interacting_unit):
+func get_direction_to_neighbour(tile: AbstractMapTile) -> String:
+	for direction: String in neighbours.keys():
+		if neighbours[direction] == tile:
+			return direction
+	return ""
+
+
+func can_unit_interact(interacting_unit: BaseUnit) -> bool:
 	if not interacting_unit.has_moves():
 		return false
 
-	if self.has_enemy_unit(interacting_unit.side, interacting_unit.team) && interacting_unit.can_attack(self.unit.tile) && interacting_unit.has_attacks():
+	if has_enemy_unit(interacting_unit.side, interacting_unit.team) && interacting_unit.can_attack(unit.tile) && interacting_unit.has_attacks():
 		return true
 
-	if self.has_enemy_building(interacting_unit.side, interacting_unit.team) && interacting_unit.can_capture:
+	if has_enemy_building(interacting_unit.side, interacting_unit.team) && interacting_unit.can_capture:
 		return true
 
 	return false
 
-func has_friendly_hq(side):
-	if self.building.is_present() && self.building.tile.side == side && self.building.tile.template_name in ["modern_hq", "steampunk_hq", "futuristic_hq", "feudal_hq"]:
+
+func has_friendly_hq(side: String) -> bool:
+	if building.is_present() && building.tile.side == side && building.tile.template_name in ["modern_hq", "steampunk_hq", "futuristic_hq", "feudal_hq"]:
 		return true
 	return false
 
-func has_friendly_hero(side):
-	if self.has_friendly_unit(side) && self.unit.tile.unit_class == "hero":
+
+func has_friendly_hero(side: String) -> bool:
+	if has_friendly_unit(side) && unit.tile.unit_class == "hero":
 		return true
 	return false
 
-func is_ground_damage_possible():
-	if not self.ground.is_present():
+
+func is_ground_damage_possible() -> bool:
+	if not ground.is_present():
 		return false
-	if self.unit.is_present():
+	if unit.is_present():
 		return false
-	if self.building.is_present():
+	if building.is_present():
 		return false
-	if self.terrain.is_present():
+	if terrain.is_present():
 		return false
-	if self.damage.is_present():
+	if damage.is_present():
 		return false
 
 	return true
 
-func is_object_damage_possible():
-	return self.terrain.is_present() and self.terrain.tile.is_damageable()
 
-func is_damageable():
-	return self.is_ground_damage_possible() or self.is_object_damage_possible()
+func is_object_damage_possible() -> bool:
+	return terrain.is_present() and terrain.tile.is_damageable()
 
-func apply_invisibility():
-	for fragment in self.fragments:
+
+func is_damageable() -> bool:
+	return is_ground_damage_possible() or is_object_damage_possible()
+
+
+func apply_invisibility() -> void:
+	for fragment: AbstractMapTileFragment in fragments:
 		if fragment.is_present() and fragment.tile.is_invisible:
 			fragment.tile.hide_mesh()
 
 
-func _settings_changed(key, _new_value):
-	var shadows = self.settings.get_option("shadows")
-	var dec_shadows = self.settings.get_option("dec_shadows")
+func _settings_changed(key: String, _new_value: Variant) -> void:
+	var shadows: bool = settings.get_option("shadows")
+	var dec_shadows: bool = settings.get_option("dec_shadows")
 
 	if key == "shadows" or key == "dec_shadows":
 		if shadows:
-			if self.ground.is_present():
-				self.ground.tile.enable_shadow()
+			if ground.is_present():
+				ground.tile.enable_shadow()
 
-			if self.terrain.is_present():
-				self.terrain.tile.enable_shadow()
+			if terrain.is_present():
+				terrain.tile.enable_shadow()
 
-			if self.building.is_present():
-				self.building.tile.enable_shadow()
+			if building.is_present():
+				building.tile.enable_shadow()
 
-			if self.unit.is_present():
-				self.unit.tile.enable_shadow()
+			if unit.is_present():
+				unit.tile.enable_shadow()
 
 			if dec_shadows:
-				if self.frame.is_present():
-					self.frame.tile.enable_shadow()
-				if self.decoration.is_present():
-					self.decoration.tile.enable_shadow()
+				if frame.is_present():
+					frame.tile.enable_shadow()
+				if decoration.is_present():
+					decoration.tile.enable_shadow()
 			else:
-				if self.frame.is_present():
-					_disable_shadow(self.frame.tile, shadows)
-				if self.decoration.is_present():
-					_disable_shadow(self.decoration.tile, shadows)
+				if frame.is_present():
+					_disable_shadow(frame.tile, shadows)
+				if decoration.is_present():
+					_disable_shadow(decoration.tile, shadows)
 		else:
-			if self.ground.is_present():
-				_disable_shadow(self.ground.tile, shadows)
-			if self.frame.is_present():
-				_disable_shadow(self.frame.tile, shadows)
-			if self.decoration.is_present():
-				_disable_shadow(self.decoration.tile, shadows)
-			if self.terrain.is_present():
-				_disable_shadow(self.terrain.tile, shadows)
-			if self.building.is_present():
-				_disable_shadow(self.building.tile, shadows)
-			if self.unit.is_present():
-				_disable_shadow(self.unit.tile, shadows)
+			if ground.is_present():
+				_disable_shadow(ground.tile, shadows)
+			if frame.is_present():
+				_disable_shadow(frame.tile, shadows)
+			if decoration.is_present():
+				_disable_shadow(decoration.tile, shadows)
+			if terrain.is_present():
+				_disable_shadow(terrain.tile, shadows)
+			if building.is_present():
+				_disable_shadow(building.tile, shadows)
+			if unit.is_present():
+				_disable_shadow(unit.tile, shadows)
 	if key == "show_health":
 		if _new_value:
-			if self.unit.is_present():
-				self.unit.tile.show_health()
+			if unit.is_present():
+				unit.tile.show_health()
 		else:
-			if self.unit.is_present():
-				self.unit.tile.hide_health()
+			if unit.is_present():
+				unit.tile.hide_health()
 
-func _disable_shadow(tile, shadow_setting):
+
+func _disable_shadow(tile: GameMapTile, shadow_setting: bool) -> void:
 	if tile.shadow_override and shadow_setting:
 		return
 

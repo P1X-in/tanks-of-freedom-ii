@@ -1,13 +1,13 @@
-[gd_scene load_steps=3 format=3 uid="uid://bno2xoxd2dgr0"]
+[gd_scene format=3 uid="uid://bno2xoxd2dgr0"]
 
 [ext_resource type="PackedScene" uid="uid://ljrlhlvyllyf" path="res://scenes/abilities/hero/active/active.tscn" id="1"]
 [ext_resource type="Script" uid="uid://doqxcxhs7bigh" path="res://scenes/abilities/hero/active/supply.gd" id="2"]
 
-[node name="supply" instance=ExtResource("1")]
+[node name="supply" unique_id=35049323 instance=ExtResource("1")]
 script = ExtResource("2")
-label = "TR_SUPPLY"
-cooldown = 3
-description = "TR_SUPPLY_DESC"
-draw_range = 1
 named_icon = "supply"
 marker_colour = "blue"
+label = "TR_SUPPLY"
+description = "TR_SUPPLY_DESC"
+cooldown = 3
+draw_range = 1

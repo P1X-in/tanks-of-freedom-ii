@@ -1,46 +1,49 @@
 extends BaseTriggerTypeEditor
 
-func fill_trigger_data(new_trigger_name, new_trigger_data):
+func fill_trigger_data(new_trigger_name: String, new_trigger_data: Dictionary[String, Variant]) -> void:
 	super.fill_trigger_data(new_trigger_name, new_trigger_data)
-	
+
 	$"vip/x".set_text("")
 	$"vip/y".set_text("")
-	
-	if self.trigger_data.has("details"):
-		if self.trigger_data["details"].has("vip"):
-			$"vip/x".set_text(str(self.trigger_data["details"]["vip"][0]))
-			$"vip/y".set_text(str(self.trigger_data["details"]["vip"][1]))
 
-func _compile_trigger_data():
-	var x = $"vip/x".get_text()
-	var y = $"vip/y".get_text()
+	if trigger_data.has("details"):
+		if trigger_data["details"].has("vip"):
+			$"vip/x".set_text(str(int(trigger_data["details"]["vip"][0])))
+			$"vip/y".set_text(str(int(trigger_data["details"]["vip"][1])))
 
-	self.trigger_data["details"] = {}
+func _compile_trigger_data() -> Dictionary[String, Variant]:
+	var x: String = $"vip/x".get_text()
+	var y: String = $"vip/y".get_text()
+
+	trigger_data["details"] = {}
 
 	if x != "" and y != "":
-		self.trigger_data["details"]["vip"] = [int(x), int(y)]
+		trigger_data["details"]["vip"] = [int(x), int(y)]
 
-	return self.trigger_data
+	return trigger_data
 
-func _on_text_changed(_new_text):
+
+func _on_text_changed(_new_text: String) -> void:
 	_emit_updated_signal()
 
-func _on_picker_button_pressed():
-	self.audio.play("menu_click")
 
-	var vip_position = null
-	if self.trigger_data["details"].has("vip"):
-		vip_position = self.trigger_data["details"]["vip"]
+func _on_picker_button_pressed() -> void:
+	audio.play("menu_click")
 
-	self.picker_requested.emit({
+	var vip_position: Array[int] = []
+	if trigger_data["details"].has("vip"):
+		vip_position = trigger_data["details"]["vip"]
+
+	picker_requested.emit({
 		"type": "position",
 		"position": vip_position,
-		"trigger_name": self.trigger_name
+		"trigger_name": trigger_name
 	})
 
-func _handle_picker_response(response, context):
+
+func _handle_picker_response(response: Dictionary[String, Variant], context: Dictionary[String, Variant]) -> void:
 	super._handle_picker_response(response, context)
 	if context["type"] == "position":
-		$"vip/x".set_text(str(response.x))
-		$"vip/y".set_text(str(response.y))
+		$"vip/x".set_text(str(int(response.x)))
+		$"vip/y".set_text(str(int(response.y)))
 		_emit_updated_signal()

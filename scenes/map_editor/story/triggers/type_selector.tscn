@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://dq2plr1btsovc"]
+[gd_scene format=3 uid="uid://dq2plr1btsovc"]
 
 [ext_resource type="Script" uid="uid://e0mhkw2irkat" path="res://scenes/map_editor/story/triggers/type_selector.gd" id="1_7vkjo"]
 [ext_resource type="Texture2D" uid="uid://cat1jloyg2wym" path="res://assets/gui/menu/buttons/buttonMed_brown.png" id="2_poq1a"]
@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://dk8ep1qsmga0q" path="res://assets/gui/menu/buttons/buttonMed_brown_hover.png" id="4_kihwp"]
 [ext_resource type="FontFile" uid="uid://btstgc45ggura" path="res://assets/fonts/courier.tres" id="5_dwq5y"]
 
-[node name="TypeSelector" type="Control"]
+[node name="TypeSelector" type="Control" unique_id=1102371215]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -15,20 +15,20 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_7vkjo")
 
-[node name="buttons" type="VFlowContainer" parent="."]
+[node name="buttons" type="VFlowContainer" parent="." unique_id=259903375]
 layout_mode = 0
 offset_left = 180.0
 offset_right = 370.0
 offset_bottom = 500.0
 
-[node name="assassination" type="TextureButton" parent="buttons"]
+[node name="assassination" type="TextureButton" parent="buttons" unique_id=96227174]
 layout_mode = 2
 texture_normal = ExtResource("2_poq1a")
 texture_pressed = ExtResource("3_pgdk5")
 texture_hover = ExtResource("4_kihwp")
 texture_focused = ExtResource("4_kihwp")
 
-[node name="label" type="Label" parent="buttons/assassination"]
+[node name="label" type="Label" parent="buttons/assassination" unique_id=57523622]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -40,14 +40,14 @@ text = "assassination"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="attacked" type="TextureButton" parent="buttons"]
+[node name="attacked" type="TextureButton" parent="buttons" unique_id=249839560]
 layout_mode = 2
 texture_normal = ExtResource("2_poq1a")
 texture_pressed = ExtResource("3_pgdk5")
 texture_hover = ExtResource("4_kihwp")
 texture_focused = ExtResource("4_kihwp")
 
-[node name="label" type="Label" parent="buttons/attacked"]
+[node name="label" type="Label" parent="buttons/attacked" unique_id=881716519]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -59,14 +59,14 @@ text = "attacked"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="claim" type="TextureButton" parent="buttons"]
+[node name="claim" type="TextureButton" parent="buttons" unique_id=1381694271]
 layout_mode = 2
 texture_normal = ExtResource("2_poq1a")
 texture_pressed = ExtResource("3_pgdk5")
 texture_hover = ExtResource("4_kihwp")
 texture_focused = ExtResource("4_kihwp")
 
-[node name="label" type="Label" parent="buttons/claim"]
+[node name="label" type="Label" parent="buttons/claim" unique_id=1511001235]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -78,14 +78,14 @@ text = "claim"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="decimate" type="TextureButton" parent="buttons"]
+[node name="decimate" type="TextureButton" parent="buttons" unique_id=1164781086]
 layout_mode = 2
 texture_normal = ExtResource("2_poq1a")
 texture_pressed = ExtResource("3_pgdk5")
 texture_hover = ExtResource("4_kihwp")
 texture_focused = ExtResource("4_kihwp")
 
-[node name="label" type="Label" parent="buttons/decimate"]
+[node name="label" type="Label" parent="buttons/decimate" unique_id=1609650864]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -97,14 +97,14 @@ text = "decimate"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="deploy" type="TextureButton" parent="buttons"]
+[node name="deploy" type="TextureButton" parent="buttons" unique_id=825361907]
 layout_mode = 2
 texture_normal = ExtResource("2_poq1a")
 texture_pressed = ExtResource("3_pgdk5")
 texture_hover = ExtResource("4_kihwp")
 texture_focused = ExtResource("4_kihwp")
 
-[node name="label" type="Label" parent="buttons/deploy"]
+[node name="label" type="Label" parent="buttons/deploy" unique_id=1688629924]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -116,14 +116,14 @@ text = "deploy"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="move" type="TextureButton" parent="buttons"]
+[node name="move" type="TextureButton" parent="buttons" unique_id=1791881713]
 layout_mode = 2
 texture_normal = ExtResource("2_poq1a")
 texture_pressed = ExtResource("3_pgdk5")
 texture_hover = ExtResource("4_kihwp")
 texture_focused = ExtResource("4_kihwp")
 
-[node name="label" type="Label" parent="buttons/move"]
+[node name="label" type="Label" parent="buttons/move" unique_id=1468973287]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -135,14 +135,14 @@ text = "move"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="resources" type="TextureButton" parent="buttons"]
+[node name="resources" type="TextureButton" parent="buttons" unique_id=1468255043]
 layout_mode = 2
 texture_normal = ExtResource("2_poq1a")
 texture_pressed = ExtResource("3_pgdk5")
 texture_hover = ExtResource("4_kihwp")
 texture_focused = ExtResource("4_kihwp")
 
-[node name="label" type="Label" parent="buttons/resources"]
+[node name="label" type="Label" parent="buttons/resources" unique_id=325606395]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -154,14 +154,14 @@ text = "resources"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="turn" type="TextureButton" parent="buttons"]
+[node name="turn" type="TextureButton" parent="buttons" unique_id=64279418]
 layout_mode = 2
 texture_normal = ExtResource("2_poq1a")
 texture_pressed = ExtResource("3_pgdk5")
 texture_hover = ExtResource("4_kihwp")
 texture_focused = ExtResource("4_kihwp")
 
-[node name="label" type="Label" parent="buttons/turn"]
+[node name="label" type="Label" parent="buttons/turn" unique_id=2120349306]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

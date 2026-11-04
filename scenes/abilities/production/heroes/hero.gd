@@ -1,13 +1,15 @@
-extends "res://scenes/abilities/production/unit.gd"
+class_name HeroProductionAbility
+extends ProductionAbility
 
-func _is_visible(board=null):
-    if self.source == null:
-        return false
 
-    if board == null:
-        return false
+func _is_visible(board: GameBoard = null) -> bool:
+	if source == null:
+		return false
 
-    if board.state.has_side_a_hero(self.source.side):
-        return false
+	if board == null:
+		return false
 
-    return true
+	if board.state.has_side_a_hero(source.side):
+		return false
+
+	return true

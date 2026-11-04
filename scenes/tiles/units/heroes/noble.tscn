@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://b5xe2ttsajnpg"]
+[gd_scene format=3 uid="uid://b5xe2ttsajnpg"]
 
 [ext_resource type="Material" uid="uid://j71bn7wbij01" path="res://assets/materials/arne32_red.tres" id="1"]
 [ext_resource type="PackedScene" uid="uid://pbf2ydgtfdt4" path="res://scenes/tiles/units/heroes/hero.tscn" id="2"]
@@ -6,18 +6,18 @@
 [ext_resource type="PackedScene" uid="uid://chxq1nfcmxmud" path="res://scenes/abilities/hero/passive/efficient.tscn" id="4"]
 [ext_resource type="PackedScene" uid="uid://bt36k5vm6iuqm" path="res://scenes/abilities/hero/active/hardened_armour.tscn" id="5"]
 
-[node name="noble" instance=ExtResource("2")]
+[node name="noble" unique_id=1061852686 instance=ExtResource("2")]
 unit_name = "TR_NOBLE"
 side = "red"
 
-[node name="mesh" parent="mesh_anchor" index="0"]
+[node name="mesh" parent="mesh_anchor" parent_id_path=PackedInt32Array(779917363) index="0" unique_id=871583833]
 mesh = ExtResource("3")
 surface_material_override/0 = ExtResource("1")
 
-[node name="standard" parent="mesh_anchor" index="1"]
+[node name="standard" parent="mesh_anchor" parent_id_path=PackedInt32Array(779917363) index="1" unique_id=1798258337]
 surface_material_override/0 = ExtResource("1")
 
-[node name="efficient" parent="." index="2" instance=ExtResource("4")]
+[node name="efficient" parent="." index="2" unique_id=1853629217 instance=ExtResource("4")]
 
-[node name="hardened_armour" parent="." index="3" instance=ExtResource("5")]
+[node name="hardened_armour" parent="." index="3" unique_id=311917757 instance=ExtResource("5")]
 index = 2

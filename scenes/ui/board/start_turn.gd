@@ -1,36 +1,40 @@
+class_name StartTurnView
 extends Node2D
 
-@onready var animations = $"animations"
 
-@onready var blue_player = $"background/blue_player"
-@onready var red_player = $"background/red_player"
-@onready var yellow_player = $"background/yellow_player"
-@onready var green_player = $"background/green_player"
-@onready var black_player = $"background/black_player"
+@onready var animations: AnimationPlayer = $"animations"
 
-@onready var turn_label = $"background/turn"
+@onready var blue_player: Label = $"background/blue_player"
+@onready var red_player: Label = $"background/red_player"
+@onready var yellow_player: Label = $"background/yellow_player"
+@onready var green_player: Label = $"background/green_player"
+@onready var black_player: Label = $"background/black_player"
 
-func flash(player, turn):
-	self._reset_labels()
-	self.turn_label.set_text(tr("TR_TURN") + " " + str(turn))
+@onready var turn_label: Label = $"background/turn"
+
+
+func flash(player: String, turn: int) -> void:
+	_reset_labels()
+	turn_label.set_text(tr("TR_TURN") + " " + str(turn))
 
 	match player:
 		"blue":
-			self.blue_player.show()
+			blue_player.show()
 		"red":
-			self.red_player.show()
+			red_player.show()
 		"yellow":
-			self.yellow_player.show()
+			yellow_player.show()
 		"green":
-			self.green_player.show()
+			green_player.show()
 		"black":
-			self.black_player.show()
+			black_player.show()
 
-	self.animations.play("show")
+	animations.play("show")
 
-func _reset_labels():
-	self.blue_player.hide()
-	self.red_player.hide()
-	self.yellow_player.hide()
-	self.green_player.hide()
-	self.black_player.hide()
+
+func _reset_labels() -> void:
+	blue_player.hide()
+	red_player.hide()
+	yellow_player.hide()
+	green_player.hide()
+	black_player.hide()

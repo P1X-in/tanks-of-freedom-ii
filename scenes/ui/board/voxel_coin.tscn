@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://cx4np0wc87mdy"]
+[gd_scene format=3 uid="uid://cx4np0wc87mdy"]
 
 [ext_resource type="ArrayMesh" uid="uid://3k7hmvg102xa" path="res://assets/gui/board/coin.obj" id="1"]
 [ext_resource type="Material" uid="uid://dsu36bregabs6" path="res://assets/materials/arne32.tres" id="2_q4wl7"]
@@ -25,15 +25,13 @@ _data = {
 &"rotate": SubResource("1")
 }
 
-[node name="voxel_coin" type="Node3D"]
+[node name="voxel_coin" type="Node3D" unique_id=811664506]
 
-[node name="coin" type="MeshInstance3D" parent="."]
+[node name="coin" type="MeshInstance3D" parent="." unique_id=1009954745]
 cast_shadow = 0
 mesh = ExtResource("1")
 surface_material_override/0 = ExtResource("2_q4wl7")
 
-[node name="animations" type="AnimationPlayer" parent="."]
-autoplay = "rotate"
-libraries = {
-"": SubResource("AnimationLibrary_hhiam")
-}
+[node name="animations" type="AnimationPlayer" parent="." unique_id=950576929]
+libraries/ = SubResource("AnimationLibrary_hhiam")
+autoplay = &"rotate"

@@ -1,10 +1,10 @@
-extends "res://scenes/board/logic/events/base_event.gd"
+class_name BuildingCapturedAILogicEvent
+extends BaseAILogicEvent
 
-func _init(new_type):
+func _init(new_type: String) -> void:
 	super(new_type)
-	pass
 
-var building
-var old_side
-var new_side
 
+var building: BaseBuilding
+var old_side: String
+var new_side: String

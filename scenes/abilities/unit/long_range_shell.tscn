@@ -1,16 +1,16 @@
-[gd_scene load_steps=3 format=3 uid="uid://c24uuhjj3adr4"]
+[gd_scene format=3 uid="uid://c24uuhjj3adr4"]
 
 [ext_resource type="PackedScene" uid="uid://dqv4mqct0nssu" path="res://scenes/abilities/unit/active.tscn" id="1"]
 [ext_resource type="Script" uid="uid://chp28re35xkny" path="res://scenes/abilities/unit/long_range_shell.gd" id="2"]
 
-[node name="long_range_shell" instance=ExtResource("1")]
+[node name="long_range_shell" unique_id=2042270993 instance=ExtResource("1")]
 script = ExtResource("2")
+damage = 10
+named_icon = "long_range_shell"
+marker_colour = "red"
 label = "TR_LR_SHELL"
 description = "TR_LR_SHELL_DESC"
 cooldown = 3
 ability_range = 2
 draw_range = 2
 in_line = true
-named_icon = "long_range_shell"
-marker_colour = "red"
-damage = 10

@@ -9,7 +9,7 @@ signal kick_requested(peer_id: int)
 var player_peer_id: int = 0
 
 
-func bind_player(peer_id: int, player_info: Dictionary) -> void:
+func bind_player(peer_id: int, player_info: Dictionary[String, Variant]) -> void:
 	player_peer_id = peer_id
 	set_player_name(player_info["name"])
 	if ((not is_online_relay and Multiplayer.is_server()) or (is_online_relay and Relay.is_server())) and player_peer_id > 1:
@@ -30,5 +30,5 @@ func hide_kick_button() -> void:
 	$kick_button.hide()
 
 
-func _on_kick_button_pressed():
+func _on_kick_button_pressed() -> void:
 	kick_requested.emit(player_peer_id)

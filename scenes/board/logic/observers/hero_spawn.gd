@@ -1,11 +1,14 @@
-extends "res://scenes/board/logic/observers/observer.gd"
+class_name HeroSpawnAILogicEventObserver
+extends BaseAILogicEventObserver
 
-func _init(_board):
+
+func _init(_board: GameBoard) -> void:
 	super(_board)
-	self.observed_event_type = ['unit_spawned']
+	observed_event_type = ['unit_spawned']
 
-func _observe(event):
+
+func _observe(event: BaseAILogicEvent) -> void:
 	if event.unit.unit_class != "hero":
 		return
 
-	self.board.state.auto_set_hero(event.unit)
+	board.state.auto_set_hero(event.unit)

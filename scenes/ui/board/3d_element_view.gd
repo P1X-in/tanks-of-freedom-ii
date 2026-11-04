@@ -1,42 +1,50 @@
+class_name Element3DView
 extends Node2D
 
-@onready var animations = $"animations"
+
+@onready var animations: AnimationPlayer = $"animations"
 
 @export var zoom_value: float = 10
 
-var model = null
+var model: GameMapTile = null
 
-func _ready():
-	var lens_distance = Vector3(0, 0, self.zoom_value)
+
+func _ready() -> void:
+	var lens_distance: Vector3 = Vector3(0, 0, zoom_value)
 	$"SubViewport/tile_cam/pivot/arm/lens".set_position(lens_distance)
-	self.refresh()
+	refresh()
 
-func refresh():
-	
-	var texture = $"SubViewport".get_texture()
+
+func refresh() -> void:
+	var texture: ViewportTexture = $"SubViewport".get_texture()
 	$"screen".texture = texture
 
-func set_model(new_model):
-	if self.model != null:
-		self.clear()
 
-	self.model = new_model
+func set_model(new_model: GameMapTile) -> void:
+	if model != null:
+		clear()
+
+	model = new_model
 	$"SubViewport/tile_cam".add_child(new_model)
 
-	self.refresh()
+	refresh()
 
-func clear():
-	if self.model == null:
+
+func clear() -> void:
+	if model == null:
 		return
 
-	self.model.queue_free()
-	self.model = null
+	model.queue_free()
+	model = null
 
-func hide_background():
+
+func hide_background() -> void:
 	$"background".hide()
 
-func flash():
-	self.animations.play("flash")
 
-func stop_flash():
-	self.animations.play("RESET")
+func flash() -> void:
+	animations.play("flash")
+
+
+func stop_flash() -> void:
+	animations.play("RESET")

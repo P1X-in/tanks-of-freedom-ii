@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://pwpr1qj108ke"]
+[gd_scene format=3 uid="uid://pwpr1qj108ke"]
 
 [ext_resource type="Script" uid="uid://c7d1aoj8ac682" path="res://scenes/ui/board/cinematic_bars.gd" id="1"]
 
@@ -62,20 +62,22 @@ _data = {
 &"show": SubResource("2")
 }
 
-[node name="cinematic_bars" type="Control"]
+[node name="cinematic_bars" type="Control" unique_id=1652548719]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1")
 
-[node name="top_bar" type="ColorRect" parent="."]
+[node name="top_bar" type="ColorRect" parent="." unique_id=429653772]
 layout_mode = 0
 anchor_right = 1.0
 offset_right = 20.0
 color = Color(0, 0, 0, 1)
 
-[node name="bottom_bar" type="ColorRect" parent="."]
+[node name="bottom_bar" type="ColorRect" parent="." unique_id=2074491942]
 layout_mode = 0
 anchor_top = 1.0
 anchor_right = 1.0
@@ -83,8 +85,6 @@ anchor_bottom = 1.0
 offset_right = 20.0
 color = Color(0, 0, 0, 1)
 
-[node name="animations" type="AnimationPlayer" parent="."]
+[node name="animations" type="AnimationPlayer" parent="." unique_id=1125855918]
+libraries/ = SubResource("AnimationLibrary_mwiwp")
 speed_scale = 4.0
-libraries = {
-"": SubResource("AnimationLibrary_mwiwp")
-}

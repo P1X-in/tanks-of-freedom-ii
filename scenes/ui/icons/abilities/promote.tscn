@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3 uid="uid://hpl437q1mbwd"]
+[gd_scene format=3 uid="uid://hpl437q1mbwd"]
 
 [ext_resource type="Texture2D" uid="uid://bkq0q0334f6sx" path="res://assets/gui/icons/abilities/promote.png" id="1"]
 
-[node name="promote" type="Sprite2D"]
+[node name="promote" type="Sprite2D" unique_id=363995951]
 texture = ExtResource("1")

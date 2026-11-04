@@ -1,11 +1,11 @@
-extends "res://scenes/board/logic/events/base_event.gd"
+class_name UnitDestroyedAILogicEvent
+extends BaseAILogicEvent
 
-func _init(new_type):
+func _init(new_type: String) -> void:
 	super(new_type)
-	pass
 
-var unit_id
-var unit_type
-var unit_side
-var attacker
 
+var unit_id: int
+var unit_type: String
+var unit_side: String
+var attacker: BaseUnit

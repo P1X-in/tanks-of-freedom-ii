@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://ejd2ser0yy34"]
+[gd_scene format=3 uid="uid://ejd2ser0yy34"]
 
 [ext_resource type="PackedScene" uid="uid://dgbijxxe8g7qv" path="res://scenes/ui/menu/logo.tscn" id="1"]
 [ext_resource type="PackedScene" uid="uid://bbk8kcsm0f45h" path="res://scenes/ui/board/3d_element_view.tscn" id="2"]
@@ -64,16 +64,14 @@ _data = {
 &"flash": SubResource("2")
 }
 
-[node name="logo_view" instance=ExtResource("2")]
+[node name="logo_view" unique_id=2039290400 instance=ExtResource("2")]
 
-[node name="SubViewport" parent="." index="2"]
+[node name="SubViewport" parent="." index="2" unique_id=2143322130]
 size = Vector2i(600, 600)
 
-[node name="logo" parent="SubViewport" index="1" instance=ExtResource("1")]
+[node name="logo" parent="SubViewport" index="1" unique_id=1028610388 instance=ExtResource("1")]
 
-[node name="animations" parent="." index="3"]
-libraries = {
-"": SubResource("AnimationLibrary_eelbs")
-}
+[node name="animations" parent="." index="3" unique_id=2032485959]
+libraries/ = SubResource("AnimationLibrary_eelbs")
 
 [editable path="SubViewport/tile_cam"]

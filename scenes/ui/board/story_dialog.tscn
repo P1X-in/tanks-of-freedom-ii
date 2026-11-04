@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://dd78km24j4hpk"]
+[gd_scene format=3 uid="uid://dd78km24j4hpk"]
 
 [ext_resource type="Script" uid="uid://dfcx61utlwatd" path="res://scenes/ui/board/story_dialog.gd" id="1"]
 [ext_resource type="PackedScene" uid="uid://cdr6c4oy51qxv" path="res://scenes/ui/board/actor_view.tscn" id="2"]
@@ -13,10 +13,10 @@
 [sub_resource type="LabelSettings" id="LabelSettings_5aeok"]
 font = ExtResource("3_hrwt2")
 
-[node name="story_dialog" type="Node2D"]
+[node name="story_dialog" type="Node2D" unique_id=1101644873]
 script = ExtResource("1")
 
-[node name="background" type="NinePatchRect" parent="."]
+[node name="background" type="NinePatchRect" parent="." unique_id=1529778760]
 offset_left = -400.0
 offset_top = -100.0
 offset_right = 400.0
@@ -29,7 +29,8 @@ patch_margin_bottom = 8
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 
-[node name="text" type="Label" parent="background"]
+[node name="text" type="Label" parent="background" unique_id=1004139592]
+custom_minimum_size = Vector2(750, 200)
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -42,7 +43,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 
-[node name="continue" type="TextureButton" parent="background"]
+[node name="continue" type="TextureButton" parent="background" unique_id=357322333]
 layout_mode = 0
 offset_left = 610.0
 offset_top = 205.0
@@ -53,7 +54,7 @@ texture_pressed = ExtResource("6_gq4yq")
 texture_hover = ExtResource("7_q50lx")
 texture_focused = ExtResource("7_q50lx")
 
-[node name="label" type="Label" parent="background/continue"]
+[node name="label" type="Label" parent="background/continue" unique_id=1712588619]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -65,9 +66,9 @@ text = "TR_CONTINUE"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="actor_left" type="Node2D" parent="background"]
+[node name="actor_left" type="Node2D" parent="background" unique_id=1164458049]
 
-[node name="background" type="NinePatchRect" parent="background/actor_left"]
+[node name="background" type="NinePatchRect" parent="background/actor_left" unique_id=1495027141]
 offset_top = -50.0
 offset_right = 400.0
 texture = ExtResource("5_q60ry")
@@ -78,7 +79,7 @@ patch_margin_bottom = 8
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 
-[node name="name" type="Label" parent="background/actor_left"]
+[node name="name" type="Label" parent="background/actor_left" unique_id=1449958373]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -89,13 +90,13 @@ text = "Actor Name"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="actor_view" parent="background/actor_left" instance=ExtResource("2")]
+[node name="actor_view" parent="background/actor_left" unique_id=950139535 instance=ExtResource("2")]
 position = Vector2(-100, 50)
 
-[node name="actor_right" type="Node2D" parent="background"]
+[node name="actor_right" type="Node2D" parent="background" unique_id=336999020]
 position = Vector2(800, 0)
 
-[node name="background" type="NinePatchRect" parent="background/actor_right"]
+[node name="background" type="NinePatchRect" parent="background/actor_right" unique_id=994344477]
 offset_left = -400.0
 offset_top = -50.0
 texture = ExtResource("5_q60ry")
@@ -106,7 +107,7 @@ patch_margin_bottom = 8
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 
-[node name="name" type="Label" parent="background/actor_right"]
+[node name="name" type="Label" parent="background/actor_right" unique_id=1738216779]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -117,7 +118,7 @@ text = "Actor Name"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="actor_view" parent="background/actor_right" instance=ExtResource("2")]
+[node name="actor_view" parent="background/actor_right" unique_id=440388921 instance=ExtResource("2")]
 position = Vector2(100, 50)
 
 [connection signal="pressed" from="background/continue" to="." method="_on_continue_pressed"]

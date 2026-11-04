@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3 uid="uid://wtym5yng5bf5"]
+[gd_scene format=3 uid="uid://wtym5yng5bf5"]
 
 [ext_resource type="Texture2D" uid="uid://cfjlkyx4n8d7c" path="res://assets/gui/icons/abilities/repair_kit.png" id="1"]
 
-[node name="repair_kit" type="Sprite2D"]
+[node name="repair_kit" type="Sprite2D" unique_id=2128742951]
 texture = ExtResource("1")

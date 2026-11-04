@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://coa5nxrvvqpui"]
+[gd_scene format=3 uid="uid://coa5nxrvvqpui"]
 
 [ext_resource type="PackedScene" uid="uid://kxsoppflnua2" path="res://scenes/map/map.tscn" id="1"]
 [ext_resource type="Script" uid="uid://cltv1fghhtr3c" path="res://scenes/main_menu/main_menu.gd" id="2"]
@@ -188,20 +188,18 @@ _data = {
 &"path": SubResource("3")
 }
 
-[node name="main_menu" type="Node3D"]
+[node name="main_menu" type="Node3D" unique_id=543681401]
 script = ExtResource("2")
 
-[node name="map" parent="." instance=ExtResource("1")]
+[node name="map" parent="." unique_id=2048825114 instance=ExtResource("1")]
 
-[node name="path" type="Path3D" parent="map"]
+[node name="path" type="Path3D" parent="map" unique_id=1422004020]
 curve = SubResource("1")
 
-[node name="cart" type="PathFollow3D" parent="map/path"]
+[node name="cart" type="PathFollow3D" parent="map/path" unique_id=1904163884]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 220, 4.05, 300)
 
-[node name="ui" parent="." instance=ExtResource("3")]
+[node name="ui" parent="." unique_id=616634780 instance=ExtResource("3")]
 
-[node name="animations" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_nkb72")
-}
+[node name="animations" type="AnimationPlayer" parent="." unique_id=2087047610]
+libraries/ = SubResource("AnimationLibrary_nkb72")

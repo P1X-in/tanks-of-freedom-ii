@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3 uid="uid://cikcx3j0iwb5p"]
+[gd_scene format=3 uid="uid://cikcx3j0iwb5p"]
 
 [ext_resource type="Texture2D" uid="uid://d063ag663xkqi" path="res://assets/gui/icons/book.png" id="1"]
 
-[node name="book" type="Sprite2D"]
+[node name="book" type="Sprite2D" unique_id=1557199157]
 texture = ExtResource("1")

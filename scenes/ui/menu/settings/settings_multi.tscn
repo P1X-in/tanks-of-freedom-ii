@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://o1l3w0lursuf"]
+[gd_scene format=3 uid="uid://o1l3w0lursuf"]
 
 [ext_resource type="PackedScene" uid="uid://ofwuqskwc7ah" path="res://scenes/ui/menu/settings/setting_text.tscn" id="1_0q3q6"]
 [ext_resource type="Script" uid="uid://bckfqdhmrypa4" path="res://scenes/ui/menu/settings/settings_multi.gd" id="1_a70xb"]
@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://dk8ep1qsmga0q" path="res://assets/gui/menu/buttons/buttonMed_brown_hover.png" id="5_pmbd7"]
 [ext_resource type="FontFile" uid="uid://btstgc45ggura" path="res://assets/fonts/courier.tres" id="6_ilprp"]
 
-[node name="settings_multi" type="Control"]
+[node name="settings_multi" type="Control" unique_id=43260309]
 custom_minimum_size = Vector2(600, 700)
 layout_mode = 3
 anchors_preset = 0
@@ -15,7 +15,7 @@ offset_right = 600.0
 offset_bottom = 700.0
 script = ExtResource("1_a70xb")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=668015733]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -25,19 +25,19 @@ offset_top = 20.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="game_port" parent="VBoxContainer" instance=ExtResource("1_0q3q6")]
+[node name="game_port" parent="VBoxContainer" unique_id=142543315 instance=ExtResource("1_0q3q6")]
 layout_mode = 2
 option_name = "TR_GAME_PORT"
 option_key = "game_port"
 help_tip = "TR_GAME_PORT_DESC"
 
-[node name="discovery_port" parent="VBoxContainer" instance=ExtResource("1_0q3q6")]
+[node name="discovery_port" parent="VBoxContainer" unique_id=1548603903 instance=ExtResource("1_0q3q6")]
 layout_mode = 2
 option_name = "TR_DISCOVERY_PORT"
 option_key = "discovery_port"
 help_tip = "TR_DISCOVERY_PORT_DESC"
 
-[node name="online_domain" parent="VBoxContainer" instance=ExtResource("1_0q3q6")]
+[node name="online_domain" parent="VBoxContainer" unique_id=1688652411 instance=ExtResource("1_0q3q6")]
 layout_mode = 2
 option_name = "TR_ONLINE_DOMAIN"
 option_key = "online_domain"
@@ -45,14 +45,14 @@ help_tip = "TR_ONLINE_DOMAIN_DESC"
 placeholder = "api.tof.p1x.in"
 is_int = false
 
-[node name="online_port" parent="VBoxContainer" instance=ExtResource("1_0q3q6")]
+[node name="online_port" parent="VBoxContainer" unique_id=1508570710 instance=ExtResource("1_0q3q6")]
 layout_mode = 2
 option_name = "TR_ONLINE_PORT"
 option_key = "online_port"
 help_tip = "TR_ONLINE_PORT_DESC"
 placeholder = "443"
 
-[node name="relay_domain" parent="VBoxContainer" instance=ExtResource("1_0q3q6")]
+[node name="relay_domain" parent="VBoxContainer" unique_id=1437949692 instance=ExtResource("1_0q3q6")]
 layout_mode = 2
 option_name = "TR_RELAY_DOMAIN"
 option_key = "relay_domain"
@@ -60,14 +60,14 @@ help_tip = "TR_RELAY_DOMAIN_DESC"
 placeholder = "api.tof.p1x.in"
 is_int = false
 
-[node name="relay_port" parent="VBoxContainer" instance=ExtResource("1_0q3q6")]
+[node name="relay_port" parent="VBoxContainer" unique_id=757891729 instance=ExtResource("1_0q3q6")]
 layout_mode = 2
 option_name = "TR_RELAY_PORT"
 option_key = "relay_port"
 help_tip = "TR_RELAY_PORT_DESC"
 placeholder = "9939"
 
-[node name="reset_button" type="TextureButton" parent="."]
+[node name="reset_button" type="TextureButton" parent="." unique_id=2089512541]
 layout_mode = 0
 offset_left = 380.0
 offset_top = 350.0
@@ -78,7 +78,7 @@ texture_pressed = ExtResource("4_hvdpw")
 texture_hover = ExtResource("5_pmbd7")
 texture_focused = ExtResource("5_pmbd7")
 
-[node name="label" type="Label" parent="reset_button"]
+[node name="label" type="Label" parent="reset_button" unique_id=471491655]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

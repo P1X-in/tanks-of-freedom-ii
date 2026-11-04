@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://cqcktcidclmag"]
+[gd_scene format=3 uid="uid://cqcktcidclmag"]
 
 [ext_resource type="PackedScene" uid="uid://8yggmgoy552i" path="res://scenes/abilities/unit/repair_kit.tscn" id="1"]
 [ext_resource type="PackedScene" uid="uid://du53ax6xw71ai" path="res://scenes/tiles/units/unit.tscn" id="2"]
@@ -10,7 +10,7 @@
 [ext_resource type="AudioStream" uid="uid://dlj62w0jmeuy7" path="res://assets/units/audio/soldier_hit.wav" id="8_hcx7q"]
 [ext_resource type="Script" uid="uid://dxw8gdkjeuxho" path="res://scenes/tiles/units/templates/mobile_infantry.gd" id="9"]
 
-[node name="mobile_infantry" instance=ExtResource("2")]
+[node name="mobile_infantry" unique_id=1622212943 instance=ExtResource("2")]
 script = ExtResource("9")
 unit_name = "TR_M_INF"
 max_move = 6
@@ -22,32 +22,32 @@ unit_class = "mobile_infantry"
 main_tile_view_cam_modifier = -10
 side_tile_view_cam_modifier = -25
 
-[node name="mesh" parent="mesh_anchor" index="0"]
+[node name="mesh" parent="mesh_anchor" parent_id_path=PackedInt32Array(779917363) index="0" unique_id=871583833]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1)
 
-[node name="mesh2" type="MeshInstance3D" parent="mesh_anchor" index="1"]
+[node name="mesh2" type="MeshInstance3D" parent="mesh_anchor" parent_id_path=PackedInt32Array(779917363) index="1" unique_id=827056337]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -1)
 
-[node name="medkit" parent="." index="4" instance=ExtResource("8")]
+[node name="medkit" parent="." index="4" unique_id=573351710 instance=ExtResource("8")]
 index = 1
 
-[node name="repair_kit" parent="." index="5" instance=ExtResource("1")]
+[node name="repair_kit" parent="." index="5" unique_id=1286239648 instance=ExtResource("1")]
 index = 3
 
-[node name="spawn" parent="audio" index="0"]
+[node name="spawn" parent="audio" parent_id_path=PackedInt32Array(1290055969) index="0" unique_id=53653071]
 stream = ExtResource("4")
 
-[node name="move" parent="audio" index="1"]
+[node name="move" parent="audio" parent_id_path=PackedInt32Array(1290055969) index="1" unique_id=94820867]
 stream = ExtResource("4")
 
-[node name="attack" parent="audio" index="2"]
+[node name="attack" parent="audio" parent_id_path=PackedInt32Array(1290055969) index="2" unique_id=1274490076]
 stream = ExtResource("7")
 
-[node name="hit" parent="audio" index="3"]
+[node name="hit" parent="audio" parent_id_path=PackedInt32Array(1290055969) index="3" unique_id=902290178]
 stream = ExtResource("8_hcx7q")
 
-[node name="damage" parent="audio" index="4"]
+[node name="damage" parent="audio" parent_id_path=PackedInt32Array(1290055969) index="4" unique_id=1486106983]
 stream = ExtResource("5")
 
-[node name="die" parent="audio" index="5"]
+[node name="die" parent="audio" parent_id_path=PackedInt32Array(1290055969) index="5" unique_id=1296193341]
 stream = ExtResource("6")

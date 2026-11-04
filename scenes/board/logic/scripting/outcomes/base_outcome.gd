@@ -1,15 +1,21 @@
+class_name BaseStoryOutcome
 
-var board
-var delay = 0
 
-func execute(metadata={}):
-	self._execute(metadata)
+var board: GameBoard
+var delay: float = 0
 
-func _execute(_metadata):
+
+func execute(metadata: Dictionary[String, Variant] = {}) -> void:
+	_execute(metadata)
+
+
+func _execute(_metadata: Dictionary[String, Variant]) -> void:
 	return
 
-func ingest_details(details={}):
-	self._ingest_details(details)
 
-func _ingest_details(_details):
+func ingest_details(details: Dictionary[String, Variant] = {}) -> void:
+	_ingest_details(details)
+
+
+func _ingest_details(_details: Dictionary[String, Variant]) -> void:
 	return

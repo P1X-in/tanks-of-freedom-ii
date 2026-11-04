@@ -1,22 +1,25 @@
+class_name MultiplayerServer
 extends Control
 
-signal server_selected(address, port)
 
-@onready var join_button = $"join"
-@onready var name_label = $"name"
-@onready var capacity_label = $"capacity"
-
-@onready var audio = $"/root/SimpleAudioLibrary"
-
-var address = ""
-var port = 0
+signal server_selected(address: String, port: int)
 
 
-func set_labels(server_name, capacity):
-	self.name_label.set_text(server_name)
-	self.capacity_label.set_text(capacity)
+@onready var join_button: TextureButton = $"join"
+@onready var name_label: Label = $"name"
+@onready var capacity_label: Label = $"capacity"
+
+@onready var audio: AudioManager = $"/root/SimpleAudioLibrary"
+
+var address: String = ""
+var port: int = 0
 
 
-func _on_join_pressed():
-	self.audio.play("menu_click")
-	self.server_selected.emit(self.address, self.port)
+func set_labels(server_name: String, capacity: String) -> void:
+	name_label.set_text(server_name)
+	capacity_label.set_text(capacity)
+
+
+func _on_join_pressed() -> void:
+	audio.play("menu_click")
+	server_selected.emit(address, port)

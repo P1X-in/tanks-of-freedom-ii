@@ -1,10 +1,14 @@
-extends "res://scenes/board/logic/scripting/outcomes/base_outcome.gd"
+class_name DieOutcome
+extends BaseStoryOutcome
 
-var who
 
-func _execute(_metadata):
-    var tile = self.board.map.model.get_tile(self.who)
-    self.board.destroy_unit_on_tile(tile)
+var who: Vector2i
 
-func _ingest_details(details):
-    self.who = Vector2(details['who'][0], details['who'][1])
+
+func _execute(_metadata: Dictionary[String, Variant]) -> void:
+	var tile: AbstractMapTile = board.map.model.get_tile(who)
+	board.destroy_unit_on_tile(tile)
+
+
+func _ingest_details(details: Dictionary[String, Variant]) -> void:
+	who = Vector2i(details['who'][0], details['who'][1])

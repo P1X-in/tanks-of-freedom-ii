@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://cw3kutei45xkc"]
+[gd_scene format=3 uid="uid://cw3kutei45xkc"]
 
 [ext_resource type="Texture2D" uid="uid://bid1yvphxej3v" path="res://assets/gui/picker/minimap_tile_building.png" id="1"]
 [ext_resource type="Texture2D" uid="uid://djuxlio7jsu2d" path="res://assets/gui/picker/minimap_tile_city.png" id="2"]
@@ -16,64 +16,64 @@
 [ext_resource type="Texture2D" uid="uid://c1u0m13a3abev" path="res://assets/gui/picker/minimap_tile_dunes.png" id="14"]
 [ext_resource type="Texture2D" uid="uid://j1v31y1n2jqn" path="res://assets/gui/picker/minimap_tile_cacti.png" id="15"]
 
-[node name="minimap_tiles" type="Node2D"]
+[node name="minimap_tiles" type="Node2D" unique_id=372930068]
 
-[node name="building" type="Sprite2D" parent="."]
+[node name="building" type="Sprite2D" parent="." unique_id=100931655]
 position = Vector2(-506, -33)
 texture = ExtResource("1")
 
-[node name="city" type="Sprite2D" parent="."]
+[node name="city" type="Sprite2D" parent="." unique_id=410324384]
 position = Vector2(-506, -33)
 texture = ExtResource("2")
 
-[node name="concrete" type="Sprite2D" parent="."]
+[node name="concrete" type="Sprite2D" parent="." unique_id=2066342112]
 position = Vector2(-506, -33)
 texture = ExtResource("9")
 
-[node name="dirt_road" type="Sprite2D" parent="."]
+[node name="dirt_road" type="Sprite2D" parent="." unique_id=2006160798]
 position = Vector2(-506, -33)
 texture = ExtResource("3")
 
-[node name="forest" type="Sprite2D" parent="."]
+[node name="forest" type="Sprite2D" parent="." unique_id=2101345935]
 position = Vector2(-506, -33)
 texture = ExtResource("4")
 
-[node name="grass" type="Sprite2D" parent="."]
+[node name="grass" type="Sprite2D" parent="." unique_id=210052324]
 position = Vector2(-506, -33)
 texture = ExtResource("5")
 
-[node name="mountain" type="Sprite2D" parent="."]
+[node name="mountain" type="Sprite2D" parent="." unique_id=447371804]
 position = Vector2(-506, -33)
 texture = ExtResource("6")
 
-[node name="river" type="Sprite2D" parent="."]
+[node name="river" type="Sprite2D" parent="." unique_id=261540355]
 position = Vector2(-506, -33)
 texture = ExtResource("7")
 
-[node name="road" type="Sprite2D" parent="."]
+[node name="road" type="Sprite2D" parent="." unique_id=2126723255]
 position = Vector2(-506, -33)
 texture = ExtResource("8")
 
-[node name="water" type="Sprite2D" parent="."]
+[node name="water" type="Sprite2D" parent="." unique_id=2035550627]
 position = Vector2(-506, -33)
 texture = ExtResource("10")
 
-[node name="snow" type="Sprite2D" parent="."]
+[node name="snow" type="Sprite2D" parent="." unique_id=1677189117]
 position = Vector2(-506, -33)
 texture = ExtResource("11")
 
-[node name="sand" type="Sprite2D" parent="."]
+[node name="sand" type="Sprite2D" parent="." unique_id=1646891532]
 position = Vector2(-506, -33)
 texture = ExtResource("12")
 
-[node name="autumn" type="Sprite2D" parent="."]
+[node name="autumn" type="Sprite2D" parent="." unique_id=38150034]
 position = Vector2(-506, -33)
 texture = ExtResource("13")
 
-[node name="dunes" type="Sprite2D" parent="."]
+[node name="dunes" type="Sprite2D" parent="." unique_id=1317404892]
 position = Vector2(-506, -33)
 texture = ExtResource("14")
 
-[node name="cacti" type="Sprite2D" parent="."]
+[node name="cacti" type="Sprite2D" parent="." unique_id=95543980]
 position = Vector2(-506, -33)
 texture = ExtResource("15")

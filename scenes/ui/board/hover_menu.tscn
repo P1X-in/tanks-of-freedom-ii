@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://ce08h2jnhhsh4"]
+[gd_scene format=3 uid="uid://ce08h2jnhhsh4"]
 
 [ext_resource type="Script" uid="uid://6df8duqii4kn" path="res://scenes/ui/board/hover_menu.gd" id="1_j6ss3"]
 [ext_resource type="Texture2D" uid="uid://b5k32hj4wy5tb" path="res://assets/gui/editor/circle_white.png" id="2_0uiag"]
@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://npd40qtkohuq" path="res://scenes/ui/icons/coin.tscn" id="4_5ny1k"]
 [ext_resource type="PackedScene" uid="uid://brl2hwxvkhpsm" path="res://scenes/ui/icons/hourglass.tscn" id="4_d3xti"]
 [ext_resource type="PackedScene" uid="uid://cpeera0162bio" path="res://scenes/ui/icons/star2.tscn" id="5_m6cda"]
-[ext_resource type="PackedScene" path="res://scenes/ui/icons/info.tscn" id="5_ocuec"]
+[ext_resource type="PackedScene" uid="uid://sm08pahx3wcw" path="res://scenes/ui/icons/info.tscn" id="5_ocuec"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_t03pp"]
 radius = 50.0
@@ -101,7 +101,7 @@ _data = {
 &"show": SubResource("Animation_xciiy")
 }
 
-[node name="hover_menu" type="Control"]
+[node name="hover_menu" type="Control" unique_id=1161583896]
 visible = false
 modulate = Color(1, 1, 1, 0)
 layout_mode = 3
@@ -113,115 +113,110 @@ offset_bottom = 60.0
 mouse_filter = 1
 script = ExtResource("1_j6ss3")
 
-[node name="turn_button" type="Node2D" parent="."]
+[node name="turn_button" type="Node2D" parent="." unique_id=495472583]
 position = Vector2(60, 60)
 
-[node name="white" type="Sprite2D" parent="turn_button"]
+[node name="white" type="Sprite2D" parent="turn_button" unique_id=5804371]
 visible = false
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("2_0uiag")
 
-[node name="background" type="Sprite2D" parent="turn_button"]
+[node name="background" type="Sprite2D" parent="turn_button" unique_id=421914803]
 texture = ExtResource("3_nd642")
 
-[node name="icon_anchor" type="Node2D" parent="turn_button"]
+[node name="icon_anchor" type="Node2D" parent="turn_button" unique_id=1672617474]
 
-[node name="hourglass" parent="turn_button/icon_anchor" instance=ExtResource("4_d3xti")]
+[node name="hourglass" parent="turn_button/icon_anchor" unique_id=1353296404 instance=ExtResource("4_d3xti")]
 
-[node name="mouse_click" type="Area2D" parent="turn_button"]
+[node name="mouse_click" type="Area2D" parent="turn_button" unique_id=523589070]
 
-[node name="collision" type="CollisionShape2D" parent="turn_button/mouse_click"]
+[node name="collision" type="CollisionShape2D" parent="turn_button/mouse_click" unique_id=1959598877]
 shape = SubResource("CircleShape2D_t03pp")
 
-[node name="build_button" type="Control" parent="."]
+[node name="build_button" type="Control" parent="." unique_id=1505073740]
 visible = false
-layout_mode = 3
 anchors_preset = 0
 offset_left = -120.0
 offset_bottom = 120.0
 mouse_filter = 1
 
-[node name="button_anchor" type="Node2D" parent="build_button"]
+[node name="button_anchor" type="Node2D" parent="build_button" unique_id=1217353036]
 position = Vector2(60, 60)
 
-[node name="white" type="Sprite2D" parent="build_button/button_anchor"]
+[node name="white" type="Sprite2D" parent="build_button/button_anchor" unique_id=209457923]
 visible = false
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("2_0uiag")
 
-[node name="background" type="Sprite2D" parent="build_button/button_anchor"]
+[node name="background" type="Sprite2D" parent="build_button/button_anchor" unique_id=2010699706]
 texture = ExtResource("3_nd642")
 
-[node name="icon_anchor" type="Node2D" parent="build_button/button_anchor"]
+[node name="icon_anchor" type="Node2D" parent="build_button/button_anchor" unique_id=1034537334]
 
-[node name="coin" parent="build_button/button_anchor/icon_anchor" instance=ExtResource("4_5ny1k")]
+[node name="coin" parent="build_button/button_anchor/icon_anchor" unique_id=1232805551 instance=ExtResource("4_5ny1k")]
 
-[node name="mouse_click" type="Area2D" parent="build_button/button_anchor"]
+[node name="mouse_click" type="Area2D" parent="build_button/button_anchor" unique_id=1719676400]
 
-[node name="collision" type="CollisionShape2D" parent="build_button/button_anchor/mouse_click"]
+[node name="collision" type="CollisionShape2D" parent="build_button/button_anchor/mouse_click" unique_id=853484284]
 shape = SubResource("CircleShape2D_t03pp")
 
-[node name="stats_button" type="Control" parent="."]
+[node name="stats_button" type="Control" parent="." unique_id=1160355054]
 visible = false
-layout_mode = 3
 anchors_preset = 0
 offset_left = -120.0
 offset_bottom = 120.0
 mouse_filter = 1
 
-[node name="button_anchor" type="Node2D" parent="stats_button"]
+[node name="button_anchor" type="Node2D" parent="stats_button" unique_id=546192918]
 position = Vector2(60, 60)
 
-[node name="white" type="Sprite2D" parent="stats_button/button_anchor"]
+[node name="white" type="Sprite2D" parent="stats_button/button_anchor" unique_id=1483710292]
 visible = false
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("2_0uiag")
 
-[node name="background" type="Sprite2D" parent="stats_button/button_anchor"]
+[node name="background" type="Sprite2D" parent="stats_button/button_anchor" unique_id=426984354]
 texture = ExtResource("3_nd642")
 
-[node name="icon_anchor" type="Node2D" parent="stats_button/button_anchor"]
+[node name="icon_anchor" type="Node2D" parent="stats_button/button_anchor" unique_id=794687609]
 
-[node name="info" parent="stats_button/button_anchor/icon_anchor" instance=ExtResource("5_ocuec")]
+[node name="info" parent="stats_button/button_anchor/icon_anchor" unique_id=361563533 instance=ExtResource("5_ocuec")]
 
-[node name="mouse_click" type="Area2D" parent="stats_button/button_anchor"]
+[node name="mouse_click" type="Area2D" parent="stats_button/button_anchor" unique_id=637587197]
 
-[node name="collision" type="CollisionShape2D" parent="stats_button/button_anchor/mouse_click"]
+[node name="collision" type="CollisionShape2D" parent="stats_button/button_anchor/mouse_click" unique_id=1757500144]
 shape = SubResource("CircleShape2D_t03pp")
 
-[node name="skills_button" type="Control" parent="."]
+[node name="skills_button" type="Control" parent="." unique_id=1233828599]
 visible = false
-layout_mode = 3
 anchors_preset = 0
 offset_left = -240.0
 offset_right = -120.0
 offset_bottom = 120.0
 mouse_filter = 1
 
-[node name="button_anchor" type="Node2D" parent="skills_button"]
+[node name="button_anchor" type="Node2D" parent="skills_button" unique_id=34794000]
 position = Vector2(60, 60)
 
-[node name="white" type="Sprite2D" parent="skills_button/button_anchor"]
+[node name="white" type="Sprite2D" parent="skills_button/button_anchor" unique_id=1474638159]
 visible = false
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("2_0uiag")
 
-[node name="background" type="Sprite2D" parent="skills_button/button_anchor"]
+[node name="background" type="Sprite2D" parent="skills_button/button_anchor" unique_id=666127134]
 texture = ExtResource("3_nd642")
 
-[node name="icon_anchor" type="Node2D" parent="skills_button/button_anchor"]
+[node name="icon_anchor" type="Node2D" parent="skills_button/button_anchor" unique_id=980022710]
 
-[node name="star" parent="skills_button/button_anchor/icon_anchor" instance=ExtResource("5_m6cda")]
+[node name="star" parent="skills_button/button_anchor/icon_anchor" unique_id=1352444532 instance=ExtResource("5_m6cda")]
 
-[node name="mouse_click" type="Area2D" parent="skills_button/button_anchor"]
+[node name="mouse_click" type="Area2D" parent="skills_button/button_anchor" unique_id=2121430808]
 
-[node name="collision" type="CollisionShape2D" parent="skills_button/button_anchor/mouse_click"]
+[node name="collision" type="CollisionShape2D" parent="skills_button/button_anchor/mouse_click" unique_id=1863484702]
 shape = SubResource("CircleShape2D_t03pp")
 
-[node name="animations" type="AnimationPlayer" parent="."]
-libraries = {
-"": SubResource("AnimationLibrary_kefv0")
-}
+[node name="animations" type="AnimationPlayer" parent="." unique_id=611355203]
+libraries/ = SubResource("AnimationLibrary_kefv0")
 speed_scale = 4.0
 
 [connection signal="mouse_entered" from="turn_button/mouse_click" to="." method="_on_mouse_click_mouse_entered" binds= ["turn"]]

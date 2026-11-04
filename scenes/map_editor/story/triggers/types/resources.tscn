@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://drumohl5fu3g7"]
+[gd_scene format=3 uid="uid://drumohl5fu3g7"]
 
 [ext_resource type="PackedScene" uid="uid://dc4vyffm4fyvi" path="res://scenes/map_editor/story/triggers/types/base_edit_type.tscn" id="1_55wip"]
 [ext_resource type="Script" uid="uid://clofeochlhdec" path="res://scenes/map_editor/story/triggers/types/resources.gd" id="2_ld4b6"]
@@ -8,10 +8,10 @@
 [ext_resource type="Texture2D" uid="uid://bewr0f1ty1b3v" path="res://assets/gui/menu/buttons/buttonSquareSmall_brown_hover.png" id="6_ddxft"]
 [ext_resource type="PackedScene" uid="uid://gxr1dxy4v75y" path="res://scenes/ui/icons/pen.tscn" id="7_pac1p"]
 
-[node name="Resources" instance=ExtResource("1_55wip")]
+[node name="Resources" unique_id=1510293254 instance=ExtResource("1_55wip")]
 script = ExtResource("2_ld4b6")
 
-[node name="player_id" type="Label" parent="." index="8"]
+[node name="player_id" type="Label" parent="." index="8" unique_id=270413673]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -25,7 +25,7 @@ theme_override_fonts/font = ExtResource("3_mqovi")
 text = "TR_PLAYER_ID"
 vertical_alignment = 1
 
-[node name="id" type="LineEdit" parent="player_id" index="0"]
+[node name="id" type="LineEdit" parent="player_id" index="0" unique_id=271753796]
 layout_mode = 0
 offset_left = 350.0
 offset_right = 540.0
@@ -33,7 +33,7 @@ offset_bottom = 40.0
 alignment = 1
 max_length = 1
 
-[node name="player_side" type="Label" parent="." index="9"]
+[node name="player_side" type="Label" parent="." index="9" unique_id=1356201807]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -47,14 +47,15 @@ theme_override_fonts/font = ExtResource("3_mqovi")
 text = "TR_PLAYER_SIDE"
 vertical_alignment = 1
 
-[node name="side" type="LineEdit" parent="player_side" index="0"]
+[node name="side" type="LineEdit" parent="player_side" index="0" unique_id=1257070339]
 layout_mode = 0
 offset_left = 400.0
 offset_right = 540.0
 offset_bottom = 40.0
 alignment = 1
 
-[node name="side_picker_button" type="TextureButton" parent="player_side" index="1"]
+[node name="side_picker_button" type="TextureButton" parent="player_side" index="1" unique_id=892605273]
+layout_mode = 0
 offset_left = 350.0
 offset_right = 386.0
 offset_bottom = 40.0
@@ -63,7 +64,7 @@ texture_pressed = ExtResource("5_n56mk")
 texture_hover = ExtResource("6_ddxft")
 texture_focused = ExtResource("6_ddxft")
 
-[node name="anchor" type="Control" parent="player_side/side_picker_button" index="0"]
+[node name="anchor" type="Control" parent="player_side/side_picker_button" index="0" unique_id=957661720]
 anchors_preset = 0
 anchor_left = 0.5
 anchor_top = 0.5
@@ -72,9 +73,9 @@ anchor_bottom = 0.5
 offset_top = -2.0
 offset_bottom = -2.0
 
-[node name="hourglass" parent="player_side/side_picker_button/anchor" index="0" instance=ExtResource("7_pac1p")]
+[node name="hourglass" parent="player_side/side_picker_button/anchor" index="0" unique_id=1764541489 instance=ExtResource("7_pac1p")]
 
-[node name="amount" type="Label" parent="." index="10"]
+[node name="amount" type="Label" parent="." index="10" unique_id=1297746597]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -88,7 +89,7 @@ theme_override_fonts/font = ExtResource("3_mqovi")
 text = "TR_AMOUNT"
 vertical_alignment = 1
 
-[node name="amount" type="LineEdit" parent="amount" index="0"]
+[node name="amount" type="LineEdit" parent="amount" index="0" unique_id=817221427]
 layout_mode = 0
 offset_left = 350.0
 offset_right = 540.0

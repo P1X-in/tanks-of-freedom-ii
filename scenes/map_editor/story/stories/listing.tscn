@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://cp7gb134h28tw"]
+[gd_scene format=3 uid="uid://cp7gb134h28tw"]
 
 [ext_resource type="Script" uid="uid://ci5b64l6yokhs" path="res://scenes/map_editor/story/stories/listing.gd" id="1_hmhdt"]
 [ext_resource type="PackedScene" uid="uid://dl4ndc5spq6qb" path="res://scenes/map_editor/story/stories/story_list_element.tscn" id="2_3qufa"]
@@ -8,7 +8,7 @@
 [ext_resource type="FontFile" uid="uid://btstgc45ggura" path="res://assets/fonts/courier.tres" id="15_n3bnx"]
 [ext_resource type="FontFile" uid="uid://dkpcsi5rudp7j" path="res://assets/fonts/ttf/courier.ttf" id="16_6xoux"]
 
-[node name="Listing" type="Control"]
+[node name="Listing" type="Control" unique_id=166476675]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -17,72 +17,72 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_hmhdt")
 
-[node name="elements" type="VFlowContainer" parent="."]
+[node name="elements" type="VFlowContainer" parent="." unique_id=1827667441]
 layout_mode = 0
 offset_right = 540.0
 offset_bottom = 500.0
 
-[node name="StoriesListElement0" parent="elements" instance=ExtResource("2_3qufa")]
+[node name="StoriesListElement0" parent="elements" unique_id=2028989902 instance=ExtResource("2_3qufa")]
 layout_mode = 2
 
-[node name="StoriesListElement1" parent="elements" instance=ExtResource("2_3qufa")]
+[node name="StoriesListElement1" parent="elements" unique_id=2076704743 instance=ExtResource("2_3qufa")]
 layout_mode = 2
 
-[node name="StoriesListElement2" parent="elements" instance=ExtResource("2_3qufa")]
+[node name="StoriesListElement2" parent="elements" unique_id=1215469990 instance=ExtResource("2_3qufa")]
 layout_mode = 2
 
-[node name="StoriesListElement3" parent="elements" instance=ExtResource("2_3qufa")]
+[node name="StoriesListElement3" parent="elements" unique_id=602025738 instance=ExtResource("2_3qufa")]
 layout_mode = 2
 
-[node name="StoriesListElement4" parent="elements" instance=ExtResource("2_3qufa")]
+[node name="StoriesListElement4" parent="elements" unique_id=1586068331 instance=ExtResource("2_3qufa")]
 layout_mode = 2
 
-[node name="StoriesListElement5" parent="elements" instance=ExtResource("2_3qufa")]
+[node name="StoriesListElement5" parent="elements" unique_id=477070466 instance=ExtResource("2_3qufa")]
 layout_mode = 2
 
-[node name="StoriesListElement6" parent="elements" instance=ExtResource("2_3qufa")]
+[node name="StoriesListElement6" parent="elements" unique_id=1818404840 instance=ExtResource("2_3qufa")]
 layout_mode = 2
 
-[node name="StoriesListElement7" parent="elements" instance=ExtResource("2_3qufa")]
+[node name="StoriesListElement7" parent="elements" unique_id=289210118 instance=ExtResource("2_3qufa")]
 layout_mode = 2
 
-[node name="StoriesListElement8" parent="elements" instance=ExtResource("2_3qufa")]
+[node name="StoriesListElement8" parent="elements" unique_id=1168640101 instance=ExtResource("2_3qufa")]
 layout_mode = 2
 
-[node name="StoriesListElement9" parent="elements" instance=ExtResource("2_3qufa")]
+[node name="StoriesListElement9" parent="elements" unique_id=1957139849 instance=ExtResource("2_3qufa")]
 layout_mode = 2
 
-[node name="StoriesListElement10" parent="elements" instance=ExtResource("2_3qufa")]
+[node name="StoriesListElement10" parent="elements" unique_id=1775441057 instance=ExtResource("2_3qufa")]
 layout_mode = 2
 
-[node name="StoriesListElement11" parent="elements" instance=ExtResource("2_3qufa")]
+[node name="StoriesListElement11" parent="elements" unique_id=349577729 instance=ExtResource("2_3qufa")]
 layout_mode = 2
 
-[node name="StoriesListElement12" parent="elements" instance=ExtResource("2_3qufa")]
+[node name="StoriesListElement12" parent="elements" unique_id=1997007519 instance=ExtResource("2_3qufa")]
 layout_mode = 2
 
-[node name="StoriesListElement13" parent="elements" instance=ExtResource("2_3qufa")]
+[node name="StoriesListElement13" parent="elements" unique_id=655100280 instance=ExtResource("2_3qufa")]
 layout_mode = 2
 
-[node name="StoriesListElement14" parent="elements" instance=ExtResource("2_3qufa")]
+[node name="StoriesListElement14" parent="elements" unique_id=583760922 instance=ExtResource("2_3qufa")]
 layout_mode = 2
 
-[node name="StoriesListElement15" parent="elements" instance=ExtResource("2_3qufa")]
+[node name="StoriesListElement15" parent="elements" unique_id=1103029122 instance=ExtResource("2_3qufa")]
 layout_mode = 2
 
-[node name="StoriesListElement16" parent="elements" instance=ExtResource("2_3qufa")]
+[node name="StoriesListElement16" parent="elements" unique_id=274549955 instance=ExtResource("2_3qufa")]
 layout_mode = 2
 
-[node name="StoriesListElement17" parent="elements" instance=ExtResource("2_3qufa")]
+[node name="StoriesListElement17" parent="elements" unique_id=1037643538 instance=ExtResource("2_3qufa")]
 layout_mode = 2
 
-[node name="StoriesListElement18" parent="elements" instance=ExtResource("2_3qufa")]
+[node name="StoriesListElement18" parent="elements" unique_id=1297977721 instance=ExtResource("2_3qufa")]
 layout_mode = 2
 
-[node name="StoriesListElement19" parent="elements" instance=ExtResource("2_3qufa")]
+[node name="StoriesListElement19" parent="elements" unique_id=634911881 instance=ExtResource("2_3qufa")]
 layout_mode = 2
 
-[node name="list_prev" type="TextureButton" parent="."]
+[node name="list_prev" type="TextureButton" parent="." unique_id=265769248]
 layout_mode = 0
 offset_top = 510.0
 offset_right = 190.0
@@ -93,7 +93,7 @@ texture_pressed = ExtResource("13_poyp1")
 texture_hover = ExtResource("14_aq23x")
 texture_focused = ExtResource("14_aq23x")
 
-[node name="label" type="Label" parent="list_prev"]
+[node name="label" type="Label" parent="list_prev" unique_id=811693788]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -105,7 +105,7 @@ text = "TR_PREV"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="list_next" type="TextureButton" parent="."]
+[node name="list_next" type="TextureButton" parent="." unique_id=343171650]
 layout_mode = 0
 offset_left = 350.0
 offset_top = 510.0
@@ -117,7 +117,7 @@ texture_pressed = ExtResource("13_poyp1")
 texture_hover = ExtResource("14_aq23x")
 texture_focused = ExtResource("14_aq23x")
 
-[node name="label" type="Label" parent="list_next"]
+[node name="label" type="Label" parent="list_next" unique_id=465690770]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -129,15 +129,14 @@ text = "TR_NEXT"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="new_story" type="Control" parent="."]
-layout_mode = 3
+[node name="new_story" type="Control" parent="." unique_id=403630405]
 anchors_preset = 0
 offset_left = 600.0
 offset_top = 510.0
 offset_right = 1000.0
 offset_bottom = 610.0
 
-[node name="name" type="LineEdit" parent="new_story"]
+[node name="name" type="LineEdit" parent="new_story" unique_id=658114888]
 layout_mode = 0
 offset_right = 350.0
 offset_bottom = 40.0
@@ -145,7 +144,7 @@ theme_override_fonts/font = ExtResource("16_6xoux")
 alignment = 1
 max_length = 30
 
-[node name="add_button" type="TextureButton" parent="new_story"]
+[node name="add_button" type="TextureButton" parent="new_story" unique_id=1685396148]
 layout_mode = 0
 offset_left = 360.0
 offset_right = 550.0
@@ -155,7 +154,7 @@ texture_pressed = ExtResource("13_poyp1")
 texture_hover = ExtResource("14_aq23x")
 texture_focused = ExtResource("14_aq23x")
 
-[node name="label" type="Label" parent="new_story/add_button"]
+[node name="label" type="Label" parent="new_story/add_button" unique_id=315803154]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

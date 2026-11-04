@@ -1,17 +1,17 @@
-[gd_scene load_steps=4 format=3 uid="uid://bh2w6nolbs8bq"]
+[gd_scene format=3 uid="uid://bh2w6nolbs8bq"]
 
 [ext_resource type="ArrayMesh" uid="uid://dn6ck3fuoa3an" path="res://assets/units/blue/mobile_infantry.obj" id="1"]
 [ext_resource type="Material" uid="uid://bd7bg72rx00b2" path="res://assets/materials/arne32_blue.tres" id="2"]
 [ext_resource type="PackedScene" uid="uid://cqcktcidclmag" path="res://scenes/tiles/units/templates/mobile_infantry.tscn" id="3"]
 
-[node name="mobile_infantry" instance=ExtResource("3")]
+[node name="mobile_infantry" unique_id=9963432 instance=ExtResource("3")]
 side = "blue"
 perform_extra_lookup = true
 
-[node name="mesh" parent="mesh_anchor" index="0"]
+[node name="mesh" parent="mesh_anchor" parent_id_path=PackedInt32Array(779917363) index="0" unique_id=871583833]
 mesh = ExtResource("1")
 surface_material_override/0 = ExtResource("2")
 
-[node name="mesh2" parent="mesh_anchor" index="1"]
+[node name="mesh2" parent="mesh_anchor" parent_id_path=PackedInt32Array(779917363) index="1"]
 mesh = ExtResource("1")
 surface_material_override/0 = ExtResource("2")

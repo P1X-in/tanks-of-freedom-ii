@@ -1,6 +1,6 @@
+class_name BaseAILogicEvent
 
-var type
+var type: String
 
-func _init(new_type):
-    self.type = new_type
-    
+func _init(new_type: String) -> void:
+	type = new_type

@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://vl85agjbmg7"]
+[gd_scene format=3 uid="uid://vl85agjbmg7"]
 
 [ext_resource type="PackedScene" uid="uid://kxsoppflnua2" path="res://scenes/map/map.tscn" id="1"]
 [ext_resource type="Script" uid="uid://bfpprmc6rjklb" path="res://scenes/board/board.gd" id="2"]
@@ -10,30 +10,30 @@
 [ext_resource type="PackedScene" uid="uid://siiihsh6wb0p" path="res://scenes/fx/explosion.tscn" id="8"]
 [ext_resource type="PackedScene" uid="uid://bv4705bdkngny" path="res://scenes/board/logic/markers/ability_markers.tscn" id="9"]
 
-[node name="board" type="Node3D"]
+[node name="board" type="Node3D" unique_id=1441497088]
 script = ExtResource("2")
 
-[node name="marker_anchor" type="Node3D" parent="."]
+[node name="marker_anchor" type="Node3D" parent="." unique_id=379932001]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 4, 4)
 
-[node name="tile_marker" parent="marker_anchor" instance=ExtResource("4")]
+[node name="tile_marker" parent="marker_anchor" unique_id=666590998 instance=ExtResource("4")]
 visible = false
 
-[node name="movement_markers" parent="marker_anchor" instance=ExtResource("5")]
+[node name="movement_markers" parent="marker_anchor" unique_id=1579116891 instance=ExtResource("5")]
 map = NodePath("../../map")
 
-[node name="interaction_markers" parent="marker_anchor" instance=ExtResource("6")]
+[node name="interaction_markers" parent="marker_anchor" unique_id=1569322796 instance=ExtResource("6")]
 map = NodePath("../../map")
 
-[node name="path_markers" parent="marker_anchor" instance=ExtResource("7")]
+[node name="path_markers" parent="marker_anchor" unique_id=1583262016 instance=ExtResource("7")]
 map = NodePath("../../map")
 
-[node name="ability_markers" parent="marker_anchor" instance=ExtResource("9")]
+[node name="ability_markers" parent="marker_anchor" unique_id=113245692 instance=ExtResource("9")]
 map = NodePath("../../map")
 
-[node name="explosion" parent="marker_anchor" instance=ExtResource("8")]
+[node name="explosion" parent="marker_anchor" unique_id=2090419654 instance=ExtResource("8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4, 0)
 
-[node name="map" parent="." instance=ExtResource("1")]
+[node name="map" parent="." unique_id=907049414 instance=ExtResource("1")]
 
-[node name="ui" parent="." instance=ExtResource("3")]
+[node name="ui" parent="." unique_id=881721469 instance=ExtResource("3")]

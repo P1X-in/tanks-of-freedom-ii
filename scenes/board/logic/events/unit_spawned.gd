@@ -1,9 +1,9 @@
-extends "res://scenes/board/logic/events/base_event.gd"
+class_name UnitSpawnedAILogicEvent
+extends BaseAILogicEvent
 
-func _init(new_type):
+func _init(new_type: String) -> void:
 	super(new_type)
-	pass
 
-var source
-var unit
 
+var source: GameMapTile
+var unit: BaseUnit

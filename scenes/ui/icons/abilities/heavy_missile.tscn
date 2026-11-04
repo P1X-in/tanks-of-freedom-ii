@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3 uid="uid://dy2g2hn0usenw"]
+[gd_scene format=3 uid="uid://dy2g2hn0usenw"]
 
 [ext_resource type="Texture2D" uid="uid://bswd35ipled6c" path="res://assets/gui/icons/abilities/heavy_missile.png" id="1"]
 
-[node name="heavy_missile" type="Sprite2D"]
+[node name="heavy_missile" type="Sprite2D" unique_id=224654689]
 texture = ExtResource("1")

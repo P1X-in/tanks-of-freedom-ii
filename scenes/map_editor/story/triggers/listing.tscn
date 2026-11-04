@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://c6lrgtl1hkim3"]
+[gd_scene format=3 uid="uid://c6lrgtl1hkim3"]
 
 [ext_resource type="Script" uid="uid://dqokpq7fwfamu" path="res://scenes/map_editor/story/triggers/listing.gd" id="1_f7b8g"]
 [ext_resource type="PackedScene" uid="uid://bupvf7s6tx7c6" path="res://scenes/map_editor/story/triggers/trigger_list_element.tscn" id="2_b21n3"]
@@ -17,7 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://drumohl5fu3g7" path="res://scenes/map_editor/story/triggers/types/resources.tscn" id="10_ub6f8"]
 [ext_resource type="PackedScene" uid="uid://w53igqpdbpat" path="res://scenes/map_editor/story/triggers/types/turn.tscn" id="11_epfcc"]
 
-[node name="Listing" type="Control"]
+[node name="Listing" type="Control" unique_id=186523641]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -26,101 +26,101 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_f7b8g")
 
-[node name="elements" type="VFlowContainer" parent="."]
+[node name="elements" type="VFlowContainer" parent="." unique_id=1123523192]
 layout_mode = 0
 offset_right = 540.0
 offset_bottom = 500.0
 
-[node name="TriggerListElement0" parent="elements" instance=ExtResource("2_b21n3")]
+[node name="TriggerListElement0" parent="elements" unique_id=1707956910 instance=ExtResource("2_b21n3")]
 layout_mode = 2
 
-[node name="TriggerListElement1" parent="elements" instance=ExtResource("2_b21n3")]
+[node name="TriggerListElement1" parent="elements" unique_id=1384033126 instance=ExtResource("2_b21n3")]
 layout_mode = 2
 
-[node name="TriggerListElement2" parent="elements" instance=ExtResource("2_b21n3")]
+[node name="TriggerListElement2" parent="elements" unique_id=2118563241 instance=ExtResource("2_b21n3")]
 layout_mode = 2
 
-[node name="TriggerListElement3" parent="elements" instance=ExtResource("2_b21n3")]
+[node name="TriggerListElement3" parent="elements" unique_id=1675742697 instance=ExtResource("2_b21n3")]
 layout_mode = 2
 
-[node name="TriggerListElement4" parent="elements" instance=ExtResource("2_b21n3")]
+[node name="TriggerListElement4" parent="elements" unique_id=1659624747 instance=ExtResource("2_b21n3")]
 layout_mode = 2
 
-[node name="TriggerListElement5" parent="elements" instance=ExtResource("2_b21n3")]
+[node name="TriggerListElement5" parent="elements" unique_id=2137115548 instance=ExtResource("2_b21n3")]
 layout_mode = 2
 
-[node name="TriggerListElement6" parent="elements" instance=ExtResource("2_b21n3")]
+[node name="TriggerListElement6" parent="elements" unique_id=146656147 instance=ExtResource("2_b21n3")]
 layout_mode = 2
 
-[node name="TriggerListElement7" parent="elements" instance=ExtResource("2_b21n3")]
+[node name="TriggerListElement7" parent="elements" unique_id=498309486 instance=ExtResource("2_b21n3")]
 layout_mode = 2
 
-[node name="TriggerListElement8" parent="elements" instance=ExtResource("2_b21n3")]
+[node name="TriggerListElement8" parent="elements" unique_id=705574129 instance=ExtResource("2_b21n3")]
 layout_mode = 2
 
-[node name="TriggerListElement9" parent="elements" instance=ExtResource("2_b21n3")]
+[node name="TriggerListElement9" parent="elements" unique_id=1493061443 instance=ExtResource("2_b21n3")]
 layout_mode = 2
 
-[node name="edit_panels" type="Control" parent="."]
+[node name="edit_panels" type="Control" parent="." unique_id=994151681]
 anchors_preset = 0
 offset_left = 600.0
 offset_right = 1150.0
 offset_bottom = 500.0
 
-[node name="type_selector" parent="edit_panels" instance=ExtResource("3_wdi6x")]
+[node name="type_selector" parent="edit_panels" unique_id=755689917 instance=ExtResource("3_wdi6x")]
 visible = false
 layout_mode = 1
 
-[node name="assassination" parent="edit_panels" instance=ExtResource("4_ysdi4")]
+[node name="assassination" parent="edit_panels" unique_id=1123953418 instance=ExtResource("4_ysdi4")]
 visible = false
 custom_minimum_size = Vector2(0, 0)
 layout_mode = 1
 offset_right = 0.0
 offset_bottom = 0.0
 
-[node name="attacked" parent="edit_panels" instance=ExtResource("5_gy06f")]
+[node name="attacked" parent="edit_panels" unique_id=798215108 instance=ExtResource("5_gy06f")]
 visible = false
 layout_mode = 1
 offset_right = 0.0
 offset_bottom = 0.0
 
-[node name="claim" parent="edit_panels" instance=ExtResource("6_2dktb")]
+[node name="claim" parent="edit_panels" unique_id=1392936471 instance=ExtResource("6_2dktb")]
 visible = false
 layout_mode = 1
 offset_right = 0.0
 offset_bottom = 0.0
 
-[node name="decimate" parent="edit_panels" instance=ExtResource("7_lwhog")]
+[node name="decimate" parent="edit_panels" unique_id=2073213956 instance=ExtResource("7_lwhog")]
 visible = false
 layout_mode = 1
 offset_right = 0.0
 offset_bottom = 0.0
 
-[node name="deploy" parent="edit_panels" instance=ExtResource("8_80l8p")]
+[node name="deploy" parent="edit_panels" unique_id=902504131 instance=ExtResource("8_80l8p")]
 visible = false
 layout_mode = 1
 offset_right = 0.0
 offset_bottom = 0.0
 
-[node name="move" parent="edit_panels" instance=ExtResource("9_4m4cl")]
+[node name="move" parent="edit_panels" unique_id=653313462 instance=ExtResource("9_4m4cl")]
 visible = false
 layout_mode = 1
 offset_right = 0.0
 offset_bottom = 0.0
 
-[node name="resources" parent="edit_panels" instance=ExtResource("10_ub6f8")]
+[node name="resources" parent="edit_panels" unique_id=547865547 instance=ExtResource("10_ub6f8")]
 visible = false
 layout_mode = 1
 offset_right = 0.0
 offset_bottom = 0.0
 
-[node name="turn" parent="edit_panels" instance=ExtResource("11_epfcc")]
+[node name="turn" parent="edit_panels" unique_id=1825536408 instance=ExtResource("11_epfcc")]
 visible = false
 layout_mode = 1
 offset_right = 0.0
 offset_bottom = 0.0
 
-[node name="list_prev" type="TextureButton" parent="."]
+[node name="list_prev" type="TextureButton" parent="." unique_id=1210986020]
 layout_mode = 0
 offset_top = 510.0
 offset_right = 190.0
@@ -131,7 +131,7 @@ texture_pressed = ExtResource("4_ef0i4")
 texture_hover = ExtResource("5_qiv3g")
 texture_focused = ExtResource("5_qiv3g")
 
-[node name="label" type="Label" parent="list_prev"]
+[node name="label" type="Label" parent="list_prev" unique_id=1349009514]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -143,7 +143,7 @@ text = "TR_PREV"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="list_next" type="TextureButton" parent="."]
+[node name="list_next" type="TextureButton" parent="." unique_id=751601863]
 layout_mode = 0
 offset_left = 350.0
 offset_top = 510.0
@@ -155,7 +155,7 @@ texture_pressed = ExtResource("4_ef0i4")
 texture_hover = ExtResource("5_qiv3g")
 texture_focused = ExtResource("5_qiv3g")
 
-[node name="label" type="Label" parent="list_next"]
+[node name="label" type="Label" parent="list_next" unique_id=727796450]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -167,15 +167,14 @@ text = "TR_NEXT"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="new_trigger" type="Control" parent="."]
-layout_mode = 3
+[node name="new_trigger" type="Control" parent="." unique_id=2061684814]
 anchors_preset = 0
 offset_left = 600.0
 offset_top = 510.0
 offset_right = 1000.0
 offset_bottom = 610.0
 
-[node name="name" type="LineEdit" parent="new_trigger"]
+[node name="name" type="LineEdit" parent="new_trigger" unique_id=1549364691]
 layout_mode = 0
 offset_right = 350.0
 offset_bottom = 40.0
@@ -183,7 +182,7 @@ theme_override_fonts/font = ExtResource("7_kvaju")
 alignment = 1
 max_length = 30
 
-[node name="add_button" type="TextureButton" parent="new_trigger"]
+[node name="add_button" type="TextureButton" parent="new_trigger" unique_id=763258645]
 layout_mode = 0
 offset_left = 360.0
 offset_right = 550.0
@@ -193,7 +192,7 @@ texture_pressed = ExtResource("4_ef0i4")
 texture_hover = ExtResource("5_qiv3g")
 texture_focused = ExtResource("5_qiv3g")
 
-[node name="label" type="Label" parent="new_trigger/add_button"]
+[node name="label" type="Label" parent="new_trigger/add_button" unique_id=1119843853]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

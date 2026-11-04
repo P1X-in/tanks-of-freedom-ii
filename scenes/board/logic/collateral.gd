@@ -1,58 +1,64 @@
+class_name CollateralManager
 
-const COLLATERAL_CHANCE = 0.5
 
-var board = null
+const COLLATERAL_CHANCE: float = 0.5
 
-func _init(board_object):
-	self.board = board_object
+var board: GameBoard = null
 
-func damage_tile(tile):
+func _init(board_object: GameBoard) -> void:
+	board = board_object
+
+
+func damage_tile(tile: AbstractMapTile) -> Array[Variant]:
 	if tile.damage.is_present() or tile.terrain.is_present() or tile.ground.tile.unit_can_fly:
-		return null
+		return []
 
-	var angles = [0, 90, 180, 270]
-	var damage_templates = [
-		self.board.map.templates.DECO_GROUND_DMG_1,
-		self.board.map.templates.DECO_GROUND_DMG_2,
-		self.board.map.templates.DECO_GROUND_DMG_5,
-		self.board.map.templates.DECO_GROUND_DMG_6,
+	var angles: Array[int] = [0, 90, 180, 270]
+	var damage_templates: Array[String] = [
+		board.map.templates.DECO_GROUND_DMG_1,
+		board.map.templates.DECO_GROUND_DMG_2,
+		board.map.templates.DECO_GROUND_DMG_5,
+		board.map.templates.DECO_GROUND_DMG_6,
 	]
 
 	if tile.decoration.is_present():
 		tile.decoration.clear()
 
-	var random_angle = angles[randi() % angles.size()]
-	var random_template = damage_templates[randi() % damage_templates.size()]
+	var random_angle: int = angles[randi() % angles.size()]
+	var random_template: String = damage_templates[randi() % damage_templates.size()]
 	apply_tile_damage(tile.position, random_template, random_angle)
 
 	return [tile.position, random_template, random_angle]
 
-func apply_tile_damage(tile_position, template, angle):
-	self.board.map.builder.place_damage(tile_position, template, angle)
-	self.board.map.model.get_tile(tile_position).is_state_modified = true
 
-func generate_collateral(tile):
-	var summary = []
+func apply_tile_damage(tile_position: Vector2i, template: String, angle: int) -> void:
+	board.map.builder.place_damage(tile_position, template, angle)
+	board.map.model.get_tile(tile_position).is_state_modified = true
 
-	for neighbour in tile.neighbours.values():
-		if randf() <= self.COLLATERAL_CHANCE:
-			if self.damage_terrain(neighbour):
+
+func generate_collateral(tile: AbstractMapTile) -> Array[Vector2i]:
+	var summary: Array[Vector2i] = []
+
+	for neighbour: AbstractMapTile in tile.neighbours.values():
+		if randf() <= COLLATERAL_CHANCE:
+			if damage_terrain(neighbour):
 				summary.append(neighbour.position)
 
 	return summary
 
-func damage_terrain(tile):
+
+func damage_terrain(tile: AbstractMapTile) -> bool:
 	if not tile.terrain.is_present():
 		return false
 
 	if not tile.terrain.tile.is_damageable():
 		return false
 
-	var next_damage_stage_template = tile.terrain.tile.next_damage_stage_template
-	var rotation = tile.terrain.tile.get_rotation_degrees()
+	var next_damage_stage_template: String = tile.terrain.tile.next_damage_stage_template
+	var rotation: Vector3 = tile.terrain.tile.get_rotation_degrees()
 
 	tile.terrain.clear()
-	self.board.map.builder.place_terrain(tile.position, next_damage_stage_template, rotation.y)
+	board.map.builder.place_terrain(tile.position, next_damage_stage_template, int(rotation.y))
 	tile.terrain.tile.show_explosion()
 	tile.is_state_modified = true
 

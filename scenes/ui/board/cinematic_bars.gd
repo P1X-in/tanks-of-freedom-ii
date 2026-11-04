@@ -1,13 +1,17 @@
+class_name CinematicBars
 extends Control
 
-@onready var animations = $"animations"
 
-var is_extended = false
+@onready var animations: AnimationPlayer = $"animations"
 
-func show_bars():
-	self.animations.play("show")
-	self.is_extended = true
+var is_extended: bool = false
 
-func hide_bars():
-	self.animations.play("hide")
-	self.is_extended = false
+
+func show_bars() -> void:
+	animations.play("show")
+	is_extended = true
+
+
+func hide_bars() -> void:
+	animations.play("hide")
+	is_extended = false

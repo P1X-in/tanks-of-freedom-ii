@@ -1,9 +1,9 @@
-[gd_scene load_steps=24 format=3 uid="uid://c2tt60y1onsj4"]
+[gd_scene format=3 uid="uid://c2tt60y1onsj4"]
 
 [ext_resource type="Script" uid="uid://ctaal3qp8tqpt" path="res://scenes/main_menu/ui.gd" id="1"]
 [ext_resource type="PackedScene" uid="uid://ejd2ser0yy34" path="res://scenes/ui/menu/logo_view.tscn" id="2"]
 [ext_resource type="PackedScene" uid="uid://cf7ix3pu4c806" path="res://scenes/ui/menu/menu.tscn" id="3"]
-[ext_resource type="Theme" path="res://assets/gui/ui_theme.tres" id="4"]
+[ext_resource type="Theme" uid="uid://l708qip4c2ou" path="res://assets/gui/ui_theme.tres" id="4"]
 [ext_resource type="PackedScene" uid="uid://b1tod34kr8cro" path="res://scenes/ui/map_picker/picker.tscn" id="5"]
 [ext_resource type="PackedScene" uid="uid://bsjjhsr305hgj" path="res://scenes/ui/menu/skirmish/skirmish.tscn" id="6"]
 [ext_resource type="PackedScene" uid="uid://b6crhl6g0ory" path="res://scenes/ui/menu/settings/settings.tscn" id="7"]
@@ -24,7 +24,7 @@
 [ext_resource type="PackedScene" uid="uid://ymr5550pcmub" path="res://scenes/ui/menu/credits.tscn" id="22_qtdd8"]
 [ext_resource type="PackedScene" uid="uid://bs2u3kr8ll868" path="res://scenes/ui/menu/changelog.tscn" id="23_vwc2e"]
 
-[node name="ui" type="Control"]
+[node name="ui" type="Control" unique_id=1899645696]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -34,7 +34,7 @@ grow_vertical = 2
 theme = ExtResource("4")
 script = ExtResource("1")
 
-[node name="logo" type="MarginContainer" parent="."]
+[node name="logo" type="MarginContainer" parent="." unique_id=1061840834]
 visible = false
 layout_mode = 0
 anchor_left = 0.5
@@ -44,10 +44,10 @@ anchor_bottom = 0.5
 offset_top = -160.0
 offset_bottom = -120.0
 
-[node name="logo_view" parent="logo" instance=ExtResource("2")]
+[node name="logo_view" parent="logo" unique_id=598716439 instance=ExtResource("2")]
 zoom_value = 9.1
 
-[node name="options" type="MarginContainer" parent="."]
+[node name="options" type="MarginContainer" parent="." unique_id=1714180257]
 layout_mode = 0
 anchor_left = 0.5
 anchor_top = 0.5
@@ -58,31 +58,20 @@ offset_top = 20.0
 offset_right = 6.10352e-05
 offset_bottom = 60.0
 
-[node name="menu" parent="options" instance=ExtResource("3")]
+[node name="menu" parent="options" unique_id=1759511569 instance=ExtResource("3")]
 visible = false
 layout_mode = 2
 
-[node name="map_picker" type="MarginContainer" parent="."]
+[node name="map_picker" type="MarginContainer" parent="." unique_id=1722764555]
 layout_mode = 0
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 
-[node name="picker" parent="map_picker" instance=ExtResource("5")]
+[node name="picker" parent="map_picker" unique_id=1106161999 instance=ExtResource("5")]
 
-[node name="skirmish" type="MarginContainer" parent="."]
-layout_mode = 0
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_bottom = 40.0
-
-[node name="skirmish" parent="skirmish" instance=ExtResource("6")]
-layout_mode = 2
-
-[node name="settings" type="MarginContainer" parent="."]
+[node name="skirmish" type="MarginContainer" parent="." unique_id=2023932673]
 layout_mode = 0
 anchor_left = 0.5
 anchor_top = 0.5
@@ -90,10 +79,21 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 offset_bottom = 40.0
 
-[node name="settings" parent="settings" instance=ExtResource("7")]
+[node name="skirmish" parent="skirmish" unique_id=1374590341 instance=ExtResource("6")]
 layout_mode = 2
 
-[node name="controls" type="MarginContainer" parent="."]
+[node name="settings" type="MarginContainer" parent="." unique_id=1724914884]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_bottom = 40.0
+
+[node name="settings" parent="settings" unique_id=1136192934 instance=ExtResource("7")]
+layout_mode = 2
+
+[node name="controls" type="MarginContainer" parent="." unique_id=1407587430]
 layout_mode = 0
 anchor_left = 0.5
 anchor_top = 0.5
@@ -104,10 +104,10 @@ offset_top = 20.0
 offset_right = 6.10352e-05
 offset_bottom = 60.0
 
-[node name="controls" parent="controls" instance=ExtResource("11")]
+[node name="controls" parent="controls" unique_id=1504570058 instance=ExtResource("11")]
 layout_mode = 2
 
-[node name="campaign_selection" type="MarginContainer" parent="."]
+[node name="campaign_selection" type="MarginContainer" parent="." unique_id=353685743]
 layout_mode = 0
 anchor_left = 0.5
 anchor_top = 0.5
@@ -115,10 +115,10 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 offset_bottom = 40.0
 
-[node name="campaign_selection" parent="campaign_selection" instance=ExtResource("8")]
+[node name="campaign_selection" parent="campaign_selection" unique_id=632469587 instance=ExtResource("8")]
 layout_mode = 2
 
-[node name="campaign_mission_selection" type="MarginContainer" parent="."]
+[node name="campaign_mission_selection" type="MarginContainer" parent="." unique_id=471707679]
 layout_mode = 0
 anchor_left = 0.5
 anchor_top = 0.5
@@ -126,10 +126,10 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 offset_bottom = 40.0
 
-[node name="campaign_mission_selection" parent="campaign_mission_selection" instance=ExtResource("9")]
+[node name="campaign_mission_selection" parent="campaign_mission_selection" unique_id=909588109 instance=ExtResource("9")]
 layout_mode = 2
 
-[node name="campaign_mission" type="MarginContainer" parent="."]
+[node name="campaign_mission" type="MarginContainer" parent="." unique_id=485805347]
 layout_mode = 0
 anchor_left = 0.5
 anchor_top = 0.5
@@ -137,10 +137,10 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 offset_bottom = 40.0
 
-[node name="campaign_mission" parent="campaign_mission" instance=ExtResource("10")]
+[node name="campaign_mission" parent="campaign_mission" unique_id=101637169 instance=ExtResource("10")]
 layout_mode = 2
 
-[node name="version" type="MarginContainer" parent="."]
+[node name="version" type="MarginContainer" parent="." unique_id=591900442]
 layout_mode = 0
 anchor_top = 1.0
 anchor_bottom = 1.0
@@ -148,13 +148,13 @@ offset_left = 10.0
 offset_top = -40.0
 offset_right = 50.0
 
-[node name="version" type="Label" parent="version"]
+[node name="version" type="Label" parent="version" unique_id=1183334813]
 layout_mode = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 2
 theme_override_fonts/font = ExtResource("12_3ecm1")
 
-[node name="saves" type="MarginContainer" parent="."]
+[node name="saves" type="MarginContainer" parent="." unique_id=1462836304]
 layout_mode = 0
 anchor_left = 0.5
 anchor_top = 0.5
@@ -163,19 +163,19 @@ anchor_bottom = 0.5
 offset_left = -20.0
 offset_right = -20.0
 
-[node name="saves" parent="saves" instance=ExtResource("12")]
+[node name="saves" parent="saves" unique_id=1541086442 instance=ExtResource("12")]
 
-[node name="online" type="MarginContainer" parent="."]
+[node name="online" type="MarginContainer" parent="." unique_id=1279610204]
 layout_mode = 0
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 
-[node name="online" parent="online" instance=ExtResource("13")]
+[node name="online" parent="online" unique_id=1789050024 instance=ExtResource("13")]
 layout_mode = 2
 
-[node name="online_lobby" type="MarginContainer" parent="."]
+[node name="online_lobby" type="MarginContainer" parent="." unique_id=142750926]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -185,10 +185,10 @@ anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="lobby" parent="online_lobby" instance=ExtResource("15_de4w4")]
+[node name="lobby" parent="online_lobby" unique_id=1696356754 instance=ExtResource("15_de4w4")]
 layout_mode = 2
 
-[node name="multiplayer" type="MarginContainer" parent="."]
+[node name="multiplayer" type="MarginContainer" parent="." unique_id=1704841676]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -198,10 +198,10 @@ anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="multiplayer" parent="multiplayer" instance=ExtResource("15_tnnbm")]
+[node name="multiplayer" parent="multiplayer" unique_id=1935838563 instance=ExtResource("15_tnnbm")]
 layout_mode = 2
 
-[node name="multiplayer_lobby" type="MarginContainer" parent="."]
+[node name="multiplayer_lobby" type="MarginContainer" parent="." unique_id=407967364]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -211,10 +211,10 @@ anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="lobby" parent="multiplayer_lobby" instance=ExtResource("16_xn36n")]
+[node name="lobby" parent="multiplayer_lobby" unique_id=1789915460 instance=ExtResource("16_xn36n")]
 layout_mode = 2
 
-[node name="extra_buttons" type="VBoxContainer" parent="."]
+[node name="extra_buttons" type="VBoxContainer" parent="." unique_id=879728127]
 visible = false
 layout_mode = 1
 anchors_preset = 3
@@ -229,14 +229,14 @@ offset_bottom = -10.0
 grow_horizontal = 0
 grow_vertical = 0
 
-[node name="changelog_button" type="TextureButton" parent="extra_buttons"]
+[node name="changelog_button" type="TextureButton" parent="extra_buttons" unique_id=408393677]
 layout_mode = 2
 texture_normal = ExtResource("18_7g4xd")
 texture_pressed = ExtResource("19_w4f18")
 texture_hover = ExtResource("20_8j5k3")
 texture_focused = ExtResource("20_8j5k3")
 
-[node name="label" type="Label" parent="extra_buttons/changelog_button"]
+[node name="label" type="Label" parent="extra_buttons/changelog_button" unique_id=1774849226]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -248,14 +248,14 @@ text = "TR_PATCH_NOTES"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="credits_button" type="TextureButton" parent="extra_buttons"]
+[node name="credits_button" type="TextureButton" parent="extra_buttons" unique_id=706401656]
 layout_mode = 2
 texture_normal = ExtResource("18_7g4xd")
 texture_pressed = ExtResource("19_w4f18")
 texture_hover = ExtResource("20_8j5k3")
 texture_focused = ExtResource("20_8j5k3")
 
-[node name="label" type="Label" parent="extra_buttons/credits_button"]
+[node name="label" type="Label" parent="extra_buttons/credits_button" unique_id=307511385]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -267,7 +267,7 @@ text = "TR_CREDITS"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="credits" type="MarginContainer" parent="."]
+[node name="credits" type="MarginContainer" parent="." unique_id=497016312]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -277,10 +277,10 @@ anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="credits" parent="credits" instance=ExtResource("22_qtdd8")]
+[node name="credits" parent="credits" unique_id=1085074655 instance=ExtResource("22_qtdd8")]
 layout_mode = 2
 
-[node name="changelog" type="MarginContainer" parent="."]
+[node name="changelog" type="MarginContainer" parent="." unique_id=519131973]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -290,7 +290,7 @@ anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="changelog" parent="changelog" instance=ExtResource("23_vwc2e")]
+[node name="changelog" parent="changelog" unique_id=1719628632 instance=ExtResource("23_vwc2e")]
 layout_mode = 2
 
 [connection signal="pressed" from="extra_buttons/changelog_button" to="." method="_on_changelog_button_pressed"]

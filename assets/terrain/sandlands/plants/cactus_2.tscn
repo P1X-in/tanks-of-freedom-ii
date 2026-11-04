@@ -1,8 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://b3ym61iaackrl"]
+[gd_scene format=3 uid="uid://b3ym61iaackrl"]
 
 [ext_resource type="Material" uid="uid://dsu36bregabs6" path="res://assets/materials/arne32.tres" id="1"]
 [ext_resource type="ArrayMesh" uid="uid://drres8hn68wv3" path="res://assets/terrain/sandlands/plants/cactus_2.obj" id="2"]
 
-[node name="cactus_2" type="MeshInstance3D"]
+[node name="cactus_2" type="MeshInstance3D" unique_id=897344314]
 mesh = ExtResource("2")
 surface_material_override/0 = ExtResource("1")
