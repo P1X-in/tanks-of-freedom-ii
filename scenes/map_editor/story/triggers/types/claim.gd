@@ -55,12 +55,12 @@ func _fill_list_item(index: int) -> void:
 
 
 func _compile_trigger_data() -> Dictionary[String, Variant]:
-	var current_list: Array[Dictionary] = []
+	var current_list: Array[Array] = []
 	if trigger_data.has("details") and trigger_data["details"].has("list"):
-		current_list = trigger_data["details"]["list"]
+		current_list = Dict.arr_arr(trigger_data["details"]["list"])
 
 	var player_id: String = $"player_id/id".get_text()
-	var player_side: Array[String] = Array($"player_side/side".get_text().split(","))
+	var player_side: Array[String] = Dict.arr_str(Array($"player_side/side".get_text().split(",")))
 	var amount: String = $"amount/amount".get_text()
 
 

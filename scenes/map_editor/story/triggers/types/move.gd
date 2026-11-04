@@ -84,12 +84,12 @@ func _fill_fields_list_item(index: int) -> void:
 
 
 func _compile_trigger_data() -> Dictionary[String, Variant]:
-	var current_excluded_list: Array[String] = []
+	var current_excluded_list: Array[Dictionary] = []
 	if trigger_data.has("details") and trigger_data["details"].has("excluded"):
-		current_excluded_list = trigger_data["details"]["excluded"]
-	var current_fields_list: Array[String] = []
+		current_excluded_list = Dict.arr_dict(trigger_data["details"]["excluded"])
+	var current_fields_list: Array[Dictionary] = []
 	if trigger_data.has("details") and trigger_data["details"].has("fields"):
-		current_fields_list = trigger_data["details"]["fields"]
+		current_fields_list = Dict.arr_dict(trigger_data["details"]["fields"])
 
 	var vx: String = $"vip/x".get_text()
 	var vy: String = $"vip/y".get_text()

@@ -39,7 +39,7 @@ func _compile_step_data() -> Dictionary[String, Variant]:
 
 	var current_fields_list: Array[Dictionary] = []
 	if step_data.has("details") and step_data["details"].has("fields"):
-		current_fields_list = step_data["details"]["fields"]
+		current_fields_list = Dict.arr_dict(step_data["details"]["fields"])
 
 	var x: String = $"vip/x".get_text()
 	var y: String = $"vip/y".get_text()
