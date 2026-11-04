@@ -147,7 +147,7 @@ func place_building(position: Vector2i, name: String, rotation: int, side: Strin
 	if not map.settings.get_option("shadows"):
 		_disable_shadow(new_element)
 
-	if side != null:
+	if side != "":
 		set_building_side(position, side)
 
 	new_element.disable_dlc_abilities(map.model.metadata["editor_version"])
@@ -180,7 +180,7 @@ func force_place_unit(position: Vector2i, name: String, rotation: int, side: Str
 	if not map.settings.get_option("shadows"):
 		_disable_shadow(new_unit)
 
-	if side != null:
+	if side != "":
 		set_unit_side(position, side)
 	else:
 		set_unit_side(position, tile.unit.tile.side)

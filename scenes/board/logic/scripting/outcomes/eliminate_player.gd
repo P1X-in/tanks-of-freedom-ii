@@ -20,7 +20,7 @@ func _execute(metadata: Dictionary[String, Variant]) -> void:
 	board.state.eliminate_player(metadata['old_side'])
 
 	if board.state.count_alive_players() == 1 or board.state.count_alive_teams() == 1:
-		if winner == null:
+		if winner == "":
 			winner = metadata['new_side']
 
 		board.end_game(winner)

@@ -158,11 +158,11 @@ func compile_save_data(board: GameBoard) -> Dictionary[String, Variant]:
 	var map_name: String
 	var map_label: String
 
-	if board.match_setup.map_name != null:
+	if board.match_setup.map_name != "":
 		map_name = board.match_setup.map_name
 		map_label = board.match_setup.map_name
 
-	if board.match_setup.campaign_name != null:
+	if board.match_setup.campaign_name != "":
 		var manifest: Dictionary = board.campaign.get_campaign(board.match_setup.campaign_name)
 		var mission_details: Dictionary = manifest["missions"][board.match_setup.mission_no]
 		map_label = tr(manifest["title"]) + " - " + tr(mission_details["title"])

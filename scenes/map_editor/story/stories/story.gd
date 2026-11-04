@@ -146,7 +146,7 @@ func show_step_page(story_name: String, steps_list: Array[Dictionary], step_no: 
 
 func edit_step(step_no: int, step_data: Dictionary[String, Variant]) -> void:
 	var edit_panel: String = "type_selector"
-	if step_data["action"] != null:
+	if step_data["action"] != null and step_data["action"] != "":
 		edit_panel = step_data["action"]
 	_switch_to_edit_panel(edit_panel, step_no, step_data)
 
@@ -173,7 +173,7 @@ func _on_add_button_pressed() -> void:
 func _on_step_data_updated(step_no: int, step_data: Dictionary[String, Variant]) -> void:
 	step_data_updated.emit(_story_name, step_no, step_data)
 
-	if edit_panels["type_selector"].is_visible() or step_data["action"] == null:
+	if edit_panels["type_selector"].is_visible() or step_data["action"] == null or step_data["action"] == "":
 		edit_step(step_no, step_data)
 		add_button.grab_focus()
 

@@ -105,7 +105,7 @@ func execute_new_save() -> void:
 
 
 func save_pressed() -> void:
-	if selected_save_id == null:
+	if selected_save_id == -1:
 		return
 	audio.play("menu_click")
 	save_state_to_id(selected_save_id)
@@ -113,7 +113,7 @@ func save_pressed() -> void:
 
 
 func load_pressed() -> void:
-	if selected_save_id == null:
+	if selected_save_id == -1:
 		return
 	audio.play("menu_click")
 	load_state_from_id(selected_save_id)

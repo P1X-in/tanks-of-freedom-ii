@@ -71,7 +71,7 @@ func get_player_side_by_id(id: int) -> String:
 
 
 func get_player_team_by_id(id: int) -> int:
-	if id == null or id < 0:
+	if id < 0:
 		return id
 	if players[id]['team'] != null and players[id]['team'] != -1:
 		return players[id]['team']
@@ -168,7 +168,7 @@ func clear_peer_id(peer_id: int) -> void:
 
 func has_free_peer() -> bool:
 	for player_data: Dictionary[String, Variant] in players:
-		if player_data["peer_id"] == null:
+		if player_data["peer_id"] == null or player_data["peer_id"] == -1:
 			return true
 	return false
 
@@ -177,7 +177,7 @@ func assign_free_peer(peer_id: int) -> void:
 	var index: int = 0
 
 	while index < players.size():
-		if players[index]['peer_id'] == null:
+		if players[index]['peer_id'] == null or players[index]['peer_id'] == -1:
 			players[index]['peer_id'] = peer_id
 			return
 		index += 1
@@ -248,7 +248,7 @@ func add_hero_for_side(side: String, hero: HeroUnit) -> void:
 
 func get_heroes_for_side(side: String) -> Array[HeroUnit]:
 	var side_id: int = get_player_id_by_side(side)
-	if side_id == null:
+	if side_id == -1:
 		return []
 	return get_heroes_for_player(side_id)
 
@@ -262,7 +262,7 @@ func add_current_hero(hero: HeroUnit) -> void:
 
 
 func clear_hero_for_player(id: int, hero: HeroUnit) -> void:
-	if id == null or hero == null:
+	if id == -1 or hero == null:
 		return
 
 	players[id]["heroes"].erase(hero.get_instance_id())
@@ -304,6 +304,6 @@ func get_players_state_data() -> Array[Dictionary]:
 
 func are_all_peers_present() -> bool:
 	for player: Dictionary[String, Variant] in players:
-		if player["type"] == "human" and (player["peer_id"] == null or player["peer_id"] == 0):
+		if player["type"] == "human" and (player["peer_id"] == null or player["peer_id"] <= 0):
 			return false
 	return true

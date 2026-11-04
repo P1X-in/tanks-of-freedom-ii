@@ -131,7 +131,7 @@ func move_camera_to_position_if_far_away(destination: Vector2i, tolerance: int =
 	if zoom != -1.0:
 		camera.set_camera_zoom(zoom)
 
-	if destination == null:
+	if destination == null or destination == Vector2i(-1, -1):
 		return false
 
 	camera.snap_tile_box_to_camera = true

@@ -129,7 +129,7 @@ func show_trigger_page(names_list: Array[String], trigger_name: String) -> void:
 
 func edit_trigger(trigger_name: String, trigger_data: Dictionary[String, Variant]) -> void:
 	var edit_panel: String = "type_selector"
-	if trigger_data["type"] != null:
+	if trigger_data["type"] != null and trigger_data["type"] != "":
 		edit_panel = trigger_data["type"]
 	_switch_to_edit_panel(edit_panel, trigger_name, trigger_data)
 
@@ -157,7 +157,7 @@ func _on_add_button_pressed() -> void:
 func _on_trigger_data_updated(trigger_name: String, trigger_data: Dictionary[String, Variant]) -> void:
 	trigger_data_updated.emit(trigger_name, trigger_data)
 
-	if edit_panels["type_selector"].is_visible() or trigger_data["type"] == null:
+	if edit_panels["type_selector"].is_visible() or trigger_data["type"] == null or trigger_data["type"] == "":
 		edit_trigger(trigger_name, trigger_data)
 		add_button.grab_focus()
 

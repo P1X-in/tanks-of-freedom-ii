@@ -48,7 +48,7 @@ func load_mission(campaign_name: String, _mission_no: int) -> void:
 	manifest = campaign.get_campaign(campaign_name)
 	mission_no = _mission_no
 
-	if manifest == null:
+	if manifest == null or manifest.is_empty():
 		main_menu.close_campaign_mission()
 		return
 

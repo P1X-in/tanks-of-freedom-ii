@@ -68,7 +68,7 @@ func fill_metadata(metadata: Dictionary[String, Variant]) -> Dictionary[String, 
 	else:
 		metadata.erase("skip_initial_hq_cam")
 
-	if initial_cam_pos != null:
+	if initial_cam_pos != null and not initial_cam_pos.is_empty():
 		metadata["initial_cam_pos"] = initial_cam_pos
 	else:
 		metadata.erase("initial_cam_pos")

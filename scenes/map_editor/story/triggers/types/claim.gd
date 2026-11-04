@@ -72,7 +72,7 @@ func _compile_trigger_data() -> Dictionary[String, Variant]:
 	if player_id != "":
 		trigger_data["details"]["player"] = int(player_id)
 	if player_side.size() > 0:
-		if trigger_data["type"] == null:
+		if trigger_data["type"] == null or trigger_data["type"] == "":
 			trigger_data["details"]["player_side"] = $"player_side/side".get_text()
 		else:
 			trigger_data["details"]["player_side"] = player_side

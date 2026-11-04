@@ -93,9 +93,9 @@ func _gather_player_sides(map_data: Dictionary[String, Variant]) -> Dictionary[S
 		for x: int in range(map_list_service.MAX_MAP_SIZE):
 			key = str(x) + "_" + str(y)
 			if map_data["tiles"].has(key):
-				side = _lookup_side(map_data["tiles"][key])
+				side = _lookup_side(Dict.map_variant(map_data["tiles"][key]))
 
-				if side != null:
+				if side != null and side != "":
 					sides[side] = side
 
 	return sides
@@ -118,7 +118,7 @@ func _on_start_button_pressed() -> void:
 	match_setup.time_limit = turn_config.time_limit
 
 	for player: SkirmishPlayer in player_panels:
-		if player.side != null:
+		if player.side != null and player.side != "":
 			match_setup.add_player(player.side, player.ap, player.type, true, player.team)
 
 	switcher.board()
